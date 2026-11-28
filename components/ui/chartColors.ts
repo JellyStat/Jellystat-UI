@@ -21,5 +21,12 @@ export const chartSeries: readonly string[] = [
   chartColors.success,
   chartColors.warning,
   chartColors.danger,
-  chartColors.info,
+  '#67e8f9', // pale aqua; chartColors.info is too close to accent to tell apart
+  // Extra series-only colours, picked to stay distinct from the ones above on the dark surface
+  '#15803d', // green
+  '#f9a8d4', // pink
+  '#2563eb', // blue
+  '#a16207', // brown
+  '#e879f9', // fuchsia
+  '#a3e635', // lime
 ];

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BarChart3, AlertCircle, TrendingUp, Clock, Calendar, Calendar1, CalendarRange, ChevronDown } from "lucide-react";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, DefaultZIndexes } from "recharts";
 
 import client from "@/lib/api";
 import { ChartStats } from "@/lib/models/chartStats";
@@ -127,10 +127,18 @@ export default function WatchTrendsCard() {
       return row;
     });
 
+    // Draw the largest libraries at the back so they don't cover the smaller ones. An explicit zIndex
+    // is needed because recharts otherwise moves a re-shown area to the front.
+    const total = (l: string) => data.reduce((sum, row) => sum + row[l], 0);
+    const backToFront = [...legends].sort((a, b) => total(b) - total(a));
+
     const series = legends.map((l, i) => ({
       name: l,
       dataKey: l,
+      // index-based: library names can contain spaces, which makes url(#...) invalid and the fill solid black
+      gradientId: `watch-trends-gradient-${i}`,
       color: seriesColors[i % seriesColors.length],
+      zIndex: DefaultZIndexes.area + backToFront.indexOf(l),
     }));
 
     return { data, series };
@@ -253,8 +261,8 @@ export default function WatchTrendsCard() {
                       {/* Dynamically generate SVG gradients for every series */}
                       {chartSeries.map((series) => (
                         <linearGradient
-                          key={`color-${series.dataKey}`}
-                          id={`color-${series.dataKey}`}
+                          key={series.gradientId}
+                          id={series.gradientId}
                           x1="0"
                           y1="0"
                           x2="0"
@@ -331,8 +339,9 @@ export default function WatchTrendsCard() {
                         stroke={series.color}
                         strokeWidth={3}
                         fillOpacity={1}
-                        fill={`url(#color-${series.dataKey})`}
+                        fill={`url(#${series.gradientId})`}
                         hide={hiddenSeries.has(series.dataKey)}
+                        zIndex={series.zIndex}
                       />
                     ))}
                   </AreaChart>
