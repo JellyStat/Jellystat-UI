@@ -8,6 +8,7 @@ import type { LibrariesWithStats } from "@/lib/models/librariesWithStats";
 import LibraryTypes from "@/lib/models/enums/LibraryTypes";
 import { Checkbox, cn, focusRing, Popover, PopoverPanel } from "@/components/ui";
 import { PopoverButton } from "@/components/ui/headless";
+import { storeLibraryFilter } from "@/lib/statsPreferences";
 
 /** ANDs a "LibraryId is one of ids" group onto the base query. Empty ids leave it unchanged. */
 export function applyLibraryFilter(gridify: IGridifyQuery | undefined, ids: string[]): IGridifyQuery | undefined {
@@ -27,30 +28,43 @@ type Props = {
   /** Selected library ids; an empty list means "all libraries" (no filter). */
   value: string[];
   onChange: (ids: string[]) => void;
+  /** localStorage key the selection is saved under. */
+  storageKey: string;
   /** Library types left out of the list, e.g. ones the stat never covers. */
   excludeTypes?: LibraryTypes[];
 };
 
 // Filter icon button for a stats card header; opens a checklist of libraries and shows a
 // count badge while only some of them are selected.
-export default function StatsLibraryFilter({ value, onChange, excludeTypes }: Props) {
+export default function StatsLibraryFilter({ value, onChange, storageKey, excludeTypes }: Props) {
   const { t } = useTranslation("common");
   const [libraries, setLibraries] = useState<LibrariesWithStats[]>([]);
 
   const excludeKey = (excludeTypes ?? []).join("|");
   useEffect(() => {
     client.Api.getLibraries(new GridifyQueryBuilder().addOrderBy("name").build())
-      .then((res) => setLibraries((res?.data ?? []).filter((l) => !excludeTypes?.includes(l.type))))
+      .then((res) => {
+        const libs = (res?.data ?? []).filter((l) => !excludeTypes?.includes(l.type));
+        setLibraries(libs);
+        // Drop stored ids for libraries that no longer exist
+        const valid = value.filter((id) => libs.some((l) => l.id === id));
+        if (valid.length !== value.length) onChange(valid);
+      })
       .catch((err) => console.error("Failed to load libraries", err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excludeKey]);
+
+  const changeFilter = (ids: string[]) => {
+    onChange(ids);
+    storeLibraryFilter(storageKey, ids);
+  };
 
   // Ticking every library (or unticking all of them) means no filter
   const allIds = libraries.map((l) => l.id);
   const checkedIds = value.length === 0 ? allIds : value;
   const toggleLibrary = (id: string) => {
     const next = checkedIds.includes(id) ? checkedIds.filter((x) => x !== id) : [...checkedIds, id];
-    onChange(next.length === 0 || next.length >= allIds.length ? [] : next);
+    changeFilter(next.length === 0 || next.length >= allIds.length ? [] : next);
   };
   const filterActive = value.length > 0;
 
@@ -84,7 +98,7 @@ export default function StatsLibraryFilter({ value, onChange, excludeTypes }: Pr
             {filterActive && (
               <button
                 type="button"
-                onClick={() => onChange([])}
+                onClick={() => changeFilter([])}
                 className="text-xs font-bold text-gray-400 hover:text-accent transition-colors cursor-pointer"
               >
                 {t("activity.show_all_libraries", "Show all libraries")}

@@ -11,6 +11,7 @@ import ErrorCard from "../ErrorCards/ErrorCard";
 import { GridifyQueryBuilder, ConditionalOperator as op } from "gridify-client";
 import { DateRange } from "react-day-picker";
 import StatMetric from "@/lib/models/enums/statMetric";
+import { readTrendsPreferences, storeTrendsPreferences } from "@/lib/statsPreferences";
 import { formatDateTime, formatHourOfDay, SHORT_DATE } from "@/lib/dateFormat";
 import {
   chartColors as themeChartColors,
@@ -50,20 +51,24 @@ export default function WatchTrendsCard() {
   };
 
   const [stats, setStats] = useState<ChartStats[]>([]);
-  const [metric, setMetric] = useState<keyof ChartStat>("count");
-  const [timeGranularity, setTimeGranularity] = useState<StatMetric>(StatMetric.Date);
+  const [stored] = useState(readTrendsPreferences);
+  const [metric, setMetric] = useState<keyof ChartStat>(stored.metric === "playDuration" ? "playDuration" : "count");
+  const [timeGranularity, setTimeGranularity] = useState<StatMetric>(
+    Object.values(StatMetric).find((m) => m === stored.granularity) ?? StatMetric.Date
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   // Libraries the user has toggled off via the legend
-  const [hiddenSeries, setHiddenSeries] = useState<Set<string>>(new Set());
+  const [hiddenSeries, setHiddenSeries] = useState<Set<string>>(
+    () => new Set(Array.isArray(stored.hiddenSeries) ? stored.hiddenSeries : [])
+  );
 
   const toggleSeries = (name: string) => {
-    setHiddenSeries((prev) => {
-      const next = new Set(prev);
-      if (next.has(name)) next.delete(name);
-      else next.add(name);
-      return next;
-    });
+    const next = new Set(hiddenSeries);
+    if (next.has(name)) next.delete(name);
+    else next.add(name);
+    setHiddenSeries(next);
+    storeTrendsPreferences({ hiddenSeries: [...next] });
   };
 
   const getDefaultStartDate = () => {
@@ -80,7 +85,14 @@ export default function WatchTrendsCard() {
     return now;
   };
 
-  const [dateRange, setDateRange] = useState<DateRange | undefined>({ from: getDefaultStartDate(), to: getDefaultEndDate() });
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(() => {
+    const from = new Date(stored.from ?? "");
+    const to = new Date(stored.to ?? "");
+    if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) {
+      return { from: getDefaultStartDate(), to: getDefaultEndDate() };
+    }
+    return { from, to };
+  });
 
   const fetchPage = useCallback(async () => {
     if (!dateRange || !dateRange.from || !dateRange.to) return;
@@ -160,6 +172,7 @@ export default function WatchTrendsCard() {
   const handleDateRange = (range: DateRange | undefined) => {
     if (!range?.from) {
       setDateRange({ from: getDefaultStartDate(), to: getDefaultEndDate() });
+      storeTrendsPreferences({ from: undefined, to: undefined });
       return;
     }
     if (!range.to) return;
@@ -168,6 +181,7 @@ export default function WatchTrendsCard() {
     const to = new Date(range.to);
     to.setHours(23, 59, 59, 999);
     setDateRange({ from, to });
+    storeTrendsPreferences({ from: from.toISOString(), to: to.toISOString() });
   };
 
   const dateRangeLabel =
@@ -212,7 +226,11 @@ export default function WatchTrendsCard() {
                 { value: StatMetric.Hour, Icon: Clock },
               ]}
               value={timeGranularity}
-              onChange={(val) => setTimeGranularity((val as StatMetric) ?? StatMetric.Date)}
+              onChange={(val) => {
+                const next = (val as StatMetric) ?? StatMetric.Date;
+                setTimeGranularity(next);
+                storeTrendsPreferences({ granularity: next });
+              }}
               labelFn={(val) =>
                 val === StatMetric.Date
                   ? t("statistics.by_date", "By Date")
@@ -228,7 +246,11 @@ export default function WatchTrendsCard() {
                 { value: "playDuration", Icon: Clock },
               ]}
               value={metric}
-              onChange={(val) => setMetric((val as keyof ChartStat) ?? "count")}
+              onChange={(val) => {
+                const next = (val as keyof ChartStat) ?? "count";
+                setMetric(next);
+                storeTrendsPreferences({ metric: next });
+              }}
               labelFn={(val) =>
                 val === "count" ? t("statistics.play_count", "Play Count") : t("statistics.play_duration", "Play Duration")
               }

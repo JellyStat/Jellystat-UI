@@ -20,6 +20,7 @@ import {
 import permissionsManager from "@/lib/permissionsManager";
 import Permissions from "@/lib/models/enums/Permissions";
 import configManager from "@/lib/configManager";
+import { clearPreferences } from "@/lib/preferences";
 import { Server } from "@/lib/models/server";
 import { wsClient } from "@/lib/wsClient";
 import WebSocketMessageTypes from "@/lib/models/enums/WebSocketMessageTypes";
@@ -149,6 +150,7 @@ export default function SideNav() {
       localStorage.removeItem("jellystat_token");
       localStorage.removeItem("jellystat_refreshToken");
       localStorage.removeItem("jellystat_serverId");
+      clearPreferences();
       // Also drops the in-memory copy, which survives this client-side navigation.
       configManager.clearConfig();
       router.push("/login");

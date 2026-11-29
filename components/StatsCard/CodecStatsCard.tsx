@@ -11,6 +11,7 @@ import { IGridifyQuery } from "gridify-client";
 import { CountModelWithSize } from "@/lib/models/countModelWithSize";
 import StatSizeListCard from "./StatSizeList";
 import StatsLibraryFilter, { applyLibraryFilter } from "./StatsLibraryFilter";
+import { CODEC_LIBRARIES_KEY, readLibraryFilter } from "@/lib/statsPreferences";
 
 type Props = {
   gridify?: IGridifyQuery;
@@ -26,7 +27,9 @@ export default function CodecStatsCard({ gridify, showLibraryFilter = false }: P
   const [error, setError] = useState<string | null>(null);
 
   // Library filter (empty = all libraries)
-  const [libraryIds, setLibraryIds] = useState<string[]>([]);
+  const [libraryIds, setLibraryIds] = useState<string[]>(() =>
+    showLibraryFilter ? readLibraryFilter(CODEC_LIBRARIES_KEY) : []
+  );
 
   const fetchPage = useCallback(async () => {
     setLoading(true);
@@ -93,7 +96,9 @@ export default function CodecStatsCard({ gridify, showLibraryFilter = false }: P
             <PieChartIcon size={28} className="text-primary" />
             <h2 className="text-2xl font-bold text-white tracking-tight">{t("stats.codec_stats", "Codec Statistics")}</h2>
           </div>
-          {showLibraryFilter && <StatsLibraryFilter value={libraryIds} onChange={setLibraryIds} />}
+          {showLibraryFilter && (
+            <StatsLibraryFilter value={libraryIds} onChange={setLibraryIds} storageKey={CODEC_LIBRARIES_KEY} />
+          )}
         </div>
 
         {/* Main Grid */}

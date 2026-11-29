@@ -11,6 +11,7 @@ import { IGridifyQuery } from "gridify-client";
 import { CountModelWithSize } from "@/lib/models/countModelWithSize";
 import StatSizeListCard from "./StatSizeList";
 import StatsLibraryFilter, { applyLibraryFilter } from "./StatsLibraryFilter";
+import { RESOLUTION_LIBRARIES_KEY, readLibraryFilter } from "@/lib/statsPreferences";
 import LibraryTypes from "@/lib/models/enums/LibraryTypes";
 
 type Props = {
@@ -30,7 +31,9 @@ export default function ResolutionStatsCard({ gridify, showLibraryFilter = false
   const [error, setError] = useState<string | null>(null);
 
   // Library filter (empty = all libraries)
-  const [libraryIds, setLibraryIds] = useState<string[]>([]);
+  const [libraryIds, setLibraryIds] = useState<string[]>(() =>
+    showLibraryFilter ? readLibraryFilter(RESOLUTION_LIBRARIES_KEY) : []
+  );
 
   const fetchPage = useCallback(async () => {
     setLoading(true);
@@ -99,7 +102,12 @@ export default function ResolutionStatsCard({ gridify, showLibraryFilter = false
             </h2>
           </div>
           {showLibraryFilter && (
-            <StatsLibraryFilter value={libraryIds} onChange={setLibraryIds} excludeTypes={EXCLUDED_LIBRARY_TYPES} />
+            <StatsLibraryFilter
+              value={libraryIds}
+              onChange={setLibraryIds}
+              storageKey={RESOLUTION_LIBRARIES_KEY}
+              excludeTypes={EXCLUDED_LIBRARY_TYPES}
+            />
           )}
         </div>
 
