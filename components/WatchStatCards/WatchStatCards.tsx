@@ -5,6 +5,8 @@ import { GridifyQueryBuilder, ConditionalOperator as op } from "gridify-client";
 
 import client from "@/lib/api";
 import ItemTypes from "@/lib/models/enums/ItemTypes";
+import Permissions from "@/lib/models/enums/Permissions";
+import permissionsManager from "@/lib/permissionsManager";
 import { LeaderboardCard } from "../WatchStatCard/LeaderboardCard";
 import { NumberField } from "@/components/ui";
 
@@ -22,6 +24,9 @@ export default function WatchStatCards() {
   // --- STATE ---
   const [days, setDays] = useState<number>(30);
 
+  // Non-admins only see their own data, so a user leaderboard is pointless for them
+  const [isAdmin] = useState(() => permissionsManager.hasPermission(Permissions.Administrator));
+
   // individual loading states so each card shows its loader until its api call resolves
   const [loadingStates, setLoadingStates] = useState({
     viewedMovies: true,
@@ -30,7 +35,7 @@ export default function WatchStatCards() {
     popularShows: true,
     libraries: true,
     clients: true,
-    users: true,
+    users: isAdmin,
     streams: true,
   });
 
@@ -55,7 +60,7 @@ export default function WatchStatCards() {
       popularShows: true,
       libraries: true,
       clients: true,
-      users: true,
+      users: isAdmin,
       streams: true,
     });
     setData({
@@ -198,16 +203,18 @@ export default function WatchStatCards() {
       .catch((err) => console.error("Failed to load clients", err))
       .finally(() => setLoadingStates((s) => ({ ...s, clients: false })));
 
-    client.Stats.getUserStats({ days }, genericQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          users: items.map((m: any) => ({ id: m.id, name: m.username, value: m.playCount ?? 0, navLink: `/users/${m.id}` })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load users", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, users: false })));
+    if (isAdmin) {
+      client.Stats.getUserStats({ days }, genericQuery)
+        .then((res) => {
+          const items = Array.isArray(res?.data) ? res!.data : [];
+          setData((prev) => ({
+            ...prev,
+            users: items.map((m: any) => ({ id: m.id, name: m.username, value: m.playCount ?? 0, navLink: `/users/${m.id}` })),
+          }));
+        })
+        .catch((err) => console.error("Failed to load users", err))
+        .finally(() => setLoadingStates((s) => ({ ...s, users: false })));
+    }
 
     client.Stats.getTranscodeStats({ days }, transcodeQuery)
       .then((res) => {
@@ -219,7 +226,7 @@ export default function WatchStatCards() {
       })
       .catch((err) => console.error("Failed to load streams", err))
       .finally(() => setLoadingStates((s) => ({ ...s, streams: false })));
-  }, [days]);
+  }, [days, isAdmin]);
 
   useEffect(() => {
     fetchAllStats();
@@ -306,13 +313,15 @@ export default function WatchStatCards() {
             icon={MonitorPlay}
             loading={loadingStates.clients}
           />
-          <LeaderboardCard
-            title={t("watch_stat_cards.active_users", "Most Active Users")}
-            unit={t("common.unit.plays", "Plays")}
-            items={data.users}
-            icon={Users}
-            loading={loadingStates.users}
-          />
+          {isAdmin && (
+            <LeaderboardCard
+              title={t("watch_stat_cards.active_users", "Most Active Users")}
+              unit={t("common.unit.plays", "Plays")}
+              items={data.users}
+              icon={Users}
+              loading={loadingStates.users}
+            />
+          )}
           <LeaderboardCard
             title={t("watch_stat_cards.concurrent_streams", "Concurrent Streams")}
             unit={t("common.unit.streams", "Streams")}
