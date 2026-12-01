@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BarChart3, AlertCircle, TrendingUp, Clock, Calendar, Calendar1, CalendarRange, ChevronDown } from "lucide-react";
@@ -31,24 +32,21 @@ function formatHourKey(key: string): string {
 }
 
 // The API labels weekday buckets with English day names; match on the first three letters
-// so both "Monday" and "Mon" resolve to a translation key.
-const DAY_KEYS: Record<string, string> = {
-  mon: "monday",
-  tue: "tuesday",
-  wed: "wednesday",
-  thu: "thursday",
-  fri: "friday",
-  sat: "saturday",
-  sun: "sunday",
-};
+// so both "Monday" and "Mon" resolve. Static t() calls so `npm run extract` picks every key up.
+const dayNames = (t: TFunction): Record<string, string> => ({
+  mon: t("statistics.days.monday", "Monday"),
+  tue: t("statistics.days.tuesday", "Tuesday"),
+  wed: t("statistics.days.wednesday", "Wednesday"),
+  thu: t("statistics.days.thursday", "Thursday"),
+  fri: t("statistics.days.friday", "Friday"),
+  sat: t("statistics.days.saturday", "Saturday"),
+  sun: t("statistics.days.sunday", "Sunday"),
+});
 
 export default function WatchTrendsCard() {
   const { t } = useTranslation("common");
 
-  const formatDayKey = (key: string): string => {
-    const dayKey = DAY_KEYS[String(key).slice(0, 3).toLowerCase()];
-    return dayKey ? t(`statistics.days.${dayKey}`, key) : key;
-  };
+  const formatDayKey = (key: string): string => dayNames(t)[String(key).slice(0, 3).toLowerCase()] ?? key;
 
   const [stats, setStats] = useState<ChartStats[]>([]);
   const [stored] = useState(readTrendsPreferences);
