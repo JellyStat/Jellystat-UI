@@ -3,15 +3,20 @@ import { Search, X } from "lucide-react";
 import FilterItem from "./FilterItem";
 import { useDebounce } from "@/lib/hooks/useDebounce";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/components/ui";
 
 export default function TextFilter({
   keyName,
   value,
   onChange,
+  placeholder,
+  inputClassName,
 }: {
   keyName: string;
   value: string;
   onChange: (value: FilterItem | null) => void;
+  placeholder?: string;
+  inputClassName?: string;
 }) {
   const [query, setQuery] = useState(value);
   const [disableDebounce, setDisableDebounce] = useState(false);
@@ -50,10 +55,13 @@ export default function TextFilter({
       {/* Tailwind Input */}
       <input
         type="text"
-        placeholder={t("common.filter", "Filter")}
+        placeholder={placeholder ?? t("common.filter", "Filter")}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full bg-surface/80 border border-transparent hover:border-border rounded py-1.5 pl-8 pr-8 text-xs text-gray-200 placeholder:text-gray-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-all shadow-inner"
+        className={cn(
+          "w-full bg-surface/80 border border-transparent hover:border-border rounded py-1.5 pl-8 pr-8 text-xs text-gray-200 placeholder:text-gray-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-all shadow-inner",
+          inputClassName,
+        )}
       />
 
       {/* Right Clear Icon (Only visible when there is text) */}

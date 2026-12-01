@@ -10,9 +10,11 @@ type Props = {
   value: string[];
   onChange: (ids: string[]) => void;
   disabled?: boolean;
+  hideIcon?: boolean;
+  className?: string;
 };
 
-export default function LibraryFilter({ libraries, value, onChange, disabled }: Props) {
+export default function LibraryFilter({ libraries, value, onChange, disabled, hideIcon, className }: Props) {
   const { t } = useTranslation("common");
 
   const allIds = libraries.map((l) => l.id);
@@ -35,7 +37,8 @@ export default function LibraryFilter({ libraries, value, onChange, disabled }: 
       value={checkedIds}
       onChange={handleChange}
       triggerLabel={label}
-      leftIcon={LibraryIcon}
+      leftIcon={hideIcon ? undefined : LibraryIcon}
+      className={className}
       disabled={disabled || libraries.length === 0}
       header={
         value.length > 0 ? (

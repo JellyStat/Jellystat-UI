@@ -6,8 +6,8 @@ import { toast } from "sonner";
 import {
   ActivityIcon,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
-  ArrowUpDown,
   ArrowUp,
   ArrowDown,
   Search,
@@ -29,6 +29,7 @@ import useFilters from "../DataTableFilters/useFilters";
 import TextFilter from "../DataTableFilters/TextFilter";
 import DateFilter from "../DataTableFilters/DateFilter";
 import FilterItem, { DatesRangeValue, NumberFilterType, NumberRangeValue } from "../DataTableFilters/FilterItem";
+import { ActivityMobileRow } from "./ActivityMobileRow";
 import { IpLookupModal } from "./IpLookUpModal";
 import { StreamInfoModal } from "./StreamInfoModal";
 import { isRemoteIp } from "./isRemoteIp";
@@ -40,7 +41,7 @@ import permissionsManager from "@/lib/permissionsManager";
 import Permissions from "@/lib/models/enums/Permissions";
 import type { LibrariesWithStats } from "@/lib/models/librariesWithStats";
 import { formatDateTime } from "@/lib/dateFormat";
-import { Pagination, Select, SortableTh, Spinner } from "@/components/ui";
+import { Button, Pagination, Select, SortableTh, Spinner } from "@/components/ui";
 
 const LIBRARY_FILTER_STORAGE_KEY = "PREF_ACTIVITY_LIBRARY_FILTER";
 
@@ -52,6 +53,9 @@ function readStoredLibraryFilter(): string[] {
     return [];
   }
 }
+
+// Two dropdowns share a row on phones, so they use smaller text and padding
+const MOBILE_SELECT_CLASS = "flex-1 min-w-0 [&_button]:h-11 [&_button]:pl-3 [&_button]:pr-8 [&_button]:text-xs";
 
 interface SortStatus {
   columnAccessor: string;
@@ -106,6 +110,10 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
   const [selected, setSelected] = useState<Record<string, string | undefined>>({});
   const selectedIds = Object.keys(selected);
   const [deleting, setDeleting] = useState(false);
+  // Mobile only: rows show checkboxes instead of opening when tapped
+  const [selectMode, setSelectMode] = useState(false);
+  // Mobile only: page size and jump-to-page controls, behind the page number
+  const [showPager, setShowPager] = useState(false);
 
   // Library filter (empty = all libraries)
   const [libraries, setLibraries] = useState<LibrariesWithStats[]>([]);
@@ -259,6 +267,11 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
 
   const clearSelection = () => setSelected({});
 
+  const exitSelectMode = () => {
+    clearSelection();
+    setSelectMode(false);
+  };
+
   const deleteSelected = async () => {
     const entries = Object.entries(selected);
     if (entries.length === 0) return;
@@ -275,7 +288,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         await client.History.activity.delete(serverId, ids);
       }
       toast.success(t("common.activity_deleted", "Deleted {{count}} activity records", { defaultValue_one: "Deleted {{count}} activity record", count: entries.length }));
-      clearSelection();
+      exitSelectMode();
       await fetchPage(page);
     } catch (err: any) {
       console.error(err);
@@ -289,7 +302,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
   const checkboxClass =
     "w-4 h-4 cursor-pointer accent-primary transition-opacity opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 checked:opacity-100 indeterminate:opacity-100 [@media(hover:none)]:opacity-100";
 
-  const renderCheckbox = (entries: SelectionEntry[], label: string) => {
+  const renderCheckbox = (entries: SelectionEntry[], label: string, className = checkboxClass) => {
     const checked = entries.length > 0 && entries.every(([id]) => isSelected(id));
     const partial = !checked && entries.some(([id]) => isSelected(id));
     return (
@@ -302,7 +315,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         }}
         onChange={() => toggleEntries(entries)}
         disabled={deleting || entries.length === 0}
-        className={checkboxClass}
+        className={className}
       />
     );
   };
@@ -427,83 +440,24 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
     );
   };
 
-  // Card layout used on small screens instead of the wide table
-  const renderCard = (activity: Activity, isSubRow = false) => {
-    const hasGroup = !isSubRow && activity.groupedResults && activity.groupedResults.length > 1;
-    const isExpanded = expandedActivityIds.includes(activity.id ?? "");
+  // Fixed-height row used on small screens instead of the wide table
+  const renderMobileRow = (activity: Activity) => {
+    const entries = entriesForRow(activity, false);
+    const label = t("activity.select_row", "Select activity");
+    const className = "w-5 h-5 cursor-pointer accent-primary scheme-dark";
 
     return (
-      <div
+      <ActivityMobileRow
         key={activity.id}
-        className={`group/row p-4 flex flex-col gap-2.5 ${isSubRow ? "bg-background/40 border-l-2 border-primary ml-4" : ""}`}
-      >
-        <div className="flex items-start justify-between gap-3">
-          {isAdmin && (
-            <span className="shrink-0 pt-0.5">
-              {renderCheckbox(entriesForRow(activity, isSubRow), t("activity.select_row", "Select activity"))}
-            </span>
-          )}
-          <Link
-            href={`/libraries/items/${activity.itemId}`}
-            className="flex-1 text-sm font-bold text-gray-200 hover:text-accent transition-colors line-clamp-2 leading-tight min-w-0"
-            title={activity.fullName || activity.name}
-          >
-            {activity.fullName || activity.name}
-          </Link>
-          <span className="text-xs font-mono text-gray-400 shrink-0 pt-0.5">
-            {activity.playDuration?.secondsToDurationString?.() || "-"}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2 text-xs min-w-0">
-          <Link
-            href={`/users/${activity.userId}`}
-            className="font-bold text-primary-soft hover:text-accent transition-colors truncate"
-            title={activity.userName}
-          >
-            {activity.userName}
-          </Link>
-          <span className="text-gray-500 shrink-0">&middot;</span>
-          <span className="text-gray-500 font-mono truncate">
-            {formatDateTime(activity.dateCreated) || "-"}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-gray-400">
-          <button
-            type="button"
-            onClick={() => openStreamModal(activity)}
-            className="cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-            title={t("activity.view_stream_info", "View stream details")}
-          >
-            {formatTranscode(activity)}
-          </button>
-          <button
-            type="button"
-            onClick={() => openStreamModal(activity)}
-            className="min-w-0 max-w-full truncate hover:text-accent transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-primary text-left"
-            title={t("activity.view_stream_info", "View stream details")}
-          >
-            {[activity.client, activity.device].filter(Boolean).join(" \u00b7 ")}
-          </button>
-          {activity.ipAddress && (
-            <span className="font-mono text-gray-500">
-              {isRemoteIp(activity.ipAddress) ? <IpLookupModal ip={activity.ipAddress} /> : activity.ipAddress}
-            </span>
-          )}
-        </div>
-
-        {hasGroup && (
-          <button
-            type="button"
-            onClick={() => toggleRow(activity.id ?? "")}
-            className="self-start flex items-center gap-1.5 text-xs font-bold text-gray-400 hover:text-white bg-background/60 border border-border rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
-          >
-            {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-            {activity.playCount || activity.groupedResults?.length || 0} {t("common.unit.plays", "Plays")}
-          </button>
-        )}
-      </div>
+        activity={activity}
+        open={expandedActivityIds.includes(activity.id ?? "")}
+        onToggle={() => toggleRow(activity.id ?? "")}
+        onStreamInfo={openStreamModal}
+        selecting={selectMode}
+        checkbox={renderCheckbox(entries, label, className)}
+        showPlayCheckboxes={entries.some(([id]) => isSelected(id))}
+        renderPlayCheckbox={(play) => renderCheckbox(entriesForRow(play, true), label, className)}
+      />
     );
   };
 
@@ -517,43 +471,58 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
     { value: "playDuration", label: t("activity.total_playback", "Total Playback") },
   ];
 
+  const deleteButton = (
+    <ConfirmationDialogButton
+      buttonElement={
+        <>
+          {deleting ? <Spinner size={16} className="" /> : <Trash2 size={16} />}
+          {t("activity.delete_selected", "Delete ({{n}})", { n: selectedIds.length })}
+        </>
+      }
+      dialogTitle={t("common.activity_delete_title", "Delete selected activity?")}
+      description={t(
+        "activity.confirm_delete_desc",
+        "This permanently deletes {{count}} selected activity records, including any selected on other pages, and removes them from all statistics. This can't be undone.",
+        { defaultValue_one: "This permanently deletes {{count}} selected activity record and removes it from all statistics. This can't be undone.", count: selectedIds.length },
+      )}
+      confirmText={t("common.delete", "Delete")}
+      cancelText={t("common.cancel", "Cancel")}
+      tone="danger"
+      disabled={deleting}
+      onConfirm={deleteSelected}
+      className="flex items-center gap-2 bg-danger/10 hover:bg-danger text-danger hover:text-white border border-danger/20 hover:border-danger py-2 px-4 rounded-xl text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+    />
+  );
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
+      {/* Mobile: replaces the header while selecting */}
+      {selectMode && (
+        <div className="md:hidden flex items-center gap-2 min-h-11">
+          <span className="flex-1 min-w-0 truncate text-base font-bold text-gray-200">
+            {t("activity.n_selected", "{{n}} selected", { n: selectedIds.length })}
+          </span>
+          <Button variant="ghost" className="px-3" onClick={exitSelectMode} disabled={deleting}>
+            {t("common.cancel", "Cancel")}
+          </Button>
+          {selectedIds.length > 0 && deleteButton}
+        </div>
+      )}
+
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className={`${selectMode ? "hidden md:flex" : "flex"} flex-wrap items-center justify-between gap-3`}>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-200 flex items-center gap-3 shrink-0">
           <ActivityIcon className="text-primary" size={28} />
           {t("activity.title", "Activity Log")}
         </h2>
         <div className="flex flex-wrap items-center gap-2 ml-auto">
-          {isAdmin && selectedIds.length > 0 && (
-            <ConfirmationDialogButton
-              buttonElement={
-                <>
-                  {deleting ? <Spinner size={16} className="" /> : <Trash2 size={16} />}
-                  {t("activity.delete_selected", "Delete ({{n}})", { n: selectedIds.length })}
-                </>
-              }
-              dialogTitle={t("common.activity_delete_title", "Delete selected activity?")}
-              description={t(
-                "activity.confirm_delete_desc",
-                "This permanently deletes {{count}} selected activity records, including any selected on other pages, and removes them from all statistics. This can't be undone.",
-                { defaultValue_one: "This permanently deletes {{count}} selected activity record and removes it from all statistics. This can't be undone.", count: selectedIds.length },
-              )}
-              confirmText={t("common.delete", "Delete")}
-              cancelText={t("common.cancel", "Cancel")}
-              tone="danger"
-              disabled={deleting}
-              onConfirm={deleteSelected}
-              className="flex items-center gap-2 bg-danger/10 hover:bg-danger text-danger hover:text-white border border-danger/20 hover:border-danger py-2 px-4 rounded-xl text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-            />
-          )}
+          {isAdmin && selectedIds.length > 0 && <div className="hidden md:block">{deleteButton}</div>}
           {isAdmin && selectedIds.length > 0 && (
             <button
               type="button"
               onClick={clearSelection}
               disabled={deleting}
-              className="py-2 px-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white border border-border hover:border-gray-500 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              className="hidden md:block py-2 px-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white border border-border hover:border-gray-500 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             >
               {t("activity.clear_selection", "Clear selection")}
             </button>
@@ -568,12 +537,25 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
               }}
               className="flex items-center gap-2 py-2 px-3 rounded-xl text-sm font-bold text-gray-300 hover:text-white border border-border hover:border-gray-500 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             >
-              <FilterX size={16} />
-              {t("activity.clear_filters", "Clear filters ({{n}})", { n: activeFilterCount })}
+              <FilterX size={16} aria-hidden="true" />
+              <span className="sr-only md:not-sr-only">
+                {t("activity.clear_filters", "Clear filters ({{n}})", { n: activeFilterCount })}
+              </span>
             </button>
           )}
           {showLibraryFilter && (
-            <LibraryFilter libraries={libraries} value={libraryIds} onChange={changeLibraryFilter} disabled={loading} />
+            <LibraryFilter
+              libraries={libraries}
+              value={libraryIds}
+              onChange={changeLibraryFilter}
+              disabled={loading}
+              className="hidden md:block"
+            />
+          )}
+          {isAdmin && (
+            <Button variant="ghost" className="md:hidden px-3" onClick={() => setSelectMode(true)}>
+              {t("common.select", "Select")}
+            </Button>
           )}
           <button
             type="button"
@@ -619,9 +601,21 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
             keyName="fullName"
             value={getFilterValueOrDefault("fullName", "") as string}
             onChange={(val) => applyFilter("fullName", val)}
+            placeholder={t("activity.filter_by_title", "Filter by title")}
+            inputClassName="h-11 rounded-xl border-border text-sm"
           />
           <div className="flex items-center gap-2">
-            <div className="flex-1 min-w-0">
+            {showLibraryFilter && (
+              <LibraryFilter
+                libraries={libraries}
+                value={libraryIds}
+                onChange={changeLibraryFilter}
+                disabled={loading}
+                hideIcon
+                className={MOBILE_SELECT_CLASS}
+              />
+            )}
+            <div className={MOBILE_SELECT_CLASS}>
               <Select<string>
                 data={sortOptions.map((o) => ({ value: o.value }))}
                 value={sortStatus.columnAccessor}
@@ -630,7 +624,6 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
                   setPage(1);
                 }}
                 labelFn={(value) => sortOptions.find((o) => o.value === value)?.label ?? value}
-                leftIcon={ArrowUpDown}
                 widthPx={0}
               />
             </div>
@@ -656,14 +649,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
               <span className="font-medium">{t("empty.no_activity_found", "No activity found")}</span>
             </div>
           ) : (
-            activityData.map((activity) => (
-              <React.Fragment key={activity.id}>
-                {renderCard(activity)}
-                {expandedActivityIds.includes(activity.id ?? "") && activity.groupedResults
-                  ? activity.groupedResults.map((subAct) => renderCard(subAct, true))
-                  : null}
-              </React.Fragment>
-            ))
+            activityData.map(renderMobileRow)
           )}
         </div>
 
@@ -844,8 +830,44 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           </table>
         </div>
 
+        {/* Mobile: compact footer; the page number opens the full one */}
+        <div className="md:hidden shrink-0 p-3 grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] gap-x-3 items-center bg-background/80 border-t border-border">
+          <Button
+            variant="outline"
+            className="size-11 p-0"
+            aria-label={t("common.prev", "Prev")}
+            disabled={page <= 1}
+            onClick={() => setPage(page - 1)}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </Button>
+          <button
+            type="button"
+            onClick={() => setShowPager((prev) => !prev)}
+            aria-expanded={showPager}
+            className="min-w-0 min-h-11 text-xs tabular-nums cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-lg"
+          >
+            <span className="flex items-center justify-center gap-1 font-bold text-gray-200">
+              {t("common.page_info", "Page {{page}} of {{totalPages}}", { page, totalPages })}
+              <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${showPager ? "rotate-180" : ""}`} />
+            </span>
+            <span className="block truncate text-gray-500">
+              {t("activity.total_records", "Total Records:")} {pageCount}
+            </span>
+          </button>
+          <Button
+            variant="outline"
+            className="size-11 p-0"
+            aria-label={t("common.next", "Next")}
+            disabled={page >= totalPages}
+            onClick={() => setPage(page + 1)}
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </Button>
+        </div>
+
         <Pagination
-          className="shrink-0"
+          className={showPager ? "shrink-0" : "shrink-0 hidden md:flex"}
           page={page}
           totalPages={totalPages}
           onPageChange={setPage}
