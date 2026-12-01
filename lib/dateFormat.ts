@@ -74,3 +74,37 @@ export function formatTime(value: string | number | Date | null | undefined): st
 export function formatHourOfDay(hour: number): string {
   return formatTime(new Date(2000, 0, 1, hour, 0, 0));
 }
+
+const DAY = 86400;
+const HOUR = 3600;
+const MINUTE = 60;
+
+/** How long ago something happened, e.g. "2h ago". Returns "" for empty or invalid input. */
+export function formatTimeAgo(value: string | number | Date | null | undefined): string {
+  const d = toDate(value);
+  if (!d) return "";
+  const seconds = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+  const rtf = new Intl.RelativeTimeFormat(locale(), { style: "narrow" });
+  if (seconds >= DAY) return rtf.format(-Math.floor(seconds / DAY), "day");
+  if (seconds >= HOUR) return rtf.format(-Math.floor(seconds / HOUR), "hour");
+  if (seconds >= MINUTE) return rtf.format(-Math.floor(seconds / MINUTE), "minute");
+  return rtf.format(-seconds, "second");
+}
+
+/** Duration in its two largest units, e.g. "36d 21h", "4h 12m" or "45s". Returns "" when there is none. */
+export function formatShortDuration(seconds: number | null | undefined): string {
+  if (!seconds) return "";
+  const parts: [number, string][] = [
+    [Math.floor(seconds / DAY), "day"],
+    [Math.floor((seconds % DAY) / HOUR), "hour"],
+    [Math.floor((seconds % HOUR) / MINUTE), "minute"],
+    [Math.floor(seconds % MINUTE), "second"],
+  ];
+  const first = parts.findIndex(([value]) => value > 0);
+  if (first === -1) return "";
+  return parts
+    .slice(first, first + 2)
+    .filter(([value]) => value > 0)
+    .map(([value, unit]) => new Intl.NumberFormat(locale(), { style: "unit", unit, unitDisplay: "narrow" }).format(value))
+    .join(" ");
+}

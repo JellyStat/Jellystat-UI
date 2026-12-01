@@ -2,18 +2,20 @@ import { useCallback, useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { Users, User as UserIcon, AlertCircle } from "lucide-react";
+import { Users, User as UserIcon, AlertCircle, Film } from "lucide-react";
 import { toast } from "sonner";
 import { GridifyQueryBuilder } from "gridify-client";
 
 import client, { API_BASE } from "@/lib/api";
-import { formatDateTime, SHORT_DATE } from "@/lib/dateFormat";
+import { formatDateTime, formatShortDuration, formatTimeAgo, SHORT_DATE } from "@/lib/dateFormat";
 import { TrackedUsers } from "@/lib/models/trackedUsers";
 import useFilters from "@/components/DataTableFilters/useFilters";
 import TextFilter from "@/components/DataTableFilters/TextFilter";
 import BooleanFilter from "@/components/DataTableFilters/BooleanFilter";
 import FilterItem from "@/components/DataTableFilters/FilterItem";
-import { PageHeader, Pagination, SortableTh, Spinner, Switch } from "@/components/ui";
+import { cn, PageHeader, Pagination, SortableTh, Spinner, Switch } from "@/components/ui";
+
+const cardFocus = "focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary";
 
 interface SortStatus {
   columnAccessor: string;
@@ -118,17 +120,20 @@ export default function UsersPage() {
   };
 
   // --- RENDER HELPERS ---
+  const formatEpisode = (user: TrackedUsers) => {
+    const item = user.item;
+    const name = user.latestActivity?.name ?? t("common.unknown", "Unknown");
+    if (item?.parentIndex == null || item?.index == null) return name;
+    return `S${item.parentIndex.toString().padStart(2, "0")}E${item.index.toString().padStart(2, "0")} - ${name}`;
+  };
+
   const formatLastWatched = (user: TrackedUsers) => {
     const activity = user.latestActivity;
-    const item = user.item;
     if (!activity || !activity.dateCreated) return "-";
 
-    const name = activity.name ?? t("common.unknown", "Unknown");
-    const seriesName = activity.seriesName;
-    const episodeIndex = `S${item?.parentIndex?.toString().padStart(2, "0") ?? "??"}E${item?.index?.toString().padStart(2, "0") ?? "??"}`;
-    const hasEpisodeIndex = item?.parentIndex != null && item?.index != null;
-
-    return seriesName ? `${seriesName} : ${hasEpisodeIndex ? episodeIndex + " - " : ""}${name}` : name;
+    return activity.seriesName
+      ? `${activity.seriesName} : ${formatEpisode(user)}`
+      : (activity.name ?? t("common.unknown", "Unknown"));
   };
 
   const formatLastActivityDate = (user: TrackedUsers) => {
@@ -161,13 +166,92 @@ export default function UsersPage() {
     </div>
   );
 
-  const renderTrackedToggle = (user: TrackedUsers) => (
+  const renderTrackedToggle = (user: TrackedUsers, className?: string) => (
     <Switch
+      className={className}
       checked={!!user.tracked}
       onChange={(checked) => toggleUserTracking(user.id, checked)}
       label={<span className="sr-only">{t("common.tracked", "Tracked")}</span>}
     />
   );
+
+  const renderCard = (user: TrackedUsers) => {
+    const activity = user.latestActivity?.itemId ? user.latestActivity : null;
+    const posterUrl =
+      activity &&
+      `${API_BASE}/Proxy/Images/Items/Primary?Id=${encodeURIComponent(activity.seriesId ?? activity.itemId ?? "")}&Width=160&ServerId=${encodeURIComponent(user.serverId ?? "")}`;
+
+    return (
+      <div key={user.id} className="bg-surface border border-border rounded-2xl overflow-hidden">
+        <div className="flex items-center gap-4 px-3.5">
+          <Link href={`/users/${user.id}`} className={cn("flex-1 min-w-0 flex items-center gap-3 py-3.5", cardFocus)}>
+            <div className={cn("shrink-0", !user.tracked && "opacity-50")}>{renderAvatar(user)}</div>
+            <div className="min-w-0">
+              <div className={cn("text-sm font-bold truncate", user.tracked ? "text-gray-100" : "text-gray-400")}>
+                {user.username}
+              </div>
+              <div className="text-xs text-gray-500 truncate">
+                {activity
+                  ? [formatTimeAgo(activity.dateCreated), activity.client].filter(Boolean).join(" \u00b7 ")
+                  : t("empty.no_activity_found", "No activity found")}
+              </div>
+            </div>
+          </Link>
+          {/* Keeps the switch's size but gives it a 52x44px tap area */}
+          {renderTrackedToggle(
+            user,
+            "shrink-0 gap-0 [&>button]:after:absolute [&>button]:after:-inset-x-2.25 [&>button]:after:-inset-y-3.25",
+          )}
+        </div>
+
+        {activity && posterUrl && (
+          <Link
+            href={`/libraries/items/${activity.itemId}`}
+            className={cn("mx-3.5 p-2 flex items-center gap-3 bg-background rounded-lg", cardFocus)}
+          >
+            <div className="relative w-8 h-12 shrink-0 rounded overflow-hidden bg-surface-hover flex items-center justify-center">
+              <Film size={16} className="text-gray-500" />
+              <img
+                key={posterUrl}
+                src={posterUrl}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = "none";
+                }}
+              />
+            </div>
+            <div className="min-w-0 text-xs text-gray-500">
+              <div className="truncate">{t("common.last_watched", "Last Watched")}</div>
+              <div className="text-sm font-bold text-gray-200 truncate">
+                {activity.seriesName || activity.name || t("common.unknown", "Unknown")}
+              </div>
+              {activity.seriesName && <div className="truncate">{formatEpisode(user)}</div>}
+            </div>
+          </Link>
+        )}
+
+        {(activity || !!user.playCount) && (
+          <dl
+            className={cn(
+              "grid grid-cols-2 divide-x divide-border px-3.5 pt-3 pb-3.5 tabular-nums",
+              user.tracked ? "text-gray-100" : "text-gray-400",
+            )}
+          >
+            <div className="flex flex-col-reverse">
+              <dt className="text-xs text-gray-500">{t("common.unit.plays", "Plays")}</dt>
+              <dd className="font-bold">{(user.playCount || 0).toLocaleString()}</dd>
+            </div>
+            <div className="pl-3.5 flex flex-col-reverse">
+              <dt className="text-xs text-gray-500">{t("users.watch_time", "Watch Time")}</dt>
+              <dd className="font-bold">{formatShortDuration(user.playDuration) || "-"}</dd>
+            </div>
+          </dl>
+        )}
+      </div>
+    );
+  };
 
   return (
     <>
@@ -185,7 +269,7 @@ export default function UsersPage() {
         />
 
         {/* Main Table Container */}
-        <div className="bg-surface border border-border rounded-2xl shadow-xl shadow-black/20 overflow-hidden flex flex-col relative min-h-[400px]">
+        <div className="md:bg-surface md:border md:border-border md:rounded-2xl md:shadow-xl md:shadow-black/20 overflow-hidden flex flex-col relative min-h-[400px]">
           {/* Loading Overlay */}
           {loading && (
             <div className="absolute inset-0 z-20 bg-surface/50 backdrop-blur-sm flex flex-col items-center justify-center animate-in fade-in">
@@ -204,44 +288,21 @@ export default function UsersPage() {
           )}
 
           {/* Mobile: filter + card list */}
-          <div className="md:hidden p-3 bg-background/60 border-b border-border">
+          <div className="md:hidden pb-3">
             <TextFilter
               keyName="userName"
               value={getFilterValueOrDefault("userName", "") as string}
               onChange={(val) => applyFilter("userName", val)}
             />
           </div>
-          <div className="md:hidden flex-1 divide-y divide-border">
+          <div className="md:hidden flex-1 pb-3 flex flex-col gap-3">
             {!loading && userData.length === 0 ? (
               <div className="p-12 text-center text-gray-500">
                 <Users size={40} className="mx-auto mb-3 opacity-20" />
                 <span className="font-medium">{t("empty.no_users_found", "No users found")}</span>
               </div>
             ) : (
-              userData.map((user) => (
-                <div key={user.id} className="p-4 flex items-center gap-3">
-                  <div className="shrink-0">{renderAvatar(user)}</div>
-                  <div className="flex-1 min-w-0">
-                    <Link
-                      href={`/users/${user.id}`}
-                      className="block text-sm font-bold text-gray-100 hover:text-accent transition-colors truncate"
-                    >
-                      {user.username}
-                    </Link>
-                    <div className="text-xs text-gray-400 truncate mt-0.5">
-                      {user.latestActivity?.itemId ? formatLastWatched(user) : "-"}
-                    </div>
-                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-xs font-mono text-gray-500">
-                      <span>
-                        <span className="text-gray-300 font-bold">{user.playCount || 0}</span> {t("common.unit.plays", "Plays")}
-                      </span>
-                      <span>{user.playDuration?.secondsToDurationString?.() || "-"}</span>
-                      <span>{formatLastActivityDate(user)}</span>
-                    </div>
-                  </div>
-                  <div className="shrink-0">{renderTrackedToggle(user)}</div>
-                </div>
-              ))
+              userData.map(renderCard)
             )}
           </div>
 
