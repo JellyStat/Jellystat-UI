@@ -563,7 +563,7 @@ function DesignerShell() {
         </ToolButton>
         <div className="flex-1" />
         {state.doc.id && (
-          <ToolButton title={dt("common.schedules_and_webhooks", "Schedules & webhooks")} onClick={() => setShowSchedules(true)}>
+          <ToolButton title={dt("common.schedules", "Schedules")} onClick={() => setShowSchedules(true)}>
             <CalendarClock size={16} />
           </ToolButton>
         )}

@@ -88,7 +88,7 @@ const sections = (): { key: string; title: string; body: ReactNode }[] => [
               "reports.designer.help.start_preview",
               "**Preview** (eye icon) shows the finished pages with live data, including the extra pages growing tables add.",
             ),
-            rich("reports.designer.help.start_save", "Save, then use Schedules & webhooks to deliver the report automatically."),
+            rich("reports.designer.help.start_save", "Save, then use Schedules to deliver the report automatically."),
           ]}
         />
       </>
@@ -352,36 +352,28 @@ const sections = (): { key: string; title: string; body: ReactNode }[] => [
   },
   {
     key: "export",
-    title: dt("reports.designer.help.export_title", "Exports & delivery"),
+    title: dt("reports.designer.help.export_title", "Exports"),
     body: (
-      <>
-        <Table
-          head={[dt("common.export", "Export"), dt("reports.designer.help.export_col_notes", "Notes")]}
-          rows={[
-            [
-              dt("reports.designer.pdf_server_vector", "PDF (server, vector)"),
-              dt("reports.designer.help.export_pdf", "Sharp text, fonts embedded, clickable links. Best for sharing and schedules."),
-            ],
-            [dt("reports.designer.help.export_png_svg_name", "PNG / SVG of this page (server)"), dt("reports.designer.help.export_png_svg", "One page as an image; SVG keeps links.")],
-            [dt("reports.designer.html_server", "HTML (server)"), dt("reports.designer.help.export_html", "A standalone page with all pages, fonts and links.")],
-            [dt("reports.designer.data_as_json_server", "Data as JSON (server)"), dt("reports.designer.help.export_json", "The data behind the report.")],
-            [dt("reports.designer.help.export_browser_name", "PNG / PDF (in browser)"), dt("reports.designer.help.export_browser", "Captures what you see; no clickable links.")],
-            [
-              dt("reports.designer.report_definition_json", "Report definition (.json)"),
-              dt(
-                "reports.designer.help.export_definition",
-                "The design itself, to back up or import elsewhere. Also on the Reports screen. Imports are checked first, and schedules aren't included.",
-              ),
-            ],
-          ]}
-        />
-        <P>
-          {rich(
-            "reports.designer.help.export_delivery",
-            "Saved reports can be delivered on a schedule or by webhook (generic, Discord or JSON) with Schedules & webhooks in the toolbar.",
-          )}
-        </P>
-      </>
+      <Table
+        head={[dt("common.export", "Export"), dt("reports.designer.help.export_col_notes", "Notes")]}
+        rows={[
+          [
+            dt("reports.designer.pdf_server_vector", "PDF (server, vector)"),
+            dt("reports.designer.help.export_pdf", "Sharp text, fonts embedded, clickable links. Best for sharing and schedules."),
+          ],
+          [dt("reports.designer.help.export_png_svg_name", "PNG / SVG of this page (server)"), dt("reports.designer.help.export_png_svg", "One page as an image; SVG keeps links.")],
+          [dt("reports.designer.html_server", "HTML (server)"), dt("reports.designer.help.export_html", "A standalone page with all pages, fonts and links.")],
+          [dt("reports.designer.data_as_json_server", "Data as JSON (server)"), dt("reports.designer.help.export_json", "The data behind the report.")],
+          [dt("reports.designer.help.export_browser_name", "PNG / PDF (in browser)"), dt("reports.designer.help.export_browser", "Captures what you see; no clickable links.")],
+          [
+            dt("reports.designer.report_definition_json", "Report definition (.json)"),
+            dt(
+              "reports.designer.help.export_definition",
+              "The design itself, to back up or import elsewhere. Also on the Reports screen. Imports are checked first, and schedules aren't included.",
+            ),
+          ],
+        ]}
+      />
     ),
   },
   {

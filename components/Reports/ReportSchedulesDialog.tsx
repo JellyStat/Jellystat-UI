@@ -8,6 +8,12 @@ import { formatDateTime } from "@/lib/dateFormat";
 import type { ExportFormat, ReportParameter, ReportSchedule, WebhookType } from "@/lib/models/reports";
 import { Field, NumberInput, Select, TextInput, Toggle } from "./designer/controls";
 import ParameterInput from "./ParameterInput";
+import WebhookTypeSelect, {
+  isSignedWebhook,
+  REPORT_WEBHOOK_TYPES,
+  WEBHOOK_URL_PLACEHOLDER,
+  webhookSecretLabel,
+} from "@/components/Webhooks/WebhookTypeSelect";
 import { Badge, ConfirmButton, Modal, ModalPanel, ModalTitle, Spinner } from "@/components/ui";
 
 interface Props {
@@ -56,26 +62,16 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
     { value: "json", label: t("reports.format_json", "JSON data") },
   ];
 
-  const WEBHOOK_TYPES: { value: WebhookType; label: string; help: string }[] = [
-    {
-      value: "discord",
-      label: "Discord",
-      help: t("reports.webhook_discord_help", "Posts the message with the file attached."),
-    },
-    {
-      value: "generic",
-      label: t("reports.webhook_generic", "Generic (multipart)"),
-      help: t("reports.webhook_generic_help", "multipart/form-data with a JSON 'payload' part and the 'file'."),
-    },
-    {
-      value: "json",
-      label: "JSON",
-      help: t(
-        "reports.webhook_json_help",
-        "application/json with metadata and the file as base64 (or the data rows for JSON).",
-      ),
-    },
-  ];
+  const WEBHOOK_HELP: Record<WebhookType, string> = {
+    discord: t("reports.webhook_discord_help", "Posts the message with the file attached."),
+    gotify: t("reports.webhook_gotify_help", "Posts the message only: Gotify can't receive files."),
+    ntfy: t("reports.webhook_ntfy_help", "Posts the message with the file attached. The ntfy server must allow attachments."),
+    generic: t("reports.webhook_generic_help", "multipart/form-data with a JSON 'payload' part and the 'file'."),
+    json: t(
+      "reports.webhook_json_help",
+      "application/json with metadata and the file as base64 (or the data rows for JSON).",
+    ),
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -144,6 +140,9 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
   };
 
   const intervalValue = (m: number) => (INTERVALS.some((i) => i.value === String(m)) ? String(m) : "custom");
+  // The server drops the saved secret when the type changes
+  const secretSaved =
+    !!editing?.hasSecret && schedules.find((s) => s.id === editing.id)?.webhookType === editing.webhookType;
   const set = (patch: Partial<ReportSchedule>) => setEditing((s) => (s ? { ...s, ...patch } : s));
 
   return (
@@ -151,7 +150,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
         <ModalPanel className="p-0 md:p-0 max-w-3xl max-h-[92dvh] flex flex-col overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3 border-b border-border">
             <ModalTitle className="flex items-center gap-2 text-lg font-bold text-white">
-              <CalendarClock size={20} className="text-accent" /> {t("common.schedules_and_webhooks", "Schedules & webhooks")}
+              <CalendarClock size={20} className="text-accent" /> {t("common.schedules", "Schedules")}
             </ModalTitle>
             <button
               type="button"
@@ -279,38 +278,36 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                     </div>
                   </Field>
                   <Field label={t("reports.schedule_webhook_type", "Webhook type")}>
-                    <Select
+                    <WebhookTypeSelect
+                      types={REPORT_WEBHOOK_TYPES}
                       value={editing.webhookType}
-                      options={WEBHOOK_TYPES.map((w) => ({ value: w.value, label: w.label }))}
-                      onChange={(v) => set({ webhookType: v })}
+                      onChange={(v) => set({ webhookType: v, webhookSecret: null })}
+                      labels={{ generic: t("reports.webhook_generic", "Generic (multipart)") }}
                     />
                   </Field>
                   <Field label={t("reports.schedule_format", "File format")}>
                     <Select value={editing.format} options={FORMATS} onChange={(v) => set({ format: v })} />
                   </Field>
                 </div>
-                <p className="text-xs text-gray-500 -mt-1">{WEBHOOK_TYPES.find((w) => w.value === editing.webhookType)?.help}</p>
+                <p className="text-xs text-gray-500 -mt-1">{WEBHOOK_HELP[editing.webhookType]}</p>
                 <Field label={t("reports.schedule_webhook_url", "Webhook URL")}>
                   <TextInput
                     value={editing.webhookUrl}
-                    placeholder="https://discord.com/api/webhooks/..."
+                    placeholder={WEBHOOK_URL_PLACEHOLDER[editing.webhookType]}
                     onChange={(v) => set({ webhookUrl: v.trim() })}
                   />
                 </Field>
                 {editing.webhookType !== "discord" && (
-                  <Field
-                    label={
-                      editing.hasSecret
-                        ? t(
-                            "common.signing_secret_saved",
-                            "Signing secret (saved; type to replace, clear the box and save to remove)",
-                          )
-                        : t("common.signing_secret", "Signing secret (optional)")
-                    }
-                  >
+                  <Field label={webhookSecretLabel(t, editing.webhookType, secretSaved)}>
                     <TextInput
                       value={editing.webhookSecret ?? ""}
-                      placeholder={editing.hasSecret ? "••••••••" : "Adds X-Jellystat-Signature: sha256=HMAC(body)"}
+                      placeholder={
+                        secretSaved
+                          ? "••••••••"
+                          : isSignedWebhook(editing.webhookType)
+                            ? "Adds X-Jellystat-Signature: sha256=HMAC(body)"
+                            : undefined
+                      }
                       onChange={(v) => set({ webhookSecret: v })}
                     />
                   </Field>

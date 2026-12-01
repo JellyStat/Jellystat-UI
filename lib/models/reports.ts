@@ -1,3 +1,5 @@
+import type { EventWebhookType } from "./webhooks";
+
 // Mirrors Models/Reports in JellyStat-API-Core. The definition is shared by every renderer (designer, viewer,
 // server SVG/HTML/PNG/PDF), so keep both sides in sync. Coordinates and sizes are CSS px at 96 DPI.
 
@@ -5,7 +7,7 @@ export type ReportElementType = "text" | "metric" | "table" | "chart" | "image" 
 export type ChartKind = "bar" | "horizontalBar" | "line" | "area" | "pie" | "donut";
 export type FieldType = "string" | "number" | "integer" | "boolean" | "date" | "duration" | "bytes" | "enum";
 export type ExportFormat = "json" | "svg" | "html" | "png" | "pdf";
-export type WebhookType = "generic" | "discord" | "json";
+export type WebhookType = EventWebhookType | "json";
 
 export interface ReportDefinition {
   version: number;

@@ -1,6 +1,6 @@
 import type WebhookEvents from "./enums/WebhookEvents";
 
-export type EventWebhookType = "generic" | "discord";
+export type EventWebhookType = "generic" | "discord" | "gotify" | "ntfy";
 
 export interface EventWebhook {
   /** Omit to create a new webhook. */

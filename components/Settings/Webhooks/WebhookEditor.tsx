@@ -20,6 +20,12 @@ import {
   Textarea,
   useDiscardGuard,
 } from "@/components/ui";
+import WebhookTypeSelect, {
+  EVENT_WEBHOOK_TYPES,
+  isSignedWebhook,
+  WEBHOOK_URL_PLACEHOLDER,
+  webhookSecretLabel,
+} from "@/components/Webhooks/WebhookTypeSelect";
 import { webhookEventText } from "./webhookEventText";
 
 type Props = {
@@ -35,6 +41,14 @@ const ALL_SERVERS = "__all__";
 const DEFAULT_TEMPLATE = `{
   "text": "{{data.user.name}} is watching {{data.item.name}} on {{server.name}}"
 }`;
+
+// The field each service shows as the message
+const TEMPLATE_FIELD: Record<EventWebhookType, string> = {
+  discord: "content",
+  generic: "text",
+  gotify: "message",
+  ntfy: "message",
+};
 
 export const emptyWebhook = (): EventWebhook => ({
   name: "",
@@ -75,10 +89,8 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
   const toggleEvent = (key: WebhookEvents, on: boolean) =>
     set({ events: on ? [...draft.events, key] : draft.events.filter((e) => e !== key) });
 
-  const typeLabels: Record<EventWebhookType, string> = {
-    discord: t("settings.webhook_type_discord", "Discord"),
-    generic: t("settings.webhook_type_generic", "Generic JSON"),
-  };
+  // The server drops the saved secret when the type changes
+  const secretSaved = !!draft.hasSecret && draft.type === webhook.type;
   const serverLabel = (id: string) =>
     id === ALL_SERVERS
       ? t("settings.webhook_all_servers", "All servers")
@@ -118,13 +130,10 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
             <Input id="webhook-name" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
           </Field>
           <Field label={t("common.type", "Type")}>
-            <Select<EventWebhookType>
-              data={[{ value: "discord" }, { value: "generic" }]}
+            <WebhookTypeSelect
+              types={EVENT_WEBHOOK_TYPES}
               value={draft.type}
-              onChange={(v) => set({ type: v })}
-              labelFn={(v) => typeLabels[v]}
-              widthPx={0}
-              className="w-full"
+              onChange={(v) => set({ type: v, secret: null })}
             />
           </Field>
         </div>
@@ -133,7 +142,7 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
           <Input
             id="webhook-url"
             value={draft.url}
-            placeholder={draft.type === "discord" ? "https://discord.com/api/webhooks/..." : "https://example.com/hooks/jellystat"}
+            placeholder={WEBHOOK_URL_PLACEHOLDER[draft.type]}
             onChange={(e) => set({ url: e.target.value.trim() })}
           />
         </Field>
@@ -167,19 +176,14 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
               className="w-full"
             />
           </Field>
-          {draft.type === "generic" && (
-            <Field
-              label={
-                draft.hasSecret
-                  ? t("common.signing_secret_saved", "Signing secret (saved; type to replace, clear the box and save to remove)")
-                  : t("common.signing_secret", "Signing secret (optional)")
-              }
-              htmlFor="webhook-secret"
-            >
+          {draft.type !== "discord" && (
+            <Field label={webhookSecretLabel(t, draft.type, secretSaved)} htmlFor="webhook-secret">
               <Input
                 id="webhook-secret"
                 value={draft.secret ?? ""}
-                placeholder={draft.hasSecret ? "••••••••" : "X-Jellystat-Signature: sha256=HMAC(body)"}
+                placeholder={
+                  secretSaved ? "••••••••" : isSignedWebhook(draft.type) ? "X-Jellystat-Signature: sha256=HMAC(body)" : undefined
+                }
                 onChange={(e) => set({ secret: e.target.value })}
               />
             </Field>
@@ -227,7 +231,7 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
             setUseTemplate(v);
             if (v && !draft.payloadTemplate) {
               set({
-                payloadTemplate: draft.type === "discord" ? DEFAULT_TEMPLATE.replace('"text"', '"content"') : DEFAULT_TEMPLATE,
+                payloadTemplate: DEFAULT_TEMPLATE.replace("text", TEMPLATE_FIELD[draft.type]),
               });
             }
           }}

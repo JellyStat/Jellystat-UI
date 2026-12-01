@@ -111,7 +111,7 @@ export default function WebhooksPage() {
         title={t("common.webhooks", "Webhooks")}
         description={t(
           "settings.webhooks_subtitle",
-          "Post playback and new media events to Discord or any URL as they happen. Scheduled reports are set up from each report.",
+          "Post playback and new media events to Discord, Gotify, ntfy or any URL as they happen. Scheduled reports are set up from each report.",
         )}
       />
 
