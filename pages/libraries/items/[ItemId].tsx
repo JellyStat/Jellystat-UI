@@ -20,7 +20,7 @@ import NotFound from "@/components/ErrorCards/NotFound";
 import ItemImage from "@/components/ItemImage/ItemImage";
 import Link from "next/link";
 import ItemOptions from "@/components/ItemPage/ItemOptionsTab";
-import { Spinner } from "@/components/ui";
+import { Spinner, TabBar } from "@/components/ui";
 
 export default function ItemPage() {
   const router = useRouter();
@@ -129,10 +129,10 @@ export default function ItemPage() {
   }
 
   const tabs = [
-    { id: "overview", label: t("nav.overview", "Overview"), icon: Info },
-    ...(showMediaTab ? [{ id: "media", label: t("common.media", "Media"), icon: Film }] : []),
-    { id: "activity", label: t("nav.activity", "Activity"), icon: ActivityIcon },
-    ...(showOptionsTab ? [{ id: "options", label: t("common.tab_options", "Options"), icon: Settings }] : []),
+    { value: "overview", label: t("nav.overview", "Overview"), icon: Info },
+    ...(showMediaTab ? [{ value: "media", label: t("common.media", "Media"), icon: Film }] : []),
+    { value: "activity", label: t("nav.activity", "Activity"), icon: ActivityIcon },
+    ...(showOptionsTab ? [{ value: "options", label: t("common.tab_options", "Options"), icon: Settings }] : []),
   ];
 
   return (
@@ -265,33 +265,13 @@ export default function ItemPage() {
 
             {/* Content Tabs */}
             <div className="flex flex-col w-full">
-              {/* Glassmorphic Tab Container */}
-              <div className="flex overflow-x-auto custom-scrollbar mb-6">
-                <div className="flex items-center p-1.5 bg-surface/60 backdrop-blur-xl border border-border rounded-2xl shadow-inner w-max shrink-0 min-w-full sm:min-w-0">
-                  {tabs.map((tab) => {
-                    const Icon = tab.icon;
-                    const isActive = activeTab === tab.id;
-
-                    return (
-                      <button
-                        key={tab.id}
-                        onClick={() => setAndStoreActiveTab(tab.id)}
-                        className={`flex flex-1 sm:flex-none justify-center items-center gap-2 sm:gap-2.5 px-3 sm:px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 group ${
-                          isActive
-                            ? "bg-accent text-black shadow-md shadow-accent/20"
-                            : "text-gray-400 hover:text-white hover:bg-surface-hover"
-                        }`}
-                      >
-                        <Icon
-                          size={18}
-                          className={`transition-colors ${isActive ? "text-black" : "text-gray-500 group-hover:text-gray-200"}`}
-                        />
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <TabBar
+                tabs={tabs}
+                value={activeTab}
+                onChange={setAndStoreActiveTab}
+                label={item.name ?? String(ItemId)}
+                className="mb-6"
+              />
 
               {/* Tab Panels */}
               <div className="relative w-full">

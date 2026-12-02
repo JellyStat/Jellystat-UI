@@ -16,7 +16,7 @@ import NotFound from "@/components/ErrorCards/NotFound";
 import LibraryOptions from "@/components/LibraryPage/LibraryOptionsTab";
 import permissionsManager from "@/lib/permissionsManager";
 import Permissions from "@/lib/models/enums/Permissions";
-import { Spinner } from "@/components/ui";
+import { Spinner, TabBar } from "@/components/ui";
 
 export default function LibraryPage() {
   const router = useRouter();
@@ -83,10 +83,10 @@ export default function LibraryPage() {
   }
 
   const tabs = [
-    { id: "overview", label: t("nav.overview", "Overview"), icon: Info },
-    { id: "media", label: t("common.media", "Media"), icon: Film },
-    { id: "activity", label: t("nav.activity", "Activity"), icon: ActivityIcon },
-    ...(showOptionsTab ? [{ id: "options", label: t("common.tab_options", "Options"), icon: Settings }] : []),
+    { value: "overview", label: t("nav.overview", "Overview"), icon: Info },
+    { value: "media", label: t("common.media", "Media"), icon: Film },
+    { value: "activity", label: t("nav.activity", "Activity"), icon: ActivityIcon },
+    ...(showOptionsTab ? [{ value: "options", label: t("common.tab_options", "Options"), icon: Settings }] : []),
   ];
 
   const LibraryIcon = LibraryTypeIcons[lib?.type ?? ""] ?? ImageIcon;
@@ -130,33 +130,15 @@ export default function LibraryPage() {
                   {lib.name ?? LibraryId}
                 </h1>
 
-                {/* Horizontal Scrollable Tabs */}
-                <div className="flex overflow-x-auto custom-scrollbar w-full sm:w-auto">
-                  <div className="flex items-center p-1.5 bg-background/50 border border-border rounded-2xl shadow-inner w-max shrink-0 min-w-full sm:min-w-0">
-                    {tabs.map((tab) => {
-                      const Icon = tab.icon;
-                      const isActive = activeTab === tab.id;
-
-                      return (
-                        <button
-                          key={tab.id}
-                          onClick={() => setAndStoreActiveTab(tab.id)}
-                          className={`flex flex-1 sm:flex-none justify-center items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 group ${
-                            isActive
-                              ? "bg-accent text-black shadow-md shadow-accent/20"
-                              : "text-gray-400 hover:text-white hover:bg-surface-hover"
-                          }`}
-                        >
-                          <Icon
-                            size={16}
-                            className={`transition-colors ${isActive ? "text-black" : "text-gray-500 group-hover:text-gray-200"}`}
-                          />
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                <TabBar
+                  tabs={tabs}
+                  value={activeTab}
+                  onChange={setAndStoreActiveTab}
+                  label={lib.name ?? String(LibraryId)}
+                  size="sm"
+                  className="w-full sm:w-auto"
+                  barClassName="bg-background/50 backdrop-blur-none"
+                />
               </div>
             </div>
 

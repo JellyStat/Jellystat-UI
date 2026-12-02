@@ -45,6 +45,7 @@ export {
   type SegmentedOption,
 } from './inputs/SegmentedControl';
 export { default as Select, type SelectOption, type SelectProps } from './inputs/Select';
+export { default as TabBar, type TabBarItem, type TabBarProps } from './inputs/TabBar';
 
 export { default as Card, type CardProps } from './layout/Card';
 export { default as IconChip, type IconChipProps } from './layout/IconChip';

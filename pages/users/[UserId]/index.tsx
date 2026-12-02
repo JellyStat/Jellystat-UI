@@ -14,7 +14,7 @@ import { Users } from "@/lib/models/users";
 import NotFound from "@/components/ErrorCards/NotFound";
 import UserActivity from "@/components/UserPage/UserActivityTab";
 import UserTimeline from "@/components/UserPage/UserTimelineTab";
-import { Spinner } from "@/components/ui";
+import { Spinner, TabBar } from "@/components/ui";
 
 export default function LibraryPage() {
   const router = useRouter();
@@ -70,9 +70,9 @@ export default function LibraryPage() {
   }
 
   const tabs = [
-    { id: "overview", label: t("nav.overview", "Overview"), icon: Info },
-    { id: "activity", label: t("nav.activity", "Activity"), icon: ActivityIcon },
-    { id: "timeline", label: t("nav.timeline", "Timeline"), icon: GitCommitVertical },
+    { value: "overview", label: t("nav.overview", "Overview"), icon: Info },
+    { value: "activity", label: t("nav.activity", "Activity"), icon: ActivityIcon },
+    { value: "timeline", label: t("nav.timeline", "Timeline"), icon: GitCommitVertical },
   ];
 
   // const UserIcon = LibraryTypeIcons[lib?.type ?? ""] ?? ImageIcon;
@@ -127,33 +127,15 @@ export default function LibraryPage() {
                   {user.username ?? UserId}
                 </h1>
 
-                {/* Horizontal Scrollable Tabs */}
-                <div className="flex overflow-x-auto custom-scrollbar w-full sm:w-auto">
-                  <div className="flex items-center p-1.5 bg-background/50 border border-border rounded-2xl shadow-inner w-max shrink-0 min-w-full sm:min-w-0">
-                    {tabs.map((tab) => {
-                      const Icon = tab.icon;
-                      const isActive = activeTab === tab.id;
-
-                      return (
-                        <button
-                          key={tab.id}
-                          onClick={() => setAndStoreActiveTab(tab.id)}
-                          className={`flex flex-1 sm:flex-none justify-center items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 group ${
-                            isActive
-                              ? "bg-accent text-black shadow-md shadow-accent/20"
-                              : "text-gray-400 hover:text-white hover:bg-surface-hover"
-                          }`}
-                        >
-                          <Icon
-                            size={16}
-                            className={`transition-colors ${isActive ? "text-black" : "text-gray-500 group-hover:text-gray-200"}`}
-                          />
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                <TabBar
+                  tabs={tabs}
+                  value={activeTab}
+                  onChange={setAndStoreActiveTab}
+                  label={user.username ?? String(UserId)}
+                  size="sm"
+                  className="w-full sm:w-auto"
+                  barClassName="bg-background/50 backdrop-blur-none"
+                />
               </div>
             </div>
 

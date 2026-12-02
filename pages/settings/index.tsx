@@ -31,7 +31,7 @@ import versionManager from "@/lib/versionManager";
 import client from "@/lib/api";
 import permissionsManager from "@/lib/permissionsManager";
 import Permissions from "@/lib/models/enums/Permissions";
-import { Select } from "@/components/ui";
+import { Select, TabBar } from "@/components/ui";
 
 const hourFormatOptions: HourFormat[] = ["auto", "12", "24"];
 
@@ -76,16 +76,6 @@ export default function SettingsPage() {
     fetchVersionInfo();
   }, [fetchVersionInfo]);
 
-  // Keep the active tab visible inside the horizontally scrollable tab bar (mobile)
-  useEffect(() => {
-    if (typeof document === "undefined") {
-      return;
-    }
-    document
-      .getElementById(`settings-tab-${activeTab}`)
-      ?.scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" });
-  }, [activeTab, isAdmin]);
-
   const setAndStoreActiveTab = (tab: string) => {
     setActiveTab(tab);
     localStorage.setItem("PREF_SETTINGS_TAB", tab);
@@ -93,13 +83,13 @@ export default function SettingsPage() {
   };
 
   const tabs = [
-    { id: "settings", label: t("settings.tab_general", "General"), icon: Settings, IsAdmin: false },
-    { id: "servers", label: t("settings.tab_servers_users", "Servers & Users"), icon: Server, IsAdmin: true },
-    { id: "integrations", label: t("settings.tab_integrations", "Integrations"), icon: Plug, IsAdmin: true },
-    { id: "librarySettings", label: t("common.library", "Library"), icon: Library, IsAdmin: true },
-    { id: "migrations", label: t("common.activity_migration", "Activity Migration"), icon: ArrowLeftRight, IsAdmin: true },
-    { id: "backups", label: t("common.backups", "Backups"), icon: Archive, IsAdmin: true },
-    { id: "tasks", label: t("common.background_tasks", "Background Tasks"), icon: Terminal, IsAdmin: true },
+    { value: "settings", label: t("settings.tab_general", "General"), icon: Settings, IsAdmin: false },
+    { value: "servers", label: t("settings.tab_servers_users", "Servers & Users"), icon: Server, IsAdmin: true },
+    { value: "integrations", label: t("settings.tab_integrations", "Integrations"), icon: Plug, IsAdmin: true },
+    { value: "librarySettings", label: t("common.library", "Library"), icon: Library, IsAdmin: true },
+    { value: "migrations", label: t("common.activity_migration", "Activity Migration"), icon: ArrowLeftRight, IsAdmin: true },
+    { value: "backups", label: t("common.backups", "Backups"), icon: Archive, IsAdmin: true },
+    { value: "tasks", label: t("common.background_tasks", "Background Tasks"), icon: Terminal, IsAdmin: true },
   ];
 
   const updateUI = useCallback(async () => {
@@ -125,38 +115,15 @@ export default function SettingsPage() {
       <div className="w-full min-h-screen">
         {/* Top Navigation Bar */}
         <div className="max-w-[1600px] mx-auto sm:px-6 sm:pt-6 animate-in slide-in-from-top-4 duration-500">
-          <div className="flex overflow-x-auto custom-scrollbar pb-2 sm:pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
-            {/* Glassmorphic Tab Container */}
-            {/* When the tabs don't fit they scroll: shrink-0 + w-max let the background grow with them
-                (a flex child shrinks to its container otherwise); min-w-full fills the row when they fit. */}
-            <div className="flex items-center p-1.5 bg-surface/60 backdrop-blur-xl border border-border rounded-2xl shadow-inner shrink-0 w-max min-w-full justify-between">
-              {tabs
-                .filter((tab) => !tab.IsAdmin || isAdmin)
-                .map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.id;
-
-                  return (
-                    <button
-                      key={tab.id}
-                      id={`settings-tab-${tab.id}`}
-                      onClick={() => setAndStoreActiveTab(tab.id)}
-                      className={`flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 group ${
-                        isActive
-                          ? "bg-accent text-black shadow-md shadow-accent/20"
-                          : "text-gray-400 hover:text-white hover:bg-surface-hover"
-                      }`}
-                    >
-                      <Icon
-                        size={18}
-                        className={`transition-colors ${isActive ? "text-black" : "text-gray-500 group-hover:text-gray-200"}`}
-                      />
-                      {tab.label}
-                    </button>
-                  );
-                })}
-            </div>
-          </div>
+          {/* min-w-full fills the row when the pills fit; they scroll when they don't. */}
+          <TabBar
+            tabs={tabs.filter((tab) => !tab.IsAdmin || isAdmin)}
+            value={activeTab}
+            onChange={setAndStoreActiveTab}
+            label={t("nav.settings", "Settings")}
+            className="pb-2 sm:pb-4"
+            barClassName="min-w-full justify-between"
+          />
         </div>
 
         {/* Active Tab Panel */}
