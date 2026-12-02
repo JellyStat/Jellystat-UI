@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import client from "@/lib/api";
 import { formatDateTime } from "@/lib/dateFormat";
 import type { ExportFormat, ReportParameter, ReportSchedule, WebhookType } from "@/lib/models/reports";
-import { Field, NumberInput, Select, TextInput, Toggle } from "./designer/controls";
 import ParameterInput from "./ParameterInput";
 import WebhookTypeSelect, {
   isSignedWebhook,
@@ -14,7 +13,21 @@ import WebhookTypeSelect, {
   WEBHOOK_URL_PLACEHOLDER,
   webhookSecretLabel,
 } from "@/components/Webhooks/WebhookTypeSelect";
-import { Badge, ConfirmButton, Modal, ModalPanel, ModalTitle, Spinner } from "@/components/ui";
+import {
+  Badge,
+  ConfirmButton,
+  Field,
+  Input,
+  inputClass,
+  Modal,
+  ModalPanel,
+  ModalTitle,
+  NumberField,
+  Select,
+  Spinner,
+  Switch,
+  Textarea,
+} from "@/components/ui";
 
 interface Props {
   reportId: string;
@@ -260,20 +273,27 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
             {editing && (
               <div className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <Field label={t("common.name", "Name")}>
-                    <TextInput value={editing.name} onChange={(v) => set({ name: v })} />
+                  <Field label={t("common.name", "Name")} htmlFor="schedule-name">
+                    <Input id="schedule-name" value={editing.name} onChange={(e) => set({ name: e.target.value })} />
                   </Field>
                   <Field label={t("reports.schedule_repeat", "Repeat")}>
                     <div className="flex gap-2">
-                      <Select
+                      <Select<string>
+                        data={INTERVALS.map((i) => ({ value: i.value }))}
                         value={intervalValue(editing.intervalMinutes)}
-                        options={INTERVALS}
+                        labelFn={(v) => INTERVALS.find((i) => i.value === v)?.label ?? v}
                         onChange={(v) => set({ intervalMinutes: v === "custom" ? 120 : Number(v) })}
+                        widthPx={0}
+                        className="flex-1 min-w-0"
                       />
                       {intervalValue(editing.intervalMinutes) === "custom" && (
-                        <div className="w-28 shrink-0">
-                          <NumberInput value={editing.intervalMinutes} min={5} onChange={(v) => set({ intervalMinutes: v ?? 60 })} />
-                        </div>
+                        <NumberField
+                          value={editing.intervalMinutes}
+                          min={5}
+                          onChange={(v) => set({ intervalMinutes: v ?? 60 })}
+                          ariaLabel={t("reports.schedule_repeat", "Repeat")}
+                          className={inputClass({}, "w-28 shrink-0")}
+                        />
                       )}
                     </div>
                   </Field>
@@ -286,20 +306,29 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                     />
                   </Field>
                   <Field label={t("reports.schedule_format", "File format")}>
-                    <Select value={editing.format} options={FORMATS} onChange={(v) => set({ format: v })} />
+                    <Select<ExportFormat>
+                      data={FORMATS.map((f) => ({ value: f.value }))}
+                      value={editing.format}
+                      labelFn={(v) => FORMATS.find((f) => f.value === v)?.label ?? v}
+                      onChange={(v) => set({ format: v })}
+                      widthPx={0}
+                      className="w-full"
+                    />
                   </Field>
                 </div>
                 <p className="text-xs text-gray-500 -mt-1">{WEBHOOK_HELP[editing.webhookType]}</p>
-                <Field label={t("reports.schedule_webhook_url", "Webhook URL")}>
-                  <TextInput
+                <Field label={t("reports.schedule_webhook_url", "Webhook URL")} htmlFor="schedule-url">
+                  <Input
+                    id="schedule-url"
                     value={editing.webhookUrl}
                     placeholder={WEBHOOK_URL_PLACEHOLDER[editing.webhookType]}
-                    onChange={(v) => set({ webhookUrl: v.trim() })}
+                    onChange={(e) => set({ webhookUrl: e.target.value.trim() })}
                   />
                 </Field>
                 {editing.webhookType !== "discord" && (
-                  <Field label={webhookSecretLabel(t, editing.webhookType, secretSaved)}>
-                    <TextInput
+                  <Field label={webhookSecretLabel(t, editing.webhookType, secretSaved)} htmlFor="schedule-secret">
+                    <Input
+                      id="schedule-secret"
                       value={editing.webhookSecret ?? ""}
                       placeholder={
                         secretSaved
@@ -308,12 +337,18 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                             ? "Adds X-Jellystat-Signature: sha256=HMAC(body)"
                             : undefined
                       }
-                      onChange={(v) => set({ webhookSecret: v })}
+                      onChange={(e) => set({ webhookSecret: e.target.value })}
                     />
                   </Field>
                 )}
-                <Field label={t("reports.schedule_message", "Message")}>
-                  <TextInput multiline rows={2} value={editing.message ?? ""} onChange={(v) => set({ message: v || null })} />
+                <Field label={t("reports.schedule_message", "Message")} htmlFor="schedule-message">
+                  <Textarea
+                    id="schedule-message"
+                    rows={2}
+                    className="font-mono resize-y"
+                    value={editing.message ?? ""}
+                    onChange={(e) => set({ message: e.target.value || null })}
+                  />
                 </Field>
                 {parameters.length > 0 && (
                   <Field label={t("common.parameters", "Parameters")}>
@@ -324,6 +359,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                           <ParameterInput
                             parameter={p}
                             className="flex-1"
+                            size="lg"
                             source={{ reportId }}
                             values={editing.parameters ?? {}}
                             emptyLabel={p.type === "lookup" ? t("common.all", "All") : t("common.default", "Default")}
@@ -343,7 +379,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                     </div>
                   </Field>
                 )}
-                <Toggle label={t("common.enabled", "Enabled")} checked={editing.enabled} onChange={(v) => set({ enabled: v })} />
+                <Switch label={t("common.enabled", "Enabled")} checked={editing.enabled} onChange={(v) => set({ enabled: v })} />
               </div>
             )}
           </div>

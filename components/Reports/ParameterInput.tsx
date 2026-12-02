@@ -4,7 +4,7 @@ import { Check, ChevronDown, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import client from "@/lib/api";
 import type { ReportDefinition, ReportParameter, ReportParameterOption } from "@/lib/models/reports";
-import { Spinner } from "@/components/ui";
+import { inputClass as uiInputClass, Select, Spinner } from "@/components/ui";
 import { dt } from "./designer/i18n";
 
 export type ParameterOptionsSource = { reportId: string } | { definition: ReportDefinition };
@@ -18,8 +18,8 @@ interface Props {
   /** Current values of the other parameters, which a lookup's data source may filter on. */
   values?: Record<string, unknown>;
   className?: string;
-  /** sm matches the designer's compact inputs; md (default) suits the viewer's parameter bar. */
-  size?: "sm" | "md";
+  /** sm matches the designer's compact inputs; md (default) suits the viewer's parameter bar; lg matches the ui kit's form fields. */
+  size?: "sm" | "md" | "lg";
   /** Shown when nothing is chosen (the parameter's default applies, or the filter is switched off). */
   emptyLabel?: string;
 }
@@ -27,6 +27,7 @@ interface Props {
 const inputClasses = {
   md: "w-full min-w-0 bg-background border border-border rounded-lg px-2.5 py-1.5 text-sm text-gray-200 outline-none focus:border-primary",
   sm: "w-full min-w-0 bg-background border border-border rounded-lg px-2 py-1 text-xs text-gray-200 outline-none focus:border-primary",
+  lg: uiInputClass({}, "min-w-0"),
 };
 
 const same = (a: unknown, b: unknown) => String(a) === String(b);
@@ -111,13 +112,13 @@ function LookupInput({ parameter, value, onChange, source, values, className, si
     >
       <div className={clsx("relative min-w-0", className)}>
         <ComboboxInput
-          className={clsx(inputClass, "pr-14")}
+          className={clsx(inputClass, size === "lg" ? "pr-16" : "pr-14")}
           placeholder={loading ? dt("common.loading", "Loading") : emptyLabel}
           displayValue={() => summary}
           onChange={(ev) => setQuery(ev.target.value)}
           onKeyDown={(ev) => ev.stopPropagation()}
         />
-        <div className="absolute inset-y-0 right-1 flex items-center gap-0.5">
+        <div className={clsx("absolute inset-y-0 flex items-center gap-0.5", size === "lg" ? "right-3" : "right-1")}>
           {loading && <Spinner size={12} className="text-gray-500" />}
           {selected.length > 0 && (
             <button type="button" title={dt("common.clear", "Clear")} className="p-0.5 text-gray-500 hover:text-white cursor-pointer" onClick={() => onChange(null)}>
@@ -125,7 +126,7 @@ function LookupInput({ parameter, value, onChange, source, values, className, si
             </button>
           )}
           <ComboboxButton className="p-0.5 text-gray-500 hover:text-white cursor-pointer">
-            <ChevronDown size={14} />
+            <ChevronDown size={size === "lg" ? 16 : 14} />
           </ComboboxButton>
         </div>
       </div>
@@ -160,6 +161,19 @@ export default function ParameterInput(props: Props) {
   const inputClass = inputClasses[size];
   if (p.type === "lookup") {
     return <LookupInput {...props} />;
+  }
+  if (p.type === "boolean" && size === "lg") {
+    const labels = { "": emptyLabel, true: dt("common.yes", "Yes"), false: dt("common.no", "No") };
+    return (
+      <Select<"" | "true" | "false">
+        data={[{ value: "" }, { value: "true" }, { value: "false" }]}
+        value={value === true ? "true" : value === false ? "false" : ""}
+        labelFn={(v) => labels[v]}
+        onChange={(v) => onChange(v === "" ? null : v === "true")}
+        widthPx={0}
+        className={clsx("min-w-0", className)}
+      />
+    );
   }
   if (p.type === "boolean") {
     return (
