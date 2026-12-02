@@ -24,6 +24,7 @@ import WebhookTypeSelect, {
   EVENT_WEBHOOK_TYPES,
   isSignedWebhook,
   WEBHOOK_URL_PLACEHOLDER,
+  webhookSecretHint,
   webhookSecretLabel,
 } from "@/components/Webhooks/WebhookTypeSelect";
 import { webhookEventText } from "./webhookEventText";
@@ -177,7 +178,11 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
             />
           </Field>
           {draft.type !== "discord" && (
-            <Field label={webhookSecretLabel(t, draft.type, secretSaved)} htmlFor="webhook-secret">
+            <Field
+              label={webhookSecretLabel(t, draft.type, secretSaved)}
+              description={webhookSecretHint(t, secretSaved)}
+              htmlFor="webhook-secret"
+            >
               <Input
                 id="webhook-secret"
                 value={draft.secret ?? ""}

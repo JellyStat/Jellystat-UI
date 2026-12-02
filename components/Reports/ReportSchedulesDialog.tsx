@@ -11,6 +11,7 @@ import WebhookTypeSelect, {
   isSignedWebhook,
   REPORT_WEBHOOK_TYPES,
   WEBHOOK_URL_PLACEHOLDER,
+  webhookSecretHint,
   webhookSecretLabel,
 } from "@/components/Webhooks/WebhookTypeSelect";
 import {
@@ -326,7 +327,11 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                   />
                 </Field>
                 {editing.webhookType !== "discord" && (
-                  <Field label={webhookSecretLabel(t, editing.webhookType, secretSaved)} htmlFor="schedule-secret">
+                  <Field
+                    label={webhookSecretLabel(t, editing.webhookType, secretSaved)}
+                    description={webhookSecretHint(t, secretSaved)}
+                    htmlFor="schedule-secret"
+                  >
                     <Input
                       id="schedule-secret"
                       value={editing.webhookSecret ?? ""}

@@ -22,16 +22,20 @@ export const isSignedWebhook = (type: WebhookType) => type === "generic" || type
 export function webhookSecretLabel(t: TFunction, type: WebhookType, saved: boolean): string {
   if (isSignedWebhook(type)) {
     return saved
-      ? t("common.signing_secret_saved", "Signing secret (saved; type to replace, clear the box and save to remove)")
+      ? t("common.signing_secret_saved", "Signing secret")
       : t("common.signing_secret", "Signing secret (optional)");
   }
   if (saved) {
-    return t("settings.webhook_token_saved", "Token (saved; type to replace, clear the box and save to remove)");
+    return t("settings.webhook_token_saved", "Token");
   }
   return type === "gotify"
     ? t("settings.webhook_gotify_token", "Application token")
     : t("settings.webhook_ntfy_token", "Access token (optional)");
 }
+
+/** Helper text under a saved secret or token, which is never sent back to the browser. */
+export const webhookSecretHint = (t: TFunction, saved: boolean): string | undefined =>
+  saved ? t("common.secret_saved_hint", "Type to replace it, or clear the box and save to remove it.") : undefined;
 
 type Props<T extends WebhookType> = {
   types: T[];
