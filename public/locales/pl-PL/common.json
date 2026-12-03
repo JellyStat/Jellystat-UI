@@ -162,6 +162,7 @@
     "url": "URL",
     "user": "Użytkownik",
     "username": "Nazwa użytkownika",
+    "users": "",
     "value": "Wartość",
     "video": "Wideo",
     "webhooks": "Webhooki",
@@ -1197,6 +1198,7 @@
     "by_date": "Według daty",
     "by_day": "Według dnia",
     "by_hour": "Według godziny",
+    "clear_selection": "",
     "days": {
       "friday": "Piątek",
       "monday": "Poniedziałek",
@@ -1208,7 +1210,8 @@
     },
     "play_count": "Liczba odtworzeń",
     "play_duration": "Czas odtwarzania",
-    "playback_trends": "Globalne trendy odtwarzania"
+    "playback_trends": "Globalne trendy odtwarzania",
+    "select_all": ""
   },
   "stats": {
     "codec_stats": "Statystyki kodeków",

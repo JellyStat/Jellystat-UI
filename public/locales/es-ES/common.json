@@ -158,6 +158,7 @@
     "url": "URL",
     "user": "Usuario",
     "username": "Nombre de usuario",
+    "users": "",
     "value": "Valor",
     "video": "Vídeo",
     "webhooks": "Webhooks",
@@ -1187,6 +1188,7 @@
     "by_date": "Por fecha",
     "by_day": "Por día",
     "by_hour": "Por hora",
+    "clear_selection": "",
     "days": {
       "friday": "Viernes",
       "monday": "Lunes",
@@ -1198,7 +1200,8 @@
     },
     "play_count": "Número de reproducciones",
     "play_duration": "Duración de reproducción",
-    "playback_trends": "Tendencias globales de reproducción"
+    "playback_trends": "Tendencias globales de reproducción",
+    "select_all": ""
   },
   "stats": {
     "codec_stats": "Estadísticas de códecs",

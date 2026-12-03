@@ -6,9 +6,10 @@ import { GridifyQueryBuilder, IGridifyQuery, ConditionalOperator as op } from "g
 import client from "@/lib/api";
 import type { LibrariesWithStats } from "@/lib/models/librariesWithStats";
 import LibraryTypes from "@/lib/models/enums/LibraryTypes";
-import { Checkbox, cn, focusRing, Popover, PopoverPanel } from "@/components/ui";
+import { cn, focusRing, Popover, PopoverPanel } from "@/components/ui";
 import { PopoverButton } from "@/components/ui/headless";
 import { storeLibraryFilter } from "@/lib/statsPreferences";
+import StatsFilterChecklist from "./StatsFilterChecklist";
 
 /** ANDs a "LibraryId is one of ids" group onto the base query. Empty ids leave it unchanged. */
 export function applyLibraryFilter(gridify: IGridifyQuery | undefined, ids: string[]): IGridifyQuery | undefined {
@@ -59,13 +60,6 @@ export default function StatsLibraryFilter({ value, onChange, storageKey, exclud
     storeLibraryFilter(storageKey, ids);
   };
 
-  // Ticking every library (or unticking all of them) means no filter
-  const allIds = libraries.map((l) => l.id);
-  const checkedIds = value.length === 0 ? allIds : value;
-  const toggleLibrary = (id: string) => {
-    const next = checkedIds.includes(id) ? checkedIds.filter((x) => x !== id) : [...checkedIds, id];
-    changeFilter(next.length === 0 || next.length >= allIds.length ? [] : next);
-  };
   const filterActive = value.length > 0;
 
   return (
@@ -90,33 +84,12 @@ export default function StatsLibraryFilter({ value, onChange, storageKey, exclud
         )}
       </PopoverButton>
       <PopoverPanel anchor="bottom end" className="w-64">
-        <div className="bg-surface border border-border rounded-2xl shadow-2xl shadow-black/60 p-3">
-          <div className="flex items-center justify-between gap-2 px-1 pb-2 mb-2 border-b border-border/50">
-            <span className="text-xs font-bold uppercase tracking-widest text-gray-500">
-              {t("common.libraries", "Libraries")}
-            </span>
-            {filterActive && (
-              <button
-                type="button"
-                onClick={() => changeFilter([])}
-                className="text-xs font-bold text-gray-400 hover:text-accent transition-colors cursor-pointer"
-              >
-                {t("activity.show_all_libraries", "Show all libraries")}
-              </button>
-            )}
-          </div>
-          <div className="flex flex-col gap-1 max-h-72 overflow-y-auto">
-            {libraries.map((lib) => (
-              <Checkbox
-                key={lib.id}
-                label={lib.name}
-                checked={checkedIds.includes(lib.id)}
-                onChange={() => toggleLibrary(lib.id)}
-                className="px-1 py-1.5 rounded-lg hover:bg-white/5"
-              />
-            ))}
-          </div>
-        </div>
+        <StatsFilterChecklist
+          title={t("common.libraries", "Libraries")}
+          items={libraries.map((l) => ({ id: l.id, label: l.name }))}
+          value={value}
+          onChange={changeFilter}
+        />
       </PopoverPanel>
     </Popover>
   );

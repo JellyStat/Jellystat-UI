@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BarChart3, AlertCircle, TrendingUp, Clock, Calendar, Calendar1, CalendarRange, ChevronDown } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, DefaultZIndexes } from "recharts";
@@ -24,6 +24,7 @@ import {
   Spinner,
 } from "@/components/ui";
 import { HeadlessPopover as Popover, HeadlessPopoverPanel as PopoverPanel, PopoverButton } from "@/components/ui/headless";
+import StatsUserFilter, { addUserFilter } from "./StatsUserFilter";
 
 // The API labels hourly buckets as "HH:00"; re-render them in the user's 12/24-hour style
 function formatHourKey(key: string): string {
@@ -61,6 +62,15 @@ export default function WatchTrendsCard() {
     () => new Set(Array.isArray(stored.hiddenSeries) ? stored.hiddenSeries : [])
   );
 
+  // User filter (empty = all users)
+  const [userIds, setUserIds] = useState<string[]>(() =>
+    Array.isArray(stored.userIds) ? stored.userIds.filter((v) => typeof v === "string") : []
+  );
+  const changeUsers = (ids: string[]) => {
+    setUserIds(ids);
+    storeTrendsPreferences({ userIds: ids });
+  };
+
   const toggleSeries = (name: string) => {
     const next = new Set(hiddenSeries);
     if (next.has(name)) next.delete(name);
@@ -92,8 +102,12 @@ export default function WatchTrendsCard() {
     return { from, to };
   });
 
+  // Bumped per request so a slow, older response can't overwrite a newer one
+  const requestId = useRef(0);
+
   const fetchPage = useCallback(async () => {
     if (!dateRange || !dateRange.from || !dateRange.to) return;
+    const id = ++requestId.current;
     setLoading(true);
     setError(null);
     try {
@@ -106,21 +120,23 @@ export default function WatchTrendsCard() {
       query.and();
       query.addCondition("DateCreated", op.LessThanOrEqual, dateRange!.to!.toISOString());
       query.endGroup();
+      addUserFilter(query, userIds);
       const builtQuery = query.build();
       const data = await client.Stats.getStatTrends(builtQuery, { metric: timeGranularity });
+      if (id !== requestId.current) return;
       setStats(data);
     } catch (err: any) {
-      if (err?.name === "AbortError") return;
+      if (err?.name === "AbortError" || id !== requestId.current) return;
       console.error(err);
       setError(err?.message ?? String(err));
     } finally {
-      setLoading(false);
+      if (id === requestId.current) setLoading(false);
     }
-  }, [dateRange, timeGranularity]);
+  }, [dateRange, timeGranularity, userIds]);
 
   useEffect(() => {
     fetchPage();
-  }, [fetchPage, dateRange, timeGranularity]);
+  }, [fetchPage, dateRange, timeGranularity, userIds]);
 
   // --- DATA TRANSFORMATION ---
   // Transform row-oriented ChartStats[] into Recharts shape
@@ -254,6 +270,7 @@ export default function WatchTrendsCard() {
               }
               disabled={loading}
             />
+            <StatsUserFilter value={userIds} onChange={changeUsers} />
           </div>
         </div>
 

@@ -10,6 +10,8 @@ type TrendsPreferences = {
   from?: string;
   to?: string;
   hiddenSeries?: string[];
+  /** Empty or absent means all users */
+  userIds?: string[];
 };
 
 function read(key: string): unknown {
