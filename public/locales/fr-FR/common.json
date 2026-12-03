@@ -988,6 +988,10 @@
     "live": "En direct"
   },
   "settings": {
+    "about_github": "",
+    "about_github_api": "",
+    "about_github_ui": "",
+    "about_title": "",
     "add_api_key": "Créer une clé API",
     "add_api_key_desc": "Donnez à une autre application un accès à Jellystat sans connexion utilisateur.",
     "add_server_desc": "Ajoutez un nouveau serveur Jellyfin ou Emby à surveiller.",

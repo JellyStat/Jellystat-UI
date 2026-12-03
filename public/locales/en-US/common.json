@@ -982,6 +982,10 @@
     "live": "Live"
   },
   "settings": {
+    "about_github": "GitHub",
+    "about_github_api": "API Repository",
+    "about_github_ui": "UI Repository",
+    "about_title": "About",
     "add_api_key": "Create API Key",
     "add_api_key_desc": "Give another app access to Jellystat without a user login.",
     "add_server_desc": "Add a new Jellyfin or Emby server to monitor.",

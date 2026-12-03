@@ -976,6 +976,10 @@
     "live": "直播"
   },
   "settings": {
+    "about_github": "",
+    "about_github_api": "",
+    "about_github_ui": "",
+    "about_title": "",
     "add_api_key": "创建 API 密钥",
     "add_api_key_desc": "让其他应用无需用户登录即可访问 Jellystat。",
     "add_server_desc": "添加要监控的新 Jellyfin 或 Emby 服务器。",

@@ -982,6 +982,10 @@
     "live": "Live"
   },
   "settings": {
+    "about_github": "",
+    "about_github_api": "",
+    "about_github_ui": "",
+    "about_title": "",
     "add_api_key": "API-Key erstellen",
     "add_api_key_desc": "Gib einer anderen App Zugriff auf Jellystat, ohne dass sich ein Benutzer anmelden muss.",
     "add_server_desc": "Füge einen neuen Jellyfin- oder Emby-Server hinzu, um ihn zu überwachen.",

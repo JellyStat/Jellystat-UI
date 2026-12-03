@@ -13,6 +13,8 @@ import {
   Check,
   AlertCircle,
   Clock,
+  BookOpen,
+  ExternalLink,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -90,6 +92,12 @@ export default function SettingsPage() {
     { value: "migrations", label: t("common.activity_migration", "Activity Migration"), icon: ArrowLeftRight, IsAdmin: true },
     { value: "backups", label: t("common.backups", "Backups"), icon: Archive, IsAdmin: true },
     { value: "tasks", label: t("common.background_tasks", "Background Tasks"), icon: Terminal, IsAdmin: true },
+  ];
+
+  const aboutLinks = [
+    { label: t("settings.about_github", "GitHub"), url: "https://github.com/JellyStat/Jellystat" },
+    { label: t("settings.about_github_ui", "UI Repository"), url: "https://github.com/JellyStat/Jellystat-UI" },
+    { label: t("settings.about_github_api", "API Repository"), url: "https://github.com/JellyStat/JellyStat-API-Core" },
   ];
 
   const updateUI = useCallback(async () => {
@@ -240,6 +248,31 @@ export default function SettingsPage() {
                       </tr>
                     </tbody>
                   </table>
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <div className="flex items-center gap-3 mb-6">
+                  <BookOpen size={24} className="text-accent" />
+                  <h3 className="text-xl font-bold text-white tracking-tight">
+                    {t("settings.about_title", "About")}
+                  </h3>
+                </div>
+                <div className="rounded-2xl border border-border bg-surface-hover/50 divide-y divide-border">
+                  {aboutLinks.map((link) => (
+                    <div key={link.url} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 p-3 sm:p-4">
+                      <span className="text-sm font-bold text-gray-200">{link.label}</span>
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-w-0 items-center gap-2 break-all text-sm text-accent hover:underline"
+                      >
+                        {link.url}
+                        <ExternalLink size={14} className="shrink-0" />
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
