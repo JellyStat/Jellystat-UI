@@ -215,24 +215,31 @@ export default function WatchTrendsCard() {
             </h2>
           </div>
           <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-2 sm:flex sm:items-end sm:gap-3">
-            <Popover className="relative min-[440px]:col-span-2 sm:col-span-1">
-              <PopoverButton
-                disabled={loading}
-                className={cn(
-                  "relative w-full flex items-center bg-surface/80 backdrop-blur-md border border-border rounded-xl py-2.5 pl-10 pr-10 text-sm font-bold text-gray-200 shadow-sm transition-all cursor-pointer hover:border-border-strong data-open:border-primary disabled:opacity-50 disabled:cursor-not-allowed",
-                  focusRing
-                )}
-              >
-                <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500">
-                  <CalendarRange size={16} />
-                </span>
-                <span className="min-w-0 flex-1 truncate text-left whitespace-nowrap">{dateRangeLabel}</span>
-                <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 size-4 text-gray-500" />
-              </PopoverButton>
-              <PopoverPanel anchor="bottom end" className="z-50 [--anchor-gap:8px]">
-                <DateRangePicker value={dateRange} onChange={handleDateRange} />
-              </PopoverPanel>
-            </Popover>
+            {/* On mobile the user filter shares the date picker's row; from sm up this wrapper
+                dissolves and the filter moves to the end of the controls */}
+            <div className="flex items-center gap-2 min-[440px]:col-span-2 sm:contents">
+              <Popover className="relative min-w-0 flex-1 sm:flex-none">
+                <PopoverButton
+                  disabled={loading}
+                  className={cn(
+                    "relative w-full flex items-center bg-surface/80 backdrop-blur-md border border-border rounded-xl py-2.5 pl-10 pr-10 text-sm font-bold text-gray-200 shadow-sm transition-all cursor-pointer hover:border-border-strong data-open:border-primary disabled:opacity-50 disabled:cursor-not-allowed",
+                    focusRing
+                  )}
+                >
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500">
+                    <CalendarRange size={16} />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-left whitespace-nowrap">{dateRangeLabel}</span>
+                  <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 size-4 text-gray-500" />
+                </PopoverButton>
+                <PopoverPanel anchor="bottom end" className="z-50 [--anchor-gap:8px]">
+                  <DateRangePicker value={dateRange} onChange={handleDateRange} />
+                </PopoverPanel>
+              </Popover>
+              <div className="flex self-center sm:order-last">
+                <StatsUserFilter value={userIds} onChange={changeUsers} />
+              </div>
+            </div>
             <Select
               data={[
                 { value: StatMetric.Date, Icon: Calendar },
@@ -270,7 +277,6 @@ export default function WatchTrendsCard() {
               }
               disabled={loading}
             />
-            <StatsUserFilter value={userIds} onChange={changeUsers} />
           </div>
         </div>
 
