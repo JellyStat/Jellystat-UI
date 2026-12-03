@@ -58,6 +58,14 @@ const versionManager = {
     return await fetchAndStore();
   },
 
+  /** Ask the API to check GitHub now, then store and return the refreshed info. Throws if the check fails. */
+  async checkForUpdates(): Promise<VersionInfo> {
+    const info = await client.Api.checkForUpdates();
+    cache = info;
+    writeStored(cache);
+    return info;
+  },
+
   /** Replace stored config (memory + localStorage) */
   setVersionInfo(info: VersionInfo | null) {
     cache = info ?? null;

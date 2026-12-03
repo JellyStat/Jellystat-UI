@@ -53,6 +53,8 @@ export default function SettingsPage() {
   const { t } = useTranslation("common");
   const [versionInfo, setVersionInfo] = useState<VersionInfo | null>(null);
   const [isUpdatingUI, setIsUpdatingUI] = useState(false);
+  const [isCheckingUpdates, setIsCheckingUpdates] = useState(false);
+  const [updateCheckFailed, setUpdateCheckFailed] = useState(false);
   const [activeTab, setActiveTab] = useState<string>(getStoredTab);
   const [isAdmin, setIsAdmin] = useState(false);
   const [hourFormat, setHourFormatState] = useState<HourFormat>(getHourFormat());
@@ -113,6 +115,86 @@ export default function SettingsPage() {
       setIsUpdatingUI(false);
     }
   }, [fetchVersionInfo]);
+
+  const checkForUpdates = useCallback(async () => {
+    setIsCheckingUpdates(true);
+    setUpdateCheckFailed(false);
+    try {
+      setVersionInfo(await versionManager.checkForUpdates());
+    } catch (err: any) {
+      console.error(err);
+      setUpdateCheckFailed(true);
+    } finally {
+      setIsCheckingUpdates(false);
+    }
+  }, []);
+
+  // All labels share one grid cell so the pill keeps the width of the longest one as its state changes
+  const statusPillLabel = (active: "latest" | "checking" | "retry") => (
+    <span className="grid">
+      {(
+        [
+          ["latest", t("settings.latest", "Latest")],
+          ["checking", t("settings.checking_updates", "Checking…")],
+          ["retry", t("common.retry", "Retry")],
+        ] as const
+      ).map(([key, label]) => (
+        <span key={key} aria-hidden={key !== active} className={`[grid-area:1/1] ${key === active ? "" : "invisible"}`}>
+          {label}
+        </span>
+      ))}
+    </span>
+  );
+
+  // The "Latest" pill doubles as the manual update check for admins
+  const latestBadge = () => {
+    const pillClass = "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold shadow-inner whitespace-nowrap";
+
+    if (!isAdmin) {
+      return (
+        <span className={`${pillClass} border-success/20 bg-success/10 text-success`}>
+          <Check size={16} />
+          {t("settings.latest", "Latest")}
+        </span>
+      );
+    }
+
+    if (isCheckingUpdates) {
+      return (
+        <span role="status" className={`${pillClass} border-accent/40 bg-accent/10 text-accent`}>
+          <RefreshCw size={16} className="animate-spin" />
+          {statusPillLabel("checking")}
+        </span>
+      );
+    }
+
+    if (updateCheckFailed) {
+      return (
+        <button
+          type="button"
+          onClick={checkForUpdates}
+          title={t("settings.update_check_failed", "Couldn't reach the update server. Try again later.")}
+          className={`${pillClass} cursor-pointer border-danger/35 bg-danger/10 text-danger transition-colors hover:bg-danger/20 active:scale-95`}
+        >
+          <RefreshCw size={16} />
+          {statusPillLabel("retry")}
+        </button>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={checkForUpdates}
+        title={t("settings.check_for_updates", "Check for updates")}
+        aria-label={`${t("settings.latest", "Latest")}. ${t("settings.check_for_updates", "Check for updates")}`}
+        className={`${pillClass} cursor-pointer border-success/20 bg-success/10 text-success transition-colors hover:border-success/60 hover:bg-success/20 active:scale-95`}
+      >
+        <RefreshCw size={16} />
+        {statusPillLabel("latest")}
+      </button>
+    );
+  };
 
   return (
     <>
@@ -203,7 +285,7 @@ export default function SettingsPage() {
                         <td className="whitespace-nowrap p-3 sm:p-4">
                           {!versionInfo ? (
                             <span className="text-sm text-gray-500">-</span>
-                          ) : versionInfo.apiHasUpdate ? (
+                          ) : versionInfo.apiHasUpdate && !isCheckingUpdates ? (
                             <span
                               title={t("settings.api_update_available", "Update available: pull the latest Docker image to update")}
                               className="inline-flex items-center gap-2 rounded-xl border border-warning bg-warning/10 px-4 py-2 text-sm font-bold text-warning shadow-inner"
@@ -212,10 +294,7 @@ export default function SettingsPage() {
                               {versionInfo?.latestApiVersion}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-2 rounded-xl border border-success/20 bg-success/10 px-4 py-2 text-sm font-bold text-success shadow-inner">
-                              <Check size={16} />
-                              {t("settings.latest", "Latest")}
-                            </span>
+                            latestBadge()
                           )}
                         </td>
                       </tr>
@@ -225,7 +304,7 @@ export default function SettingsPage() {
                         <td className="whitespace-nowrap p-3 sm:p-4">
                           {!versionInfo ? (
                             <span className="text-sm text-gray-500">-</span>
-                          ) : versionInfo.uiHasUpdate ? (
+                          ) : versionInfo.uiHasUpdate && !isCheckingUpdates ? (
                             <button
                               onClick={updateUI}
                               disabled={isUpdatingUI || !isAdmin}
@@ -239,16 +318,16 @@ export default function SettingsPage() {
                               {versionInfo?.latestUiTag}
                             </button>
                           ) : (
-                            <span className="inline-flex items-center gap-2 rounded-xl border border-success/20 bg-success/10 px-4 py-2 text-sm font-bold text-success shadow-inner">
-                              <Check size={16} />
-                              {t("settings.latest", "Latest")}
-                            </span>
+                            latestBadge()
                           )}
                         </td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
+                <p aria-live="polite" className="mt-3 text-right text-sm text-danger empty:hidden">
+                  {updateCheckFailed && t("settings.update_check_failed", "Couldn't reach the update server. Try again later.")}
+                </p>
               </div>
 
               <div className="mt-6">

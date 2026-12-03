@@ -350,6 +350,8 @@ const deleteArchived = async (params: { Id: string; serverId?: string }): Promis
 
 const getVersion = async (): Promise<VersionInfo> => apiFetch<VersionInfo>(`/Api/Version`);
 
+const checkForUpdates = async (): Promise<VersionInfo> => apiFetch<VersionInfo>(`/Api/CheckForUpdates`, { method: "POST" });
+
 const updateUI = async (): Promise<void> => apiFetch<void>(`/Api/UpdateUI`);
 // Auth
 // Interface/type definitions have been moved to ./models/
@@ -705,6 +707,7 @@ export const Api = {
   deleteBackups,
   deleteArchived,
   getVersion,
+  checkForUpdates,
   updateUI,
 };
 
