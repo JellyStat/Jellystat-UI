@@ -32,7 +32,7 @@ function getContainer(item: SessionItem) {
   }
 
   let nowPlayingContainer = item?.nowPlayingItem?.container ?? "";
-  if (item?.nowPlayingItem?.container && item?.nowPlayingItem?.type === ItemTypes.TvChannel) {
+  if (item?.nowPlayingItem?.type === ItemTypes.TvChannel) {
     nowPlayingContainer = "LiveTV";
   }
   return `${nowPlayingContainer.toUpperCase()}${transcodeContainer}`;
@@ -58,6 +58,13 @@ function getAudio(session: SessionItem, t: TFunction) {
       : item?.mediaStreams && validStreamIndex
         ? `${(item.mediaStreams[streamIndex]?.codec ?? "").toUpperCase()}${item.mediaStreams[streamIndex]?.channels ? `-${item.mediaStreams[streamIndex].channels}Ch` : ""}`
         : "";
+
+  // Live TV has no audio stream index; when the audio isn't transcoded the output matches the source
+  const info = session.transcodingInfo;
+  if (!validStreamIndex && item?.type === ItemTypes.TvChannel && info?.audioCodec) {
+    const codec = `${info.audioCodec.toUpperCase()}${info.audioChannels ? `-${info.audioChannels}Ch` : ""}`;
+    return `${transcodeType} (${info.isAudioDirect ? codec : `-> ${codec}`})`;
+  }
 
   const hasNoStream = !validStreamIndex && item?.type !== ItemTypes.Audio;
   return hasNoStream ? "" : originalCodec ? `${transcodeType} (${originalCodec}${transcodeCodec})` : transcodeType;
@@ -105,10 +112,13 @@ function getVideo(session: SessionItem, t: TFunction) {
     transcodeVideoCodec = ` -> ${session.transcodingInfo.videoCodec?.toUpperCase()}-${transcodeVideoResolution}`;
   }
 
-  const originalVideoCodec = videoStream.codec?.toUpperCase();
-  const videoResolution = getVideoResolution(videoStream.height);
+  // Live TV streams don't describe themselves; when the video isn't transcoded the output matches the source
+  const directInfo = session.transcodingInfo?.isVideoDirect ? session.transcodingInfo : undefined;
+  const originalVideoCodec = (videoStream.codec ?? directInfo?.videoCodec)?.toUpperCase();
+  const videoResolution = getVideoResolution(videoStream.height ?? directInfo?.height);
+  const original = [originalVideoCodec, videoResolution].filter(Boolean).join("-");
 
-  return `${transcodeType} (${originalVideoCodec}-${videoResolution}${transcodeVideoCodec})`;
+  return `${transcodeType} (${original}${transcodeVideoCodec})`;
 }
 
 function getVideoBitrate(session: SessionItem) {
@@ -150,6 +160,7 @@ export default function SessionCard({ session }: SessionCardProps) {
   if (!session || !session.nowPlayingItem) return null;
 
   const item = session.nowPlayingItem;
+  const isLiveTv = item.type === ItemTypes.TvChannel;
 
   // Images
   const imageUrl =
@@ -197,7 +208,7 @@ export default function SessionCard({ session }: SessionCardProps) {
             width={160}
             height="100%"
             borderRadius={[16, 0, 0, 0]}
-            onClick={() => router.push(`/libraries/items/${encodeURIComponent(item?.id ?? "")}`)}
+            onClick={isLiveTv ? undefined : () => router.push(`/libraries/items/${encodeURIComponent(item?.id ?? "")}`)}
           />
         </div>
 
@@ -267,13 +278,21 @@ export default function SessionCard({ session }: SessionCardProps) {
             {session.isPaused ? <Pause size={14} className="fill-current" /> : <Play size={14} className="fill-current" />}
           </div>
           <div className="flex flex-col min-w-0">
-            <Link
-              href={`/libraries/items/${encodeURIComponent(item?.id ?? "")}`}
-              className="text-sm font-bold text-white truncate drop-shadow-sm hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-            >
-              {item.seriesName ? `${item.seriesName} : ` : ""}
-              {item?.name}
-            </Link>
+            {isLiveTv ? (
+              // Live TV channels have no library item page to link to
+              <span className="text-sm font-bold text-white truncate drop-shadow-sm">
+                {item?.name}
+                {item.currentProgram?.name ? ` - ${item.currentProgram.name}` : ""}
+              </span>
+            ) : (
+              <Link
+                href={`/libraries/items/${encodeURIComponent(item?.id ?? "")}`}
+                className="text-sm font-bold text-white truncate drop-shadow-sm hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+              >
+                {item.seriesName ? `${item.seriesName} : ` : ""}
+                {item?.name}
+              </Link>
+            )}
             {item?.type === ItemTypes.Episode && (
               <div className="flex items-center gap-1.5 text-xs text-gray-400 font-bold uppercase tracking-wider mt-0.5">
                 <TypeIcon size={10} />
