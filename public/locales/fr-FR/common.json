@@ -182,6 +182,7 @@
     "no_items_in_your_library": "Aucun élément dans votre médiathèque",
     "no_items_in_your_watch_history": "Aucun élément dans votre historique de visionnage",
     "no_libraries_found": "Aucune médiathèque trouvée",
+    "no_library_size_history": "",
     "no_location_details_are_available_for": "Aucune information de localisation n'est disponible pour cette IP.",
     "no_logs_found": "Aucun journal trouvé.",
     "no_matching_items_found": "Aucun élément correspondant",
@@ -1192,6 +1193,7 @@
     "by_day": "Par jour",
     "by_hour": "Par heure",
     "clear_selection": "",
+    "daily": "",
     "days": {
       "friday": "Vendredi",
       "monday": "Lundi",
@@ -1201,13 +1203,19 @@
       "tuesday": "Mardi",
       "wednesday": "Mercredi"
     },
+    "item_count": "",
+    "monthly": "",
     "play_count": "Nombre de lectures",
     "play_duration": "Durée de lecture",
     "playback_trends": "Tendances de lecture globales",
-    "select_all": ""
+    "select_all": "",
+    "total_size": "",
+    "week_of": "",
+    "weekly": ""
   },
   "stats": {
     "codec_stats": "Statistiques des codecs",
+    "library_size_trends": "",
     "resolution_stats": "Statistiques des résolutions",
     "watch_trends": "Tendances de visionnage"
   },

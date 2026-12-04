@@ -2,6 +2,7 @@ import Head from "next/head";
 import { useTranslation } from "react-i18next";
 import { BarChart3 } from "lucide-react";
 import WatchTrendsCard from "@/components/StatsCard/WatchTrendsCard";
+import LibrarySizeTrendsCard from "@/components/StatsCard/LibrarySizeTrendsCard";
 import CodecStatsCard from "@/components/StatsCard/CodecStatsCard";
 import ResolutionStatsCard from "@/components/StatsCard/ResolutionStatsCard";
 import { PageHeader } from "@/components/ui";
@@ -25,6 +26,7 @@ export default function StatisticsPage() {
 
         <div className="flex flex-col gap-6">
           <WatchTrendsCard />
+          <LibrarySizeTrendsCard />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <CodecStatsCard
               gridify={new GridifyQueryBuilder().addCondition("archived", op.Equal, false).build()}

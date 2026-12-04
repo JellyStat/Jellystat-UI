@@ -182,6 +182,7 @@
     "no_items_in_your_library": "No hi ha elements a la biblioteca",
     "no_items_in_your_watch_history": "No hi ha elements a l'historial de visualització",
     "no_libraries_found": "No s'ha trobat cap biblioteca",
+    "no_library_size_history": "",
     "no_location_details_are_available_for": "No hi ha dades d'ubicació disponibles per a aquesta IP.",
     "no_logs_found": "No s'ha trobat cap registre.",
     "no_matching_items_found": "No hi ha cap element coincident",
@@ -1192,6 +1193,7 @@
     "by_day": "Per dia",
     "by_hour": "Per hora",
     "clear_selection": "",
+    "daily": "",
     "days": {
       "friday": "Divendres",
       "monday": "Dilluns",
@@ -1201,13 +1203,19 @@
       "tuesday": "Dimarts",
       "wednesday": "Dimecres"
     },
+    "item_count": "",
+    "monthly": "",
     "play_count": "Nombre de reproduccions",
     "play_duration": "Durada de reproducció",
     "playback_trends": "Tendències globals de reproducció",
-    "select_all": ""
+    "select_all": "",
+    "total_size": "",
+    "week_of": "",
+    "weekly": ""
   },
   "stats": {
     "codec_stats": "Estadístiques de còdecs",
+    "library_size_trends": "",
     "resolution_stats": "Estadístiques de resolució",
     "watch_trends": "Tendències de visualització"
   },

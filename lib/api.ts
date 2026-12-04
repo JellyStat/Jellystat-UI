@@ -20,6 +20,7 @@ import { MigrateActivity } from "./models/MigrateActivity";
 import { Token } from "./models/token";
 import { ChartStats } from "./models/chartStats";
 import StatMetric from "./models/enums/statMetric";
+import TrendInterval from "./models/enums/trendInterval";
 import { GenreStats } from "./models/genreStats";
 import { CountModel } from "./models/countModel";
 import { TaskSettings } from "./models/taskSettings";
@@ -544,6 +545,9 @@ const getTranscodeStats = async (
 const getStatTrends = async (gridify?: IGridifyQuery, params?: { metric?: StatMetric }) =>
   apiFetch<ChartStats[]>(`/Stats/StatTrends${await buildQuery(gridify, params as Record<string, any>)}`);
 
+const getLibrarySizeTrends = async (gridify?: IGridifyQuery, params?: { interval?: TrendInterval }) =>
+  apiFetch<ChartStats[]>(`/Stats/LibrarySizeTrends${await buildQuery(gridify, params as Record<string, any>)}`);
+
 const getGenreStats = async (gridify?: IGridifyQuery) => apiFetch<GenreStats[]>(`/Stats/GenreStats${await buildQuery(gridify)}`);
 
 const getCodecStats = async (gridify?: IGridifyQuery) =>
@@ -719,6 +723,7 @@ export const Stats = {
   getUserStats,
   getTranscodeStats,
   getStatTrends,
+  getLibrarySizeTrends,
   getGenreStats,
   getCodecStats,
   getResolutionStats,

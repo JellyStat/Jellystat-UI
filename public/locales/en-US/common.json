@@ -178,6 +178,7 @@
     "no_items_in_your_library": "No items in your library",
     "no_items_in_your_watch_history": "No items in your watch history",
     "no_libraries_found": "No libraries found",
+    "no_library_size_history": "No library size history yet. It is recorded on each full sync.",
     "no_location_details_are_available_for": "No location details are available for this IP.",
     "no_logs_found": "No logs found.",
     "no_matching_items_found": "No matching items found",
@@ -1182,6 +1183,7 @@
     "by_day": "By Day",
     "by_hour": "By Hour",
     "clear_selection": "Clear selection",
+    "daily": "Daily",
     "days": {
       "friday": "Friday",
       "monday": "Monday",
@@ -1191,13 +1193,19 @@
       "tuesday": "Tuesday",
       "wednesday": "Wednesday"
     },
+    "item_count": "Item Count",
+    "monthly": "Monthly",
     "play_count": "Play Count",
     "play_duration": "Play Duration",
     "playback_trends": "Global playback trends",
-    "select_all": "Select all"
+    "select_all": "Select all",
+    "total_size": "Total Size",
+    "week_of": "Week of {{date}}",
+    "weekly": "Weekly"
   },
   "stats": {
     "codec_stats": "Codec Statistics",
+    "library_size_trends": "Library Size Trends",
     "resolution_stats": "Resolution Statistics",
     "watch_trends": "Watch Trends"
   },

@@ -13,6 +13,7 @@ import LastWatched from "@/components/LastWatched/LastWatched";
 import GenreStatsCard from "@/components/GenreStatCards/GenreStats";
 import ResolutionStatsCard from "@/components/StatsCard/ResolutionStatsCard";
 import CodecStatsCard from "@/components/StatsCard/CodecStatsCard";
+import LibrarySizeTrendsCard from "@/components/StatsCard/LibrarySizeTrendsCard";
 import LibraryTypeIcons from "@/lib/declarations/libraryIcons";
 import ItemTypeIcons from "@/lib/declarations/itemIcons";
 import LibraryInfoOverviewCard from "@/components/LibraryOverview/LibraryInfoOverviewCard";
@@ -64,6 +65,11 @@ export default function LibraryOverView({ library }: Props) {
       {/* Library Stats */}
       <div className="w-full">
         <StatsCard type={StatType.Library} id={library.id ?? ""} />
+      </div>
+
+      {/* Size Trends */}
+      <div className="w-full">
+        <LibrarySizeTrendsCard libraryId={library.id} />
       </div>
 
       {/* Genres Chart */}

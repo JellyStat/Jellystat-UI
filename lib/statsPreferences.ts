@@ -2,6 +2,7 @@
 export const CODEC_LIBRARIES_KEY = "PREF_STATS_CODEC_LIBRARIES";
 export const RESOLUTION_LIBRARIES_KEY = "PREF_STATS_RESOLUTION_LIBRARIES";
 const TRENDS_KEY = "PREF_STATS_TRENDS";
+const SIZE_TRENDS_KEY = "PREF_STATS_SIZE_TRENDS";
 
 type TrendsPreferences = {
   metric?: string;
@@ -12,6 +13,15 @@ type TrendsPreferences = {
   hiddenSeries?: string[];
   /** Empty or absent means all users */
   userIds?: string[];
+};
+
+type SizeTrendsPreferences = {
+  metric?: string;
+  interval?: string;
+  /** ISO dates; absent while the default rolling window is in use */
+  from?: string;
+  to?: string;
+  hiddenSeries?: string[];
 };
 
 function read(key: string): unknown {
@@ -46,4 +56,13 @@ export function readTrendsPreferences(): TrendsPreferences {
 
 export function storeTrendsPreferences(changes: TrendsPreferences) {
   write(TRENDS_KEY, { ...readTrendsPreferences(), ...changes });
+}
+
+export function readSizeTrendsPreferences(): SizeTrendsPreferences {
+  const parsed = read(SIZE_TRENDS_KEY);
+  return parsed && typeof parsed === "object" ? parsed : {};
+}
+
+export function storeSizeTrendsPreferences(changes: SizeTrendsPreferences) {
+  write(SIZE_TRENDS_KEY, { ...readSizeTrendsPreferences(), ...changes });
 }
