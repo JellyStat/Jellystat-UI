@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import FilterItem, { DatesRangeValue, NumberRangeValue } from "./FilterItem";
 import { GridifyQueryBuilder, ConditionalOperator as op } from "gridify-client";
+import { toOffsetISOString } from "@/lib/dateFormat";
 
 export default function useFilters(initial: FilterItem[] = []) {
   const [filter, setFilter] = useState<FilterItem[]>(initial);
@@ -56,8 +57,8 @@ export default function useFilters(initial: FilterItem[] = []) {
             const dateRange = val as DatesRangeValue;
             if (dateRange[0] == null || dateRange[1] == null) return;
 
-            const startDate = new Date(new Date(dateRange[0]!).setHours(0, 0, 0, 0)).toISOString();
-            const endDate = new Date(new Date(dateRange[1]!).setHours(23, 59, 59, 999)).toISOString();
+            const startDate = toOffsetISOString(new Date(new Date(dateRange[0]!).setHours(0, 0, 0, 0)));
+            const endDate = toOffsetISOString(new Date(new Date(dateRange[1]!).setHours(23, 59, 59, 999)));
             query.startGroup();
             query.addCondition(f.key, op.GreaterThanOrEqual, startDate);
             query.and();

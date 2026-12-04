@@ -13,7 +13,7 @@ import { GridifyQueryBuilder, ConditionalOperator as op } from "gridify-client";
 import { DateRange } from "react-day-picker";
 import StatMetric from "@/lib/models/enums/statMetric";
 import { readTrendsPreferences, storeTrendsPreferences } from "@/lib/statsPreferences";
-import { formatDateTime, formatHourOfDay, SHORT_DATE } from "@/lib/dateFormat";
+import { formatDateTime, formatHourOfDay, SHORT_DATE, toOffsetISOString } from "@/lib/dateFormat";
 import {
   chartColors as themeChartColors,
   chartSeries as seriesColors,
@@ -116,9 +116,9 @@ export default function WatchTrendsCard() {
       query.setPageSize(200);
 
       query.startGroup();
-      query.addCondition("DateCreated", op.GreaterThanOrEqual, dateRange!.from!.toISOString());
+      query.addCondition("DateCreated", op.GreaterThanOrEqual, toOffsetISOString(dateRange!.from!));
       query.and();
-      query.addCondition("DateCreated", op.LessThanOrEqual, dateRange!.to!.toISOString());
+      query.addCondition("DateCreated", op.LessThanOrEqual, toOffsetISOString(dateRange!.to!));
       query.endGroup();
       addUserFilter(query, userIds);
       const builtQuery = query.build();

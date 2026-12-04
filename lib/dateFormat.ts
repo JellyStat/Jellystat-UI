@@ -43,6 +43,21 @@ function toDate(value: string | number | Date | null | undefined): Date | null {
   return isNaN(d.getTime()) ? null : d;
 }
 
+/**
+ * ISO 8601 in local time with the UTC offset, e.g. 2026-12-04T00:00:00.000+02:00. Use this for dates sent to the
+ * API: it is the same moment as toISOString(), but tells the API which calendar the caller is on.
+ */
+export function toOffsetISOString(d: Date): string {
+  const pad = (n: number, width = 2) => String(Math.abs(n)).padStart(width, "0");
+  const offset = -d.getTimezoneOffset();
+  const sign = offset >= 0 ? "+" : "-";
+  return (
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` +
+    `T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${pad(d.getMilliseconds(), 3)}` +
+    `${sign}${pad(Math.trunc(offset / 60))}:${pad(offset % 60)}`
+  );
+}
+
 const DEFAULT_DATE_TIME: Intl.DateTimeFormatOptions = {
   year: "numeric",
   month: "2-digit",
