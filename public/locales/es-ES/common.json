@@ -164,6 +164,21 @@
     "webhooks": "Webhooks",
     "yes": "Sí"
   },
+  "dashboard": {
+    "customize": "",
+    "empty_message": "",
+    "empty_title": "",
+    "hidden_widgets": "",
+    "hide": "",
+    "move_earlier": "",
+    "move_later": "",
+    "reset": "",
+    "width": "",
+    "width_full": "",
+    "width_half": "",
+    "width_third": "",
+    "width_two_thirds": ""
+  },
   "empty": {
     "all_your_watch_history_is_successfully": "Todo tu historial de visualización está correctamente asociado.",
     "make_sure_your_media_server_is_connected": "Asegúrate de que tu servidor multimedia está bien conectado.",
@@ -195,7 +210,6 @@
     "no_servers_connected": "No hay servidores conectados",
     "no_unlinked_activity_found": "No se encontró actividad sin vincular",
     "no_users_found": "No se encontraron usuarios",
-    "no_watch_statistics_found_for_the": "No hay estadísticas de visualización para el periodo seleccionado.",
     "no_webhooks_yet": "Aún no hay webhooks",
     "nothing_matches_these_filters": "Nada coincide con estos filtros",
     "nothing_on_the_timeline_yet": "Aún no hay nada en la cronología",
@@ -1310,9 +1324,7 @@
     "used_clients": "Clientes más usados",
     "viewed_libraries": "Bibliotecas más vistas",
     "viewed_movies": "Películas más vistas",
-    "viewed_shows": "Series más vistas",
-    "watch_statistics": "Estadísticas de visualización",
-    "watch_stats_desc": "Clasificaciones de tu contenido y usuarios más activos."
+    "viewed_shows": "Series más vistas"
   },
   "webhook_events": {
     "media_added": "Contenido añadido",

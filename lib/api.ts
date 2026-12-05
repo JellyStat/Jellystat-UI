@@ -563,6 +563,30 @@ const getSystemInfo = async (): Promise<SystemInfo> => apiFetch(`/System/Info`);
 const geolocateIp = async (ipAddress: string): Promise<GeolocationInfo> =>
   apiFetch<GeolocationInfo>(`/Utils/GeolocateIp${await buildQuery(undefined, { IpAddress: ipAddress }, false)}`);
 
+// User data: JSON the signed-in user keeps under keys of their choosing. Keys here start with "jellystat-ui/".
+const userDataPath = (key: string) => `/UserData/${key.split("/").map(encodeURIComponent).join("/")}`;
+
+/** The stored value, or null when nothing is stored under key. */
+const getUserData = async <T>(key: string): Promise<T | null> => {
+  try {
+    return await apiFetch<T>(userDataPath(key));
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) return null;
+    throw err;
+  }
+};
+
+const putUserData = (key: string, value: unknown): Promise<void> =>
+  apiFetch<void>(userDataPath(key), { method: "PUT", body: JSON.stringify(value) });
+
+const deleteUserData = async (key: string): Promise<void> => {
+  try {
+    await apiFetch<void>(userDataPath(key), { method: "DELETE" });
+  } catch (err) {
+    if (!(err instanceof ApiError && err.status === 404)) throw err;
+  }
+};
+
 //Tasks
 const startTask = async (task: TaskTypes) =>
   apiFetchRaw(`/Tasks/StartTask${await buildQuery(undefined, { task })}`)
@@ -796,6 +820,12 @@ export const Utils = {
   geolocateIp,
 };
 
+export const UserData = {
+  get: getUserData,
+  put: putUserData,
+  delete: deleteUserData,
+};
+
 export const Tasks = {
   startTask,
   updateTask,
@@ -820,6 +850,7 @@ export default {
   Webhooks,
   Proxy,
   System,
+  UserData,
   Tasks,
   Utils,
   ApiError,

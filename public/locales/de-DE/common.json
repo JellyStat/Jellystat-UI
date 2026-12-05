@@ -160,6 +160,21 @@
     "webhooks": "Webhooks",
     "yes": "Ja"
   },
+  "dashboard": {
+    "customize": "",
+    "empty_message": "",
+    "empty_title": "",
+    "hidden_widgets": "",
+    "hide": "",
+    "move_earlier": "",
+    "move_later": "",
+    "reset": "",
+    "width": "",
+    "width_full": "",
+    "width_half": "",
+    "width_third": "",
+    "width_two_thirds": ""
+  },
   "empty": {
     "all_your_watch_history_is_successfully": "Dein gesamter Wiedergabeverlauf wurde erfolgreich zugeordnet.",
     "make_sure_your_media_server_is_connected": "Stelle sicher, dass dein Medienserver ordnungsgemäß verbunden ist.",
@@ -191,7 +206,6 @@
     "no_servers_connected": "Keine Server verbunden",
     "no_unlinked_activity_found": "Keine unverknüpfte Aktivität gefunden",
     "no_users_found": "Keine Benutzer gefunden",
-    "no_watch_statistics_found_for_the": "Für den ausgewählten Zeitraum wurden keine Wiedergabestatistiken gefunden.",
     "no_webhooks_yet": "Noch keine Webhooks",
     "nothing_matches_these_filters": "Keine Treffer für diese Filter",
     "nothing_on_the_timeline_yet": "Noch nichts auf der Zeitleiste",
@@ -1300,9 +1314,7 @@
     "used_clients": "Meistgenutzte Clients",
     "viewed_libraries": "Meistgesehene Bibliotheken",
     "viewed_movies": "Meistgesehene Filme",
-    "viewed_shows": "Meistgesehene Serien",
-    "watch_statistics": "Wiedergabestatistiken",
-    "watch_stats_desc": "Bestenlisten für deine am meisten genutzten Medien und Benutzer."
+    "viewed_shows": "Meistgesehene Serien"
   },
   "webhook_events": {
     "media_added": "Medien hinzugefügt",

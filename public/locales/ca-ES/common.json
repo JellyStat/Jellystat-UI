@@ -164,6 +164,21 @@
     "webhooks": "Webhooks",
     "yes": "Sí"
   },
+  "dashboard": {
+    "customize": "",
+    "empty_message": "",
+    "empty_title": "",
+    "hidden_widgets": "",
+    "hide": "",
+    "move_earlier": "",
+    "move_later": "",
+    "reset": "",
+    "width": "",
+    "width_full": "",
+    "width_half": "",
+    "width_third": "",
+    "width_two_thirds": ""
+  },
   "empty": {
     "all_your_watch_history_is_successfully": "Tot l'historial de visualització està associat correctament.",
     "make_sure_your_media_server_is_connected": "Assegureu-vos que el servidor multimèdia està ben connectat.",
@@ -195,7 +210,6 @@
     "no_servers_connected": "No hi ha servidors connectats",
     "no_unlinked_activity_found": "No s'ha trobat activitat sense enllaçar",
     "no_users_found": "No s'ha trobat cap usuari",
-    "no_watch_statistics_found_for_the": "No hi ha estadístiques de visualització per al període seleccionat.",
     "no_webhooks_yet": "Encara no hi ha webhooks",
     "nothing_matches_these_filters": "Res no coincideix amb aquests filtres",
     "nothing_on_the_timeline_yet": "Encara no hi ha res a la cronologia",
@@ -1310,9 +1324,7 @@
     "used_clients": "Clients més utilitzats",
     "viewed_libraries": "Biblioteques més vistes",
     "viewed_movies": "Pel·lícules més vistes",
-    "viewed_shows": "Sèries més vistes",
-    "watch_statistics": "Estadístiques de visualització",
-    "watch_stats_desc": "Classificacions del contingut i dels usuaris més actius."
+    "viewed_shows": "Sèries més vistes"
   },
   "webhook_events": {
     "media_added": "Contingut afegit",

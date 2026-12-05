@@ -156,6 +156,21 @@
     "webhooks": "Webhook",
     "yes": "是"
   },
+  "dashboard": {
+    "customize": "",
+    "empty_message": "",
+    "empty_title": "",
+    "hidden_widgets": "",
+    "hide": "",
+    "move_earlier": "",
+    "move_later": "",
+    "reset": "",
+    "width": "",
+    "width_full": "",
+    "width_half": "",
+    "width_third": "",
+    "width_two_thirds": ""
+  },
   "empty": {
     "all_your_watch_history_is_successfully": "你的所有观看记录均已成功匹配。",
     "make_sure_your_media_server_is_connected": "请确保媒体服务器已正确连接。",
@@ -187,7 +202,6 @@
     "no_servers_connected": "未连接服务器",
     "no_unlinked_activity_found": "未找到未关联的活动",
     "no_users_found": "未找到用户",
-    "no_watch_statistics_found_for_the": "所选时间段内没有观看统计。",
     "no_webhooks_yet": "暂无 Webhook",
     "nothing_matches_these_filters": "没有符合这些筛选条件的内容",
     "nothing_on_the_timeline_yet": "时间线上暂无内容",
@@ -1290,9 +1304,7 @@
     "used_clients": "最常用客户端",
     "viewed_libraries": "最常观看的媒体库",
     "viewed_movies": "观看最多的电影",
-    "viewed_shows": "观看最多的剧集",
-    "watch_statistics": "观看统计",
-    "watch_stats_desc": "使用最频繁的媒体和用户排行榜。"
+    "viewed_shows": "观看最多的剧集"
   },
   "webhook_events": {
     "media_added": "已添加媒体",

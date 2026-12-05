@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { AlertCircle, Trophy } from "lucide-react";
-import { WatchStatItem } from "../WatchStatCards/WatchStatCards";
+import { WatchStatItem } from "../WatchStatCards/useWatchStats";
 import { API_BASE } from "@/lib/api";
 import Link from "next/link";
 import { Spinner } from "@/components/ui";

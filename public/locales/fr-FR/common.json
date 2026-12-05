@@ -164,6 +164,21 @@
     "webhooks": "Webhooks",
     "yes": "Oui"
   },
+  "dashboard": {
+    "customize": "",
+    "empty_message": "",
+    "empty_title": "",
+    "hidden_widgets": "",
+    "hide": "",
+    "move_earlier": "",
+    "move_later": "",
+    "reset": "",
+    "width": "",
+    "width_full": "",
+    "width_half": "",
+    "width_third": "",
+    "width_two_thirds": ""
+  },
   "empty": {
     "all_your_watch_history_is_successfully": "Tout votre historique de visionnage est correctement associé.",
     "make_sure_your_media_server_is_connected": "Vérifiez que votre serveur multimédia est correctement connecté.",
@@ -195,7 +210,6 @@
     "no_servers_connected": "Aucun serveur connecté",
     "no_unlinked_activity_found": "Aucune activité non liée trouvée",
     "no_users_found": "Aucun utilisateur trouvé",
-    "no_watch_statistics_found_for_the": "Aucune statistique de visionnage pour la période sélectionnée.",
     "no_webhooks_yet": "Aucun webhook pour l'instant",
     "nothing_matches_these_filters": "Rien ne correspond à ces filtres",
     "nothing_on_the_timeline_yet": "Rien sur la chronologie pour l'instant",
@@ -1310,9 +1324,7 @@
     "used_clients": "Clients les plus utilisés",
     "viewed_libraries": "Médiathèques les plus consultées",
     "viewed_movies": "Films les plus regardés",
-    "viewed_shows": "Séries les plus regardées",
-    "watch_statistics": "Statistiques de visionnage",
-    "watch_stats_desc": "Classements de vos médias et utilisateurs les plus actifs."
+    "viewed_shows": "Séries les plus regardées"
   },
   "webhook_events": {
     "media_added": "Média ajouté",

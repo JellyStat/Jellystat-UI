@@ -168,6 +168,21 @@
     "webhooks": "Webhooki",
     "yes": "Tak"
   },
+  "dashboard": {
+    "customize": "",
+    "empty_message": "",
+    "empty_title": "",
+    "hidden_widgets": "",
+    "hide": "",
+    "move_earlier": "",
+    "move_later": "",
+    "reset": "",
+    "width": "",
+    "width_full": "",
+    "width_half": "",
+    "width_third": "",
+    "width_two_thirds": ""
+  },
   "empty": {
     "all_your_watch_history_is_successfully": "Cała historia oglądania jest prawidłowo powiązana.",
     "make_sure_your_media_server_is_connected": "Upewnij się, że serwer multimediów jest prawidłowo połączony.",
@@ -199,7 +214,6 @@
     "no_servers_connected": "Brak połączonych serwerów",
     "no_unlinked_activity_found": "Nie znaleziono niepowiązanej aktywności",
     "no_users_found": "Nie znaleziono użytkowników",
-    "no_watch_statistics_found_for_the": "Brak statystyk oglądania dla wybranego okresu.",
     "no_webhooks_yet": "Brak webhooków",
     "nothing_matches_these_filters": "Nic nie pasuje do tych filtrów",
     "nothing_on_the_timeline_yet": "Na osi czasu nic jeszcze nie ma",
@@ -1320,9 +1334,7 @@
     "used_clients": "Najczęściej używane klienty",
     "viewed_libraries": "Najczęściej oglądane biblioteki",
     "viewed_movies": "Najczęściej oglądane filmy",
-    "viewed_shows": "Najczęściej oglądane seriale",
-    "watch_statistics": "Statystyki oglądania",
-    "watch_stats_desc": "Rankingi najczęściej używanych multimediów i najaktywniejszych użytkowników."
+    "viewed_shows": "Najczęściej oglądane seriale"
   },
   "webhook_events": {
     "media_added": "Dodano multimedia",
