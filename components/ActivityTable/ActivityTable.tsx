@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 
 import Activity from "@/lib/models/activity";
+import ItemTypes from "@/lib/models/enums/ItemTypes";
 import client from "@/lib/api";
 import { BaseTranscodingInfo } from "@/lib/models/baseTranscodingInfo";
 import useFilters from "../DataTableFilters/useFilters";
@@ -397,13 +398,23 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         </td>
 
         <td className="p-3 whitespace-normal min-w-[200px] max-w-[320px]">
-          <Link
-            href={`/libraries/items/${activity.itemId}`}
-            className="text-sm font-bold text-gray-200 hover:text-accent transition-colors line-clamp-2 leading-tight"
-            title={activity.fullName || activity.name}
-          >
-            {activity.fullName || activity.name}
-          </Link>
+          {activity.itemType === ItemTypes.TvChannel ? (
+            // Live TV channels have no library item page to link to
+            <span
+              className="text-sm font-bold text-gray-200 line-clamp-2 leading-tight"
+              title={activity.fullName || activity.name}
+            >
+              {activity.fullName || activity.name}
+            </span>
+          ) : (
+            <Link
+              href={`/libraries/items/${activity.itemId}`}
+              className="text-sm font-bold text-gray-200 hover:text-accent transition-colors line-clamp-2 leading-tight"
+              title={activity.fullName || activity.name}
+            >
+              {activity.fullName || activity.name}
+            </Link>
+          )}
         </td>
 
         <td className="p-3">

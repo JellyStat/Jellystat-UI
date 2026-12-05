@@ -2,6 +2,7 @@ import type { BaseMediaStream } from "./baseMediaStream";
 import { BaseStats } from "./baseStats";
 import { BaseTranscodingInfo } from "./baseTranscodingInfo";
 import { Items } from "./items";
+import { ItemTypes } from "./enums/ItemTypes";
 
 export interface Activity extends BaseStats {
   id?: string;
@@ -14,6 +15,7 @@ export interface Activity extends BaseStats {
   device?: string | null;
   deviceId?: string | null;
   itemId?: string;
+  itemType?: ItemTypes | null;
   seriesId?: string | null;
   seasonId?: string | null;
   duration?: number;

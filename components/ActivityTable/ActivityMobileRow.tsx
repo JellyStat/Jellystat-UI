@@ -72,6 +72,8 @@ export function ActivityMobileRow({
         ? t("common.audio", "Audio")
         : "-";
 
+  const isLiveTv = activity.itemType === ItemTypes.TvChannel;
+
   const duration = (seconds?: number | null) => {
     if (!seconds) return "-";
     const { hours, minutes } = splitDuration(seconds);
@@ -206,13 +208,16 @@ export function ActivityMobileRow({
             <dd className="tabular-nums">{formatDateTime(activity.dateCreated) || "-"}</dd>
           </dl>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className={`grid ${isLiveTv ? "grid-cols-2" : "grid-cols-3"} gap-2`}>
             <button type="button" onClick={() => onStreamInfo(activity)} className={actionClass}>
               {t("activity.stream_info", "Stream info")}
             </button>
-            <Link href={`/libraries/items/${activity.itemId}`} className={actionClass}>
-              {t("activity.open_title", "Open title")}
-            </Link>
+            {/* Live TV channels have no library item page to link to */}
+            {!isLiveTv && (
+              <Link href={`/libraries/items/${activity.itemId}`} className={actionClass}>
+                {t("activity.open_title", "Open title")}
+              </Link>
+            )}
             <Link href={`/users/${activity.userId}`} className={actionClass}>
               {t("activity.open_user", "Open user")}
             </Link>
