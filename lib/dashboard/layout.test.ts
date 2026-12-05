@@ -1,4 +1,4 @@
-import { DashboardLayout, moveWidget, normalizeLayout, setWidgetHidden, setWidgetWidth, stepWidget } from "./layout";
+import { DashboardLayout, moveWidget, normalizeLayout, setWidgetHidden, setWidgetMetric, setWidgetWidth, stepWidget } from "./layout";
 
 const defaults: DashboardLayout = {
   version: 1,
@@ -19,16 +19,24 @@ describe("normalizeLayout", () => {
     expect(normalizeLayout({ version: 1 }, defaults)).toBe(defaults);
   });
 
-  it("keeps the stored order, widths and hidden flags", () => {
+  it("keeps the stored order, widths, hidden flags and metrics", () => {
     const stored = {
       version: 1,
       widgets: [
-        { id: "c", width: "third", hidden: true },
+        { id: "c", width: "third", hidden: true, metric: "duration" },
         { id: "a", width: "full" },
-        { id: "b", width: "half" },
+        { id: "b", width: "half", metric: "duration" },
       ],
     };
     expect(normalizeLayout(stored, defaults)).toEqual(stored);
+  });
+
+  it("drops metrics other than duration", () => {
+    const stored = { version: 1, widgets: [{ id: "a", width: "third", metric: "plays" }, { id: "b", width: "half", metric: "bogus" }] };
+    expect(normalizeLayout(stored, defaults).widgets.slice(0, 2)).toEqual([
+      { id: "a", width: "third" },
+      { id: "b", width: "half" },
+    ]);
   });
 
   it("drops unknown and repeated widgets and fixes bad widths", () => {
@@ -56,6 +64,15 @@ describe("layout edits", () => {
     const hidden = setWidgetHidden(defaults, "b", true);
     expect(hidden.widgets[1]).toEqual({ id: "b", width: "half", hidden: true });
     expect(setWidgetHidden(hidden, "b", false).widgets[1]).toEqual({ id: "b", width: "half" });
+  });
+
+  it("sets a metric and keeps it through hiding and showing", () => {
+    const duration = setWidgetMetric(defaults, "a", "duration");
+    expect(duration.widgets[0]).toEqual({ id: "a", width: "third", metric: "duration" });
+
+    const shown = setWidgetHidden(setWidgetHidden(duration, "a", true), "a", false);
+    expect(shown.widgets[0]).toEqual({ id: "a", width: "third", metric: "duration" });
+    expect(setWidgetMetric(shown, "a", "plays").widgets[0]).toEqual({ id: "a", width: "third" });
   });
 
   it("moves a widget onto another's place", () => {

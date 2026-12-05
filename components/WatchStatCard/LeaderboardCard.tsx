@@ -4,6 +4,7 @@ import { WatchStatItem } from "../WatchStatCards/useWatchStats";
 import { API_BASE } from "@/lib/api";
 import Link from "next/link";
 import { Spinner } from "@/components/ui";
+import { formatShortDuration } from "@/lib/dateFormat";
 
 export function LeaderboardCard({
   title,
@@ -11,12 +12,15 @@ export function LeaderboardCard({
   items,
   icon: Icon,
   loading,
+  duration = false,
 }: {
   title: string;
   unit: string;
   items: WatchStatItem[];
   icon: any;
   loading: boolean;
+  /** Values are play durations in seconds rather than counts */
+  duration?: boolean;
 }) {
   const { t } = useTranslation("common");
 
@@ -95,7 +99,9 @@ export function LeaderboardCard({
                   </div>
 
                   <div className="flex flex-col items-end shrink-0 ml-2">
-                    <span className="text font-black text-gray-200 leading-none">{item.value}</span>
+                    <span className="text font-black text-gray-200 leading-none">
+                      {duration ? formatShortDuration(item.value) || "0s" : item.value}
+                    </span>
                     <span className="text-xs uppercase tracking-wider text-gray-400 mt-1">{unit}</span>
                   </div>
                 </div>

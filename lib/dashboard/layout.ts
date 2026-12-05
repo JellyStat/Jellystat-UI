@@ -1,13 +1,23 @@
-// The overview's widget layout: which widgets show, in what order and how wide. Heights follow content.
+// The overview's widget layout: which widgets show, in what order, how wide and what leaderboards rank by.
+// Heights follow content.
 
 export const WIDGET_WIDTHS = ["third", "half", "two-thirds", "full"] as const;
 export type WidgetWidth = (typeof WIDGET_WIDTHS)[number];
+
+// What a leaderboard ranks by; only stored when it isn't the default, plays
+export const WIDGET_METRICS = ["plays", "duration"] as const;
+export type WidgetMetric = (typeof WIDGET_METRICS)[number];
 
 export type WidgetPlacement = {
   id: string;
   width: WidgetWidth;
   hidden?: boolean;
+  metric?: "duration";
 };
+
+function placement(id: string, width: WidgetWidth, hidden: boolean, metric: WidgetMetric | undefined): WidgetPlacement {
+  return { id, width, ...(hidden && { hidden: true }), ...(metric === "duration" && { metric }) };
+}
 
 export type DashboardLayout = {
   version: 1;
@@ -30,7 +40,7 @@ export function normalizeLayout(raw: unknown, defaults: DashboardLayout): Dashbo
     if (!entry || typeof entry !== "object" || !defaultWidth.has(entry.id) || seen.has(entry.id)) continue;
     seen.add(entry.id);
     const width = WIDGET_WIDTHS.includes(entry.width) ? entry.width : defaultWidth.get(entry.id)!;
-    widgets.push(entry.hidden === true ? { id: entry.id, width, hidden: true } : { id: entry.id, width });
+    widgets.push(placement(entry.id, width, entry.hidden === true, entry.metric));
   }
 
   for (const widget of defaults.widgets) {
@@ -47,7 +57,14 @@ export function setWidgetWidth(layout: DashboardLayout, id: string, width: Widge
 export function setWidgetHidden(layout: DashboardLayout, id: string, hidden: boolean): DashboardLayout {
   return {
     ...layout,
-    widgets: layout.widgets.map((w) => (w.id === id ? (hidden ? { ...w, hidden: true } : { id: w.id, width: w.width }) : w)),
+    widgets: layout.widgets.map((w) => (w.id === id ? placement(w.id, w.width, hidden, w.metric) : w)),
+  };
+}
+
+export function setWidgetMetric(layout: DashboardLayout, id: string, metric: WidgetMetric): DashboardLayout {
+  return {
+    ...layout,
+    widgets: layout.widgets.map((w) => (w.id === id ? placement(w.id, w.width, w.hidden === true, metric) : w)),
   };
 }
 

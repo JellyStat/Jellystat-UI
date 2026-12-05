@@ -1,8 +1,10 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { GridifyQueryBuilder, ConditionalOperator as op } from "gridify-client";
+import type { IGridifyQuery } from "gridify-client";
 
 import client from "@/lib/api";
 import ItemTypes from "@/lib/models/enums/ItemTypes";
+import type { WidgetMetric } from "@/lib/dashboard/layout";
 
 export type WatchStatItem = {
   id: string;
@@ -12,213 +14,88 @@ export type WatchStatItem = {
   navLink?: string;
 };
 
-/** Loads every watch statistics leaderboard for the last days days. The user leaderboard is only loaded for admins. */
-export function useWatchStats(days: number, isAdmin: boolean) {
-  // --- STATE ---
-  // individual loading states so each card shows its loader until its api call resolves
-  const [loadingStates, setLoadingStates] = useState({
-    viewedMovies: true,
-    popularMovies: true,
-    viewedShows: true,
-    popularShows: true,
-    libraries: true,
-    clients: true,
-    users: isAdmin,
-    streams: true,
-  });
+export type WatchStat =
+  | "viewedMovies"
+  | "popularMovies"
+  | "viewedShows"
+  | "popularShows"
+  | "libraries"
+  | "clients"
+  | "users"
+  | "streams";
 
-  const [data, setData] = useState({
-    viewedMovies: [] as WatchStatItem[],
-    popularMovies: [] as WatchStatItem[],
-    viewedShows: [] as WatchStatItem[],
-    popularShows: [] as WatchStatItem[],
-    libraries: [] as WatchStatItem[],
-    clients: [] as WatchStatItem[],
-    users: [] as WatchStatItem[],
-    streams: [] as WatchStatItem[],
-  });
+type Row = { playCount?: number | null; playDuration?: number | null; [key: string]: any };
 
-  // --- DATA FETCHING ---
-  const fetchAllStats = useCallback(() => {
-    // mark all loaders true and clear previous data while new fetch starts
-    setLoadingStates({
-      viewedMovies: true,
-      popularMovies: true,
-      viewedShows: true,
-      popularShows: true,
-      libraries: true,
-      clients: true,
-      users: isAdmin,
-      streams: true,
-    });
-    setData({
-      viewedMovies: [],
-      popularMovies: [],
-      viewedShows: [],
-      popularShows: [],
-      libraries: [],
-      clients: [],
-      users: [],
-      streams: [],
-    });
+type Source = {
+  fetch: (days: number, query: IGridifyQuery) => Promise<{ data?: Row[] } | null | undefined>;
+  toItem: (row: Row) => Omit<WatchStatItem, "value">;
+  type?: ItemTypes;
+  // Transcode stats have no activity date to break ties with
+  noActivityDate?: boolean;
+};
 
-    // Reusable Queries
-    const movieQuery = new GridifyQueryBuilder()
-      .addCondition("playCount", op.GreaterThan, 0)
-      .and()
-      .addCondition("type", op.Equal, ItemTypes.Movie.toString())
-      .addOrderBy("playCount", true)
-      .addOrderBy("LatestActivityDate", true)
-      .setPageSize(5)
-      .build();
+const item = (m: Row) => ({ id: m.id, name: m.name, navLink: `/libraries/items/${m.id}`, serverId: m.serverId });
 
-    const seriesQuery = new GridifyQueryBuilder()
-      .addCondition("playCount", op.GreaterThan, 0)
-      .and()
-      .addCondition("type", op.Equal, ItemTypes.Series.toString())
-      .addOrderBy("playCount", true)
-      .addOrderBy("LatestActivityDate", true)
-      .setPageSize(5)
-      .build();
+const sources: Record<WatchStat, Source> = {
+  viewedMovies: { fetch: (days, q) => client.Stats.getItemStats({ days }, q), toItem: item, type: ItemTypes.Movie },
+  popularMovies: { fetch: (days, q) => client.Stats.getMostPopularItems({ days }, q), toItem: item, type: ItemTypes.Movie },
+  viewedShows: { fetch: (days, q) => client.Stats.getItemStats({ days }, q), toItem: item, type: ItemTypes.Series },
+  popularShows: { fetch: (days, q) => client.Stats.getMostPopularItems({ days }, q), toItem: item, type: ItemTypes.Series },
+  libraries: {
+    fetch: (days, q) => client.Stats.getLibraryStats({ days }, q),
+    toItem: (m) => ({ id: m.id, name: m.name, navLink: `/libraries/${m.id}`, serverId: m.serverId }),
+  },
+  clients: {
+    fetch: (days, q) => client.Stats.getMostUsedClients({ days }, q),
+    toItem: (m) => ({ id: m.clientName, name: m.clientName }),
+  },
+  users: {
+    fetch: (days, q) => client.Stats.getUserStats({ days }, q),
+    toItem: (m) => ({ id: m.id, name: m.username, navLink: `/users/${m.id}` }),
+  },
+  streams: {
+    fetch: (days, q) => client.Stats.getTranscodeStats({ days }, q),
+    toItem: (m) => ({ id: m.name, name: m.name }),
+    noActivityDate: true,
+  },
+};
 
-    const transcodeQuery = new GridifyQueryBuilder()
-      .addCondition("playCount", op.GreaterThan, 0)
-      .addOrderBy("playCount", true)
-      .setPageSize(5)
-      .build();
+function buildQuery(source: Source, metric: WidgetMetric) {
+  const builder = new GridifyQueryBuilder().addCondition("playCount", op.GreaterThan, 0);
+  if (source.type) builder.and().addCondition("type", op.Equal, source.type.toString());
+  builder.addOrderBy(metric === "duration" ? "playDuration" : "playCount", true);
+  if (!source.noActivityDate) builder.addOrderBy("LatestActivityDate", true);
+  return builder.setPageSize(5).build();
+}
 
-    const genericQuery = new GridifyQueryBuilder()
-      .addCondition("playCount", op.GreaterThan, 0)
-      .addOrderBy("playCount", true)
-      .addOrderBy("LatestActivityDate", true)
-      .setPageSize(5)
-      .build();
-
-    // Fire all requests concurrently and update each card as it completes
-    client.Stats.getItemStats({ days }, movieQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          viewedMovies: items.map((m: any) => ({
-            id: m.id,
-            name: m.name,
-            value: m.playCount ?? 0,
-            navLink: `/libraries/items/${m.id}`,
-            serverId: m.serverId,
-          })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load viewed movies", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, viewedMovies: false })));
-
-    client.Stats.getMostPopularItems({ days }, movieQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          popularMovies: items.map((m: any) => ({
-            id: m.id,
-            name: m.name,
-            value: m.playCount ?? 0,
-            navLink: `/libraries/items/${m.id}`,
-            serverId: m.serverId,
-          })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load popular movies", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, popularMovies: false })));
-
-    client.Stats.getItemStats({ days }, seriesQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          viewedShows: items.map((m: any) => ({
-            id: m.id,
-            name: m.name,
-            value: m.playCount ?? 0,
-            navLink: `/libraries/items/${m.id}`,
-            serverId: m.serverId,
-          })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load viewed shows", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, viewedShows: false })));
-
-    client.Stats.getMostPopularItems({ days }, seriesQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          popularShows: items.map((m: any) => ({
-            id: m.id,
-            name: m.name,
-            value: m.playCount ?? 0,
-            navLink: `/libraries/items/${m.id}`,
-            serverId: m.serverId,
-          })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load popular shows", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, popularShows: false })));
-
-    client.Stats.getLibraryStats({ days }, genericQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          libraries: items.map((m: any) => ({
-            id: m.id,
-            name: m.name,
-            value: m.playCount ?? 0,
-            navLink: `/libraries/${m.id}`,
-            serverId: m.serverId,
-          })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load libraries", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, libraries: false })));
-
-    client.Stats.getMostUsedClients({ days }, genericQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          clients: items.map((m: any) => ({ id: m.clientName, name: m.clientName, value: m.playCount ?? 0 })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load clients", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, clients: false })));
-
-    if (isAdmin) {
-      client.Stats.getUserStats({ days }, genericQuery)
-        .then((res) => {
-          const items = Array.isArray(res?.data) ? res!.data : [];
-          setData((prev) => ({
-            ...prev,
-            users: items.map((m: any) => ({ id: m.id, name: m.username, value: m.playCount ?? 0, navLink: `/users/${m.id}` })),
-          }));
-        })
-        .catch((err) => console.error("Failed to load users", err))
-        .finally(() => setLoadingStates((s) => ({ ...s, users: false })));
-    }
-
-    client.Stats.getTranscodeStats({ days }, transcodeQuery)
-      .then((res) => {
-        const items = Array.isArray(res?.data) ? res!.data : [];
-        setData((prev) => ({
-          ...prev,
-          streams: items.map((m: any) => ({ id: m.name, name: m.name, value: m.playCount ?? 0 })),
-        }));
-      })
-      .catch((err) => console.error("Failed to load streams", err))
-      .finally(() => setLoadingStates((s) => ({ ...s, streams: false })));
-  }, [days, isAdmin]);
+/** Loads one watch statistics leaderboard for the last days days, ranked by play count or by play duration. */
+export function useWatchStat(stat: WatchStat, days: number, metric: WidgetMetric) {
+  const [state, setState] = useState<{ items: WatchStatItem[]; loading: boolean }>({ items: [], loading: true });
 
   useEffect(() => {
-    fetchAllStats();
-  }, [fetchAllStats]);
+    let cancelled = false;
+    setState({ items: [], loading: true });
 
-  return { data, loadingStates };
+    const source = sources[stat];
+    source
+      .fetch(days, buildQuery(source, metric))
+      .then((res) => {
+        const rows = Array.isArray(res?.data) ? res!.data : [];
+        const items = rows.map((m) => ({
+          ...source.toItem(m),
+          value: (metric === "duration" ? m.playDuration : m.playCount) ?? 0,
+        }));
+        if (!cancelled) setState({ items, loading: false });
+      })
+      .catch((err) => {
+        console.error(`Failed to load ${stat}`, err);
+        if (!cancelled) setState({ items: [], loading: false });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [stat, days, metric]);
+
+  return state;
 }

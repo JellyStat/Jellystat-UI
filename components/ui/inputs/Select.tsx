@@ -78,7 +78,7 @@ export default function Select<T>({
         <ListboxOptions
           anchor="bottom start"
           transition
-          className="z-50 w-(--button-width) [--anchor-gap:8px] [--anchor-padding:16px] max-h-60 overflow-auto rounded-lg border border-border bg-surface p-1 shadow-lg shadow-black/40 focus:outline-none transition duration-100 ease-in data-leave:data-closed:opacity-0"
+          className="z-50 min-w-(--button-width) [--anchor-gap:8px] [--anchor-padding:16px] max-h-60 overflow-auto rounded-lg border border-border bg-surface p-1 shadow-lg shadow-black/40 focus:outline-none transition duration-100 ease-in data-leave:data-closed:opacity-0"
         >
           {data.length === 0 && !loading && (
             <div className="px-3 py-2 text-sm text-gray-500">{emptyDataMessage ?? t('empty.no_options_available', 'No options available')}</div>

@@ -1,14 +1,18 @@
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, EyeOff, GripVertical, LayoutDashboard, Plus, RotateCcw, Settings2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, GripVertical, LayoutDashboard, RotateCcw, Settings2 } from "lucide-react";
 
-import { Button, EmptyState, IconButton, cn, focusRing } from "@/components/ui";
+import { Button, EmptyState, IconButton, Select, cn } from "@/components/ui";
 import {
   DashboardLayout,
+  WIDGET_METRICS,
   WIDGET_WIDTHS,
+  WidgetMetric,
+  WidgetPlacement,
   WidgetWidth,
   moveWidget,
   setWidgetHidden,
+  setWidgetMetric,
   setWidgetWidth,
   stepWidget,
 } from "@/lib/dashboard/layout";
@@ -17,7 +21,9 @@ import { useDashboardLayout } from "@/lib/dashboard/useDashboardLayout";
 export type DashboardWidget = {
   id: string;
   title: string;
-  render: () => ReactNode;
+  /** Offers a Plays / Duration choice in edit mode; the widget reads it from placement.metric */
+  metrics?: boolean;
+  render: (placement: WidgetPlacement) => ReactNode;
 };
 
 // One column on phones, two on tablets, six on desktops so thirds, halves and two-thirds all fit
@@ -79,6 +85,11 @@ export default function Dashboard({
     full: t("dashboard.width_full", "Full"),
   };
 
+  const metricLabels: Record<WidgetMetric, string> = {
+    plays: t("common.unit.plays", "Plays"),
+    duration: t("common.duration", "Duration"),
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-stretch justify-end gap-3">
@@ -124,7 +135,7 @@ export default function Dashboard({
           </span>
           {hidden.map((p) => (
             <Button key={p.id} variant="outline" size="sm" onClick={() => edit(setWidgetHidden(current, p.id, false))}>
-              <Plus size={14} />
+              <EyeOff size={14} />
               {byId.get(p.id)!.title}
             </Button>
           ))}
@@ -175,35 +186,36 @@ export default function Dashboard({
               >
                 {editing && (
                   // The widget shows its own title below, so the toolbar only names it for screen readers
-                  <div role="group" aria-label={widget.title} className="flex flex-wrap items-center gap-2">
+                  // One row at any width: the dropdowns give up space (their labels truncate) before anything wraps
+                  <div role="group" aria-label={widget.title} className="flex items-center gap-2">
                     <GripVertical size={16} className="text-gray-500 shrink-0" aria-hidden />
                     {/* Phones show every widget full width, so widths are only offered where they apply */}
-                    <div
-                      role="group"
-                      aria-label={t("dashboard.width", "Width")}
-                      className="hidden md:flex rounded-lg border border-border bg-background p-0.5"
-                    >
-                      {WIDGET_WIDTHS.map((width) => (
-                        <button
-                          key={width}
-                          type="button"
-                          aria-pressed={p.width === width}
-                          onClick={() => edit(setWidgetWidth(current, p.id, width))}
-                          className={cn(
-                            "px-2 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors",
-                            p.width === width ? "bg-accent text-on-accent" : "text-gray-400 hover:text-white hover:bg-surface-hover",
-                            focusRing,
-                          )}
-                        >
-                          {widthLabels[width]}
-                        </button>
-                      ))}
+                    <div role="group" aria-label={t("dashboard.width", "Width")} className="hidden md:block w-28 min-w-0">
+                      <Select<WidgetWidth>
+                        data={WIDGET_WIDTHS.map((width) => ({ value: width }))}
+                        value={p.width}
+                        labelFn={(width) => widthLabels[width]}
+                        onChange={(width) => edit(setWidgetWidth(current, p.id, width))}
+                        widthPx={0}
+                      />
                     </div>
+                    {widget.metrics && (
+                      <div className="w-36 min-w-0">
+                        <Select<WidgetMetric>
+                          data={WIDGET_METRICS.map((metric) => ({ value: metric }))}
+                          value={p.metric ?? "plays"}
+                          labelFn={(metric) => metricLabels[metric]}
+                          onChange={(metric) => edit(setWidgetMetric(current, p.id, metric))}
+                          widthPx={0}
+                        />
+                      </div>
+                    )}
                     <span className="flex-1" />
                     <IconButton
                       label={t("dashboard.move_earlier", "Move earlier")}
                       disabled={index === 0}
                       onClick={() => edit(stepWidget(current, p.id, -1))}
+                      className="shrink-0"
                     >
                       <ChevronLeft size={16} />
                     </IconButton>
@@ -211,17 +223,22 @@ export default function Dashboard({
                       label={t("dashboard.move_later", "Move later")}
                       disabled={index === visible.length - 1}
                       onClick={() => edit(stepWidget(current, p.id, 1))}
+                      className="shrink-0"
                     >
                       <ChevronRight size={16} />
                     </IconButton>
-                    <IconButton label={t("dashboard.hide", "Hide")} onClick={() => edit(setWidgetHidden(current, p.id, true))}>
-                      <EyeOff size={16} />
+                    <IconButton
+                      label={t("dashboard.hide", "Hide")}
+                      onClick={() => edit(setWidgetHidden(current, p.id, true))}
+                      className="shrink-0"
+                    >
+                      <Eye size={16} />
                     </IconButton>
                   </div>
                 )}
                 {/* Links and controls inside widgets stay out of the way while arranging */}
                 <div inert={editing} className={cn("flex-1 flex flex-col *:flex-1", editing && "pointer-events-none select-none")}>
-                  {widget.render()}
+                  {widget.render(p)}
                 </div>
               </div>
             );
