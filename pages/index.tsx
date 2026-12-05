@@ -102,7 +102,15 @@ const recentlyAdded = new GridifyQueryBuilder()
 
 export default function HomePage() {
   const { t } = useTranslation("common");
-  const [days, setDays] = useState<number>(30);
+  const [days, setDays] = useState<number>(() => {
+    const stored = parseInt(localStorage.getItem("PREF_OVERVIEW_DAYS") ?? "", 10);
+    return stored >= 1 && stored <= 999 ? stored : 30;
+  });
+
+  const changeDays = (value: number) => {
+    setDays(value);
+    localStorage.setItem("PREF_OVERVIEW_DAYS", value.toString());
+  };
   const [isAdmin] = useState(() => permissionsManager.hasPermission(Permissions.Administrator));
   const { data, loadingStates } = useWatchStats(days, isAdmin);
 
@@ -151,7 +159,7 @@ export default function HomePage() {
                   value={days}
                   min={1}
                   max={999}
-                  onChange={(value) => setDays(value ?? 1)}
+                  onChange={(value) => changeDays(value ?? 1)}
                   className="w-20 appearance-none bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-gray-200 text-center focus:outline-none focus:ring-1 focus:ring-primary "
                 />
               </div>
