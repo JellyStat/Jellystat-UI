@@ -379,7 +379,9 @@ export default function LibrarySizeTrendsCard({ libraryId }: Props) {
 const CustomTooltip = ({ active, payload, label, formatValue, formatLabel }: any) => {
   if (!active || !payload?.length) return null;
 
-  const entries = payload.filter((entry: any) => entry.value != null);
+  const entries = payload
+    .filter((entry: any) => entry.value != null)
+    .sort((a: any, b: any) => (b.value || 0) - (a.value || 0));
   const total = entries.reduce((sum: number, entry: any) => sum + (entry.value || 0), 0);
 
   return (

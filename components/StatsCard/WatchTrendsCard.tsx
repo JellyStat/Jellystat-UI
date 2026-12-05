@@ -424,7 +424,7 @@ const CustomTooltip = ({ active, payload, label, formatValue, formatDayKey, metr
           <span className="text-accent ml-4">{formatValue(total)}</span>
         </p>
         <div className="space-y-2.5">
-          {payload.map((entry: any, index: number) => {
+          {[...payload].sort((a: any, b: any) => (b.value || 0) - (a.value || 0)).map((entry: any, index: number) => {
             if (entry.value === 0) return null; // Don't show empty stats in the tooltip
             return (
               <div key={index} className="flex items-center justify-between gap-6 text-xs font-medium">
