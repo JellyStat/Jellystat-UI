@@ -15,9 +15,7 @@ export default function ItemActivity({ item }: Props) {
       .startGroup()
       .addCondition("ItemId", op.Equal, item.id)
       .or()
-      .addCondition("SeriesId", op.Equal, item.id)
-      .or()
-      .addCondition("SeasonId", op.Equal, item.id)
+      .addCondition("item.parentId", op.Equal, item.id)
       .endGroup();
   }, [item?.id]);
 
