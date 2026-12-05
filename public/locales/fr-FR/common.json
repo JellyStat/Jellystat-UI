@@ -1326,10 +1326,12 @@
     "active_users": "Utilisateurs les plus actifs",
     "concurrent_streams": "Flux simultanés",
     "popular_movies": "Films les plus populaires",
+    "popular_music": "Musiques les plus populaires",
     "popular_shows": "Séries les plus populaires",
     "used_clients": "Clients les plus utilisés",
     "viewed_libraries": "Médiathèques les plus consultées",
     "viewed_movies": "Films les plus regardés",
+    "viewed_music": "Musiques les plus écoutées",
     "viewed_shows": "Séries les plus regardées"
   },
   "webhook_events": {

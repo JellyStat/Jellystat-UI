@@ -1316,10 +1316,12 @@
     "active_users": "Most Active Users",
     "concurrent_streams": "Concurrent Streams",
     "popular_movies": "Most Popular Movies",
+    "popular_music": "Most Popular Music",
     "popular_shows": "Most Popular Shows",
     "used_clients": "Most Used Clients",
     "viewed_libraries": "Most Viewed Libraries",
     "viewed_movies": "Most Viewed Movies",
+    "viewed_music": "Most Listened Music",
     "viewed_shows": "Most Viewed Shows"
   },
   "webhook_events": {

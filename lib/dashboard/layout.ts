@@ -27,7 +27,7 @@ export type DashboardLayout = {
 /**
  * Turns a stored layout (possibly from an older or newer UI, or not a layout at all) into one for the widgets
  * this UI offers: unknown and repeated widgets are dropped, bad widths fall back to the default, and widgets the
- * stored layout doesn't know about are added at the end with their default width.
+ * stored layout doesn't know about are added after their neighbour in the defaults, with their default width.
  */
 export function normalizeLayout(raw: unknown, defaults: DashboardLayout): DashboardLayout {
   const defaultWidth = new Map(defaults.widgets.map((w) => [w.id, w.width]));
@@ -43,9 +43,14 @@ export function normalizeLayout(raw: unknown, defaults: DashboardLayout): Dashbo
     widgets.push(placement(entry.id, width, entry.hidden === true, entry.metric));
   }
 
-  for (const widget of defaults.widgets) {
-    if (!seen.has(widget.id)) widgets.push(widget);
-  }
+  // A widget the stored layout doesn't know about goes right after the widget before it in the defaults, so new
+  // widgets land beside related ones; with nothing before it, it goes first
+  defaults.widgets.forEach((widget, i) => {
+    if (seen.has(widget.id)) return;
+    const previous = i > 0 ? widgets.findIndex((w) => w.id === defaults.widgets[i - 1].id) : -1;
+    widgets.splice(previous + 1, 0, widget);
+    seen.add(widget.id);
+  });
 
   return { version: 1, widgets };
 }

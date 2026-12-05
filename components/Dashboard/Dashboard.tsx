@@ -21,8 +21,11 @@ import { useDashboardLayout } from "@/lib/dashboard/useDashboardLayout";
 export type DashboardWidget = {
   id: string;
   title: string;
-  /** Offers a Plays / Duration choice in edit mode; the widget reads it from placement.metric */
-  metrics?: boolean;
+  /**
+   * Offers a choice between this count (such as Plays or Users) and Duration in edit mode; the widget reads it
+   * from placement.metric
+   */
+  countLabel?: string;
   render: (placement: WidgetPlacement) => ReactNode;
 };
 
@@ -83,11 +86,6 @@ export default function Dashboard({
     half: t("dashboard.width_half", "1/2"),
     "two-thirds": t("dashboard.width_two_thirds", "2/3"),
     full: t("dashboard.width_full", "Full"),
-  };
-
-  const metricLabels: Record<WidgetMetric, string> = {
-    plays: t("common.unit.plays", "Plays"),
-    duration: t("common.duration", "Duration"),
   };
 
   return (
@@ -199,12 +197,12 @@ export default function Dashboard({
                         widthPx={0}
                       />
                     </div>
-                    {widget.metrics && (
+                    {widget.countLabel && (
                       <div className="w-36 min-w-0">
                         <Select<WidgetMetric>
                           data={WIDGET_METRICS.map((metric) => ({ value: metric }))}
                           value={p.metric ?? "plays"}
-                          labelFn={(metric) => metricLabels[metric]}
+                          labelFn={(metric) => (metric === "plays" ? widget.countLabel! : t("common.duration", "Duration"))}
                           onChange={(metric) => edit(setWidgetMetric(current, p.id, metric))}
                           widthPx={0}
                         />

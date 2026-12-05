@@ -46,13 +46,32 @@ describe("normalizeLayout", () => {
     };
     expect(normalizeLayout(stored, defaults).widgets).toEqual([
       { id: "b", width: "half" },
-      { id: "a", width: "half" },
       { id: "c", width: "full" },
+      { id: "a", width: "half" },
     ]);
   });
 
-  it("adds widgets the stored layout doesn't know about at the end", () => {
-    expect(ids(normalizeLayout({ version: 1, widgets: [{ id: "b", width: "third" }] }, defaults))).toEqual(["b", "a", "c"]);
+  it("adds widgets the stored layout doesn't know about after their neighbour in the defaults", () => {
+    expect(ids(normalizeLayout({ version: 1, widgets: [{ id: "b", width: "third" }] }, defaults))).toEqual(["a", "b", "c"]);
+    expect(ids(normalizeLayout({ version: 1, widgets: [{ id: "c", width: "full" }, { id: "a", width: "third" }] }, defaults))).toEqual([
+      "c",
+      "a",
+      "b",
+    ]);
+  });
+
+  it("keeps consecutive new widgets together in their default order", () => {
+    const wider: DashboardLayout = {
+      version: 1,
+      widgets: [...defaults.widgets.slice(0, 2), { id: "x", width: "third" }, { id: "y", width: "third" }, defaults.widgets[2]],
+    };
+    expect(ids(normalizeLayout({ version: 1, widgets: [{ id: "c", width: "full" }, { id: "b", width: "half" }, { id: "a", width: "third" }] }, wider))).toEqual([
+      "c",
+      "b",
+      "x",
+      "y",
+      "a",
+    ]);
   });
 });
 

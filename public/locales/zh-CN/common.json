@@ -1306,10 +1306,12 @@
     "active_users": "最活跃用户",
     "concurrent_streams": "并发流",
     "popular_movies": "最热门电影",
+    "popular_music": "最热门音乐",
     "popular_shows": "最热门剧集",
     "used_clients": "最常用客户端",
     "viewed_libraries": "最常观看的媒体库",
     "viewed_movies": "观看最多的电影",
+    "viewed_music": "最多播放音乐",
     "viewed_shows": "观看最多的剧集"
   },
   "webhook_events": {

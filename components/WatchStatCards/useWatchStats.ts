@@ -19,6 +19,8 @@ export type WatchStat =
   | "popularMovies"
   | "viewedShows"
   | "popularShows"
+  | "viewedMusic"
+  | "popularMusic"
   | "libraries"
   | "clients"
   | "users"
@@ -41,6 +43,8 @@ const sources: Record<WatchStat, Source> = {
   popularMovies: { fetch: (days, q) => client.Stats.getMostPopularItems({ days }, q), toItem: item, type: ItemTypes.Movie },
   viewedShows: { fetch: (days, q) => client.Stats.getItemStats({ days }, q), toItem: item, type: ItemTypes.Series },
   popularShows: { fetch: (days, q) => client.Stats.getMostPopularItems({ days }, q), toItem: item, type: ItemTypes.Series },
+  viewedMusic: { fetch: (days, q) => client.Stats.getItemStats({ days }, q), toItem: item, type: ItemTypes.Audio },
+  popularMusic: { fetch: (days, q) => client.Stats.getMostPopularItems({ days }, q), toItem: item, type: ItemTypes.Audio },
   libraries: {
     fetch: (days, q) => client.Stats.getLibraryStats({ days }, q),
     toItem: (m) => ({ id: m.id, name: m.name, navLink: `/libraries/${m.id}`, serverId: m.serverId }),

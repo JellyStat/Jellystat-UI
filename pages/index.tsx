@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import Head from "next/head";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { Activity, Film, Library, MonitorPlay, Tv, Users, type LucideIcon } from "lucide-react";
+import { Activity, Film, Library, MonitorPlay, Music, Tv, Users, type LucideIcon } from "lucide-react";
 import Sessions from "@/components/Sessions/Sessions";
 import RecentlyAdded from "@/components/RecentlyAdded/RecentlyAdded";
 import LibraryOverview from "@/components/LibraryOverview/LibraryOverview";
@@ -24,7 +24,7 @@ type Leaderboard = {
   title: (t: TFunction) => string;
   unit: (t: TFunction) => string;
   adminOnly?: boolean;
-  // Can rank by play duration as well as plays
+  // Can rank by play duration as well as by its count
   metrics?: boolean;
 };
 
@@ -62,6 +62,22 @@ const leaderboards: Leaderboard[] = [
     metrics: true,
     icon: Users,
     title: (t) => t("watch_stat_cards.popular_shows", "Most Popular Shows"),
+    unit: users,
+  },
+  {
+    id: "leaderboard-viewed-music",
+    stat: "viewedMusic",
+    metrics: true,
+    icon: Music,
+    title: (t) => t("watch_stat_cards.viewed_music", "Most Listened Music"),
+    unit: plays,
+  },
+  {
+    id: "leaderboard-popular-music",
+    stat: "popularMusic",
+    metrics: true,
+    icon: Users,
+    title: (t) => t("watch_stat_cards.popular_music", "Most Popular Music"),
     unit: users,
   },
   {
@@ -156,7 +172,7 @@ export default function HomePage() {
     ...available.map((l) => ({
       id: l.id,
       title: l.title(t),
-      metrics: l.metrics,
+      countLabel: l.metrics ? l.unit(t) : undefined,
       render: (p: WidgetPlacement) => <LeaderboardWidget leaderboard={l} days={days} metric={l.metrics ? (p.metric ?? "plays") : "plays"} />,
     })),
     { id: "sessions", title: t("sessions.active_streams", "Active Streams"), render: () => <Sessions /> },
