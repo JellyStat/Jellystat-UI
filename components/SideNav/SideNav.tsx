@@ -19,7 +19,7 @@ import {
 
 import permissionsManager from "@/lib/permissionsManager";
 import Permissions from "@/lib/models/enums/Permissions";
-import configManager from "@/lib/configManager";
+import configManager, { SERVERS_CHANGED_EVENT } from "@/lib/configManager";
 import { clearPreferences } from "@/lib/preferences";
 import { Server } from "@/lib/models/server";
 import { wsClient } from "@/lib/wsClient";
@@ -75,18 +75,22 @@ export default function SideNav() {
   }, []);
 
   useEffect(() => {
+    const loadServerOptions = () => {
+      configManager
+        .getConfig()
+        .then((list: Server[]) => {
+          const opts = list.map((s) => ({ value: s.id, label: `${s.type} - ${s.name}` }));
+          setServerOptions(opts);
+        })
+        .catch((err) => console.error("Failed to load server options", err));
+    };
+
     try {
       const adminCheck = permissionsManager.hasPermission(Permissions.Administrator);
       setIsAdmin(adminCheck);
 
       if (adminCheck) {
-        configManager
-          .getConfig()
-          .then((list: Server[]) => {
-            const opts = list.map((s) => ({ value: s.id, label: `${s.type} - ${s.name}` }));
-            setServerOptions(opts);
-          })
-          .catch((err) => console.error("Failed to load server options", err));
+        loadServerOptions();
       }
 
       if (typeof window !== "undefined") {
@@ -115,8 +119,10 @@ export default function SideNav() {
     wsClient.on("close", handleClose);
     wsClient.on("error", handleClose);
     wsClient.on(sessionsTag, handleSessions);
+    window.addEventListener(SERVERS_CHANGED_EVENT, loadServerOptions);
 
     return () => {
+      window.removeEventListener(SERVERS_CHANGED_EVENT, loadServerOptions);
       wsClient.off("open", handleOpen);
       wsClient.off("close", handleClose);
       wsClient.off("error", handleClose);

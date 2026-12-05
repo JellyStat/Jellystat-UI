@@ -4,6 +4,9 @@ import { TaskSettings } from "./models/taskSettings";
 
 const STORAGE_KEY = "jellystat_config";
 
+/** Window event fired after the server list changes, so the side nav's server picker can reload it. */
+export const SERVERS_CHANGED_EVENT = "jellystat:servers-changed";
+
 let cache: Server[] | null = null;
 // Bumped on every clear/set so a fetch that started under a previous session can't write its result back.
 let generation = 0;

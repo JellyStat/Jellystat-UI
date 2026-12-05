@@ -4,9 +4,24 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 
 import client from "@/lib/api";
-import configManager from "@/lib/configManager";
+import configManager, { SERVERS_CHANGED_EVENT } from "@/lib/configManager";
 import { Server as ServerModel } from "@/lib/models/server";
-import { Badge, Button, Card, cn, EmptyState, Modal, Page, PageHeader, SectionTitle, Spinner, Switch } from "@/components/ui";
+import wsClient from "@/lib/wsClient";
+import ConfirmationDialogButton from "@/components/ConfirmationDialogButton";
+import {
+  Badge,
+  Button,
+  buttonClass,
+  Card,
+  cn,
+  EmptyState,
+  Modal,
+  Page,
+  PageHeader,
+  SectionTitle,
+  Spinner,
+  Switch,
+} from "@/components/ui";
 import AddServerModal from "./AddServer";
 import EditServerModal from "./EditServer";
 
@@ -18,6 +33,7 @@ export default function ServerSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const [isAddServerOpen, setIsAddServerOpen] = useState(false);
   const [editingServer, setEditingServer] = useState<ServerModel | null>(null);
@@ -59,6 +75,32 @@ export default function ServerSettingsPage() {
       setTogglingId(null);
     }
   };
+
+  const deleteServer = async (server: ServerModel) => {
+    setDeletingId(server.id);
+    try {
+      await client.Api.deleteServer(server.id);
+      toast.success(t("settings.toast_server_deleted", "Deleted {{name}}", { name: server.name }));
+
+      const remaining = await configManager.getConfig(true);
+      if (localStorage.getItem("jellystat_serverId") === server.id && remaining.length > 0) {
+        // The selected server is gone: switch to one that remains, the same way the server picker does.
+        localStorage.setItem("jellystat_serverId", remaining[0].id);
+        wsClient.close();
+        window.location.href = "/";
+        return;
+      }
+      setServers(remaining);
+      window.dispatchEvent(new Event(SERVERS_CHANGED_EVENT));
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err?.message ?? t("errors.failed_to_delete_server", "Failed to delete server"));
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const isLastServer = servers.length <= 1;
 
   return (
     <Page className="pt-4 sm:px-6 sm:pt-6">
@@ -164,6 +206,35 @@ export default function ServerSettingsPage() {
                     <Button variant="secondary" size="sm" onClick={() => setEditingServer(server)}>
                       {t("common.edit", "Edit")}
                     </Button>
+                    {/* A disabled button gets no pointer events, so the reason is shown on a wrapper */}
+                    <span
+                      title={
+                        isLastServer
+                          ? t("settings.delete_last_server_hint", "The last server cannot be deleted.")
+                          : undefined
+                      }
+                    >
+                      <ConfirmationDialogButton
+                        disabled={isLastServer || deletingId !== null}
+                        buttonElement={
+                          deletingId === server.id ? <Spinner size={14} /> : t("common.delete", "Delete")
+                        }
+                        dialogTitle={t("settings.delete_server", "Delete server {{name}}", { name: server.name })}
+                        description={t(
+                          "settings.confirm_delete_server",
+                          "This removes the server from Jellystat along with all of its synced data, watch history and logs. This cannot be undone.",
+                        )}
+                        confirmPhrase={{
+                          text: server.name,
+                          label: t("settings.delete_server_phrase_label", "Type \"{{phrase}}\" to confirm", {
+                            phrase: server.name,
+                          }),
+                        }}
+                        onConfirm={() => deleteServer(server)}
+                        tone="danger"
+                        className={buttonClass({ variant: "dangerSoft", size: "sm" })}
+                      />
+                    </span>
                   </div>
                 </div>
               ))}

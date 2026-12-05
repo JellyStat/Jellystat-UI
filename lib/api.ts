@@ -240,6 +240,12 @@ const getConfig = async (): Promise<Server[]> => {
 const addServer = async (payload: AddServer): Promise<Server> =>
   apiFetch<Server>("/Api/UpdateConfig", { method: "POST", body: JSON.stringify(payload) });
 
+// No ServerId fallback: a missing id must never resolve to the selected server.
+const deleteServer = async (serverId: string): Promise<void> =>
+  apiFetch<void>(`/Api/DeleteServer${await buildQuery(undefined, { ServerId: serverId }, false)}`, {
+    method: "DELETE",
+  });
+
 // Convert an IGridifyQuery into API query params using the server's expected keys
 function gridifyToApiParams(grid?: IGridifyQuery | null): Record<string, any> {
   if (!grid) return {};
@@ -719,6 +725,7 @@ const testWebhook = async (params: { Id: string; Event?: WebhookEvents }): Promi
 // Grouped exports by parent path
 export const Api = {
   addServer,
+  deleteServer,
   getRecentlyAdded,
   trackedUsers: { get: getTrackedUsers, post: postTrackedUsers },
   trackedLibraries: { get: getTrackedLibraries, post: postTrackedLibraries },
