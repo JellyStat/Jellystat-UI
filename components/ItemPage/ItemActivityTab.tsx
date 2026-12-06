@@ -16,6 +16,8 @@ export default function ItemActivity({ item }: Props) {
       .addCondition("ItemId", op.Equal, item.id)
       .or()
       .addCondition("item.parentId", op.Equal, item.id)
+      .or()
+      .addCondition("SeriesId", op.Equal, item.id)
       .endGroup();
   }, [item?.id]);
 
