@@ -474,6 +474,12 @@ const getTimeline = async (params: { UserId?: string; LibraryIds?: string[]; Ser
 const getUnlinkedActivity = async (gridify?: IGridifyQuery): Promise<PagingResponse<Activity>> =>
   apiFetch<PagingResponse<Activity>>(`/History/UnlinkedActivity${await buildQuery(gridify)}`);
 
+const deleteUnlinkedActivity = async (serverId: string | undefined, itemIds: string[]): Promise<number> =>
+  apiFetch<number>(`/History/UnlinkedActivity${await buildQuery(undefined, { ServerId: serverId })}`, {
+    method: "DELETE",
+    body: JSON.stringify(itemIds),
+  });
+
 const migrateActivity = async (payload: MigrateActivity[]): Promise<MigrateActivity[]> =>
   apiFetch<MigrateActivity[]>("/History/MigrateActivity", { method: "POST", body: JSON.stringify(payload) });
 
@@ -764,6 +770,7 @@ export const History = {
   activity: { get: getHistoryActivity, delete: deleteHistoryActivity },
   timeline: getTimeline,
   getUnlinkedActivity,
+  deleteUnlinkedActivity,
   migrateActivity,
 };
 

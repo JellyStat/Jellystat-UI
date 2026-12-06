@@ -286,9 +286,10 @@ export default function ActivityMigrationPage() {
     if (selectedList.length === 0) return;
     setDeleteLoading(true);
     const activityIds = selectedList.map((a) => a.id!).filter(Boolean);
+    const itemIds = [...new Set(selectedList.map((a) => a.itemId!).filter(Boolean))];
     try {
-      await client.History.activity.delete(selectedList[0]?.serverId, activityIds);
-      toast.success(t("common.activity_deleted", "Deleted {{count}} activity records", { defaultValue_one: "Deleted {{count}} activity record", count: activityIds.length }));
+      const deleted = await client.History.deleteUnlinkedActivity(selectedList[0]?.serverId, itemIds);
+      toast.success(t("common.activity_deleted", "Deleted {{count}} activity records", { defaultValue_one: "Deleted {{count}} activity record", count: deleted }));
       setMigrations((prev) => {
         const next = { ...prev };
         activityIds.forEach((id) => delete next[id]);
@@ -624,8 +625,8 @@ export default function ActivityMigrationPage() {
             dialogTitle={t("common.activity_delete_title", "Delete selected activity?")}
             description={t(
               "settings.migration_confirm_delete_desc",
-              "This permanently deletes {{count}} unlinked activity records. They can't be migrated afterwards.",
-              { defaultValue_one: "This permanently deletes {{count}} unlinked activity record. It can't be migrated afterwards.", count: selectedList.length },
+              "This permanently deletes all activity for {{count}} unlinked items. It can't be migrated afterwards.",
+              { defaultValue_one: "This permanently deletes all activity for {{count}} unlinked item. It can't be migrated afterwards.", count: selectedList.length },
             )}
             confirmText={t("common.delete", "Delete")}
             cancelText={t("common.cancel", "Cancel")}
