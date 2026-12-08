@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, ArrowLeftRight, ArrowRight, ChevronRight, Film, Save, Search, Trash2, Tv } from "lucide-react";
+import { AlertCircle, ArrowLeftRight, ArrowRight, ChevronRight, Film, Info, Save, Search, Trash2, Tv } from "lucide-react";
 import { GridifyQueryBuilder, ConditionalOperator as op } from "gridify-client";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -25,6 +25,8 @@ import ItemTypes from "@/lib/models/enums/ItemTypes";
 import ItemsWithParentData from "@/lib/models/itemsWithParentData";
 import { MigrateActivity } from "@/lib/models/MigrateActivity";
 import { useDebounce } from "@/lib/hooks/useDebounce";
+import { StreamInfoModal } from "@/components/ActivityTable/StreamInfoModal";
+import ActivityInfoDialog from "./ActivityInfoDialog";
 import ActivityMatchDialog, { MatchTarget } from "./ActivityMatchDialog";
 import MigrationStatusBadge from "./MigrationStatusBadge";
 import MigrationToolbar, { StatusFilter, TypeFilter } from "./MigrationToolbar";
@@ -77,6 +79,8 @@ export default function ActivityMigrationPage() {
   const [selected, setSelected] = useState<Record<string, Activity>>({});
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [dialog, setDialog] = useState<DialogContext | null>(null);
+  const [infoActivity, setInfoActivity] = useState<Activity | null>(null);
+  const [streamActivity, setStreamActivity] = useState<Activity | null>(null);
 
   const totalPages = Math.ceil(totalCount / RECORDS_PER_PAGE) || 1;
   const applicable = useMemo(() => Object.values(migrations).filter((m) => m.isValid()), [migrations]);
@@ -381,6 +385,17 @@ export default function ActivityMigrationPage() {
     </IconButton>
   );
 
+  // Sits where the expand chevron is on series rows.
+  const infoButton = (activity: Activity) => (
+    <IconButton
+      onClick={() => setInfoActivity(activity)}
+      label={t("activity.view_stream_info", "View stream details")}
+      className="p-1 shrink-0"
+    >
+      <Info size={16} />
+    </IconButton>
+  );
+
   const checkboxClass = "size-4 accent-primary cursor-pointer";
 
   // --- SHARED CELLS (used by both the desktop table and the mobile cards) ---
@@ -506,7 +521,8 @@ export default function ActivityMigrationPage() {
         <td className="px-4 py-3 text-center">{rowCheckbox(activity)}</td>
         <td className={cn("px-4 py-3", indent && "pl-16")}>
           <div className="flex items-center gap-2 min-w-0">
-            {!indent && <Film size={18} className="text-accent shrink-0 ml-9" />}
+            {infoButton(activity)}
+            {!indent && <Film size={18} className="text-accent shrink-0" />}
             <span className="text-sm font-bold text-gray-200 truncate">{activity.name}</span>
           </div>
         </td>
@@ -558,6 +574,7 @@ export default function ActivityMigrationPage() {
       >
         <div className="flex items-start gap-3">
           <div className="pt-0.5">{rowCheckbox(activity)}</div>
+          <div className="-mt-0.5">{infoButton(activity)}</div>
           {!nested && <Film size={18} className="text-accent shrink-0 mt-0.5" />}
           <span className="flex-1 min-w-0 text-sm font-bold text-gray-200 break-words">{activity.name}</span>
           <div className="shrink-0 text-right">{itemStatus(activity)}</div>
@@ -785,6 +802,17 @@ export default function ActivityMigrationPage() {
         seriesItem={dialog ? migrationFor(dialog.activity).seriesItem : null}
         onLink={onDialogLink}
       />
+
+      <ActivityInfoDialog
+        activity={infoActivity}
+        onClose={() => setInfoActivity(null)}
+        onStreamInfo={(activity) => {
+          setInfoActivity(null);
+          setStreamActivity(activity);
+        }}
+      />
+
+      <StreamInfoModal activity={streamActivity} open={streamActivity !== null} onClose={() => setStreamActivity(null)} />
     </Page>
   );
 }
