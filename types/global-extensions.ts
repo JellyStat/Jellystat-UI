@@ -155,13 +155,19 @@ Number.prototype.formatTimeDifference = function (): string {
 
   // time is milliseconds difference (Date.now() - pastDate)
   const totalSeconds = Math.floor(Math.abs(time) / 1000);
-  const days = Math.floor(totalSeconds / 86400);
+  const totalDays = Math.floor(totalSeconds / 86400);
+  // Use simple month/year approximation: 1 month = 30 days, 1 year = 12 months
+  const years = Math.floor(totalDays / 360);
+  const months = Math.floor((totalDays % 360) / 30);
+  const days = totalDays % 30;
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
   const parts: string[] = [];
 
+  if (years > 0) parts.push(`${years} ${years > 1 ? "Years" : "Year"}`);
+  if (months > 0) parts.push(`${months} ${months > 1 ? "Months" : "Month"}`);
   if (days > 0) parts.push(`${days} ${days > 1 ? "Days" : "Day"}`);
   if (hours > 0) parts.push(`${hours} ${hours > 1 ? "Hours" : "Hour"}`);
   if (minutes > 0) parts.push(`${minutes} ${minutes > 1 ? "Minutes" : "Minute"}`);

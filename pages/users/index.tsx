@@ -396,11 +396,12 @@ export default function UsersPage() {
                       {/* Tracked Toggle Switch */}
                       <td className="p-3">{renderTrackedToggle(user)}</td>
 
-                      <td className="p-3">
+                      <td className="p-3 whitespace-normal min-w-[200px] max-w-[320px]">
                         {user.latestActivity?.itemId ? (
                           <Link
                             href={`/libraries/items/${user.latestActivity.itemId}`}
-                            className="text-sm font-bold text-gray-100 hover:text-accent transition-colors"
+                            className="text-sm font-bold text-gray-100 hover:text-accent transition-colors line-clamp-2 leading-tight"
+                            title={formatLastWatched(user)}
                           >
                             {formatLastWatched(user)}
                           </Link>
