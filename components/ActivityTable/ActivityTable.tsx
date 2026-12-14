@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowUp,
+  ArrowRight,
   ArrowDown,
   Search,
   Cpu,
@@ -31,6 +32,7 @@ import TextFilter from "../DataTableFilters/TextFilter";
 import DateFilter from "../DataTableFilters/DateFilter";
 import FilterItem, { DatesRangeValue, NumberFilterType, NumberRangeValue } from "../DataTableFilters/FilterItem";
 import { ActivityMobileRow } from "./ActivityMobileRow";
+import { isDirectStream } from "./activityRow";
 import { IpLookupModal } from "./IpLookUpModal";
 import { StreamInfoModal } from "./StreamInfoModal";
 import { isRemoteIp } from "./isRemoteIp";
@@ -325,6 +327,13 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
   const formatTranscode = (activity: Activity) => {
     const transcodingInfo = activity.transcodingInfo as BaseTranscodingInfo;
     const isTranscoding = activity.directPlay === false;
+    if (isDirectStream(activity)) {
+      return (
+        <span className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-info bg-info/10 border border-info/20 px-2 py-0.5 rounded shadow-inner">
+          <ArrowRight size={10} className="mr-1" /> {t("stream.direct_stream", "Direct Stream")}
+        </span>
+      );
+    }
     if (!transcodingInfo) {
       if (isTranscoding) {
         return (

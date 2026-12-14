@@ -1,4 +1,4 @@
-import { getRowTitle, getStreamKind } from "./activityRow";
+import { getRowTitle, getStreamKind, isDirectStream } from "./activityRow";
 
 describe("getStreamKind", () => {
   it("uses directPlay when there is no transcoding info", () => {
@@ -12,6 +12,14 @@ describe("getStreamKind", () => {
     expect(getStreamKind({ transcodingInfo: { isVideoDirect: true, isAudioDirect: false } })).toBe("audio");
     expect(getStreamKind({ transcodingInfo: { isVideoDirect: false, isAudioDirect: false } })).toBe("both");
     expect(getStreamKind({ transcodingInfo: { isVideoDirect: true, isAudioDirect: true } })).toBe("other");
+  });
+
+  it("tells a direct stream apart from a transcode", () => {
+    const bothDirect = { isVideoDirect: true, isAudioDirect: true };
+    expect(getStreamKind({ directPlay: false, playMethod: "DirectStream" })).toBe("directStream");
+    expect(getStreamKind({ directPlay: false, playMethod: "Transcode", transcodingInfo: bothDirect })).toBe("directStream");
+    expect(isDirectStream({ directPlay: true, playMethod: "DirectPlay" })).toBe(false);
+    expect(isDirectStream({ playMethod: "DirectStream", transcodingInfo: { isVideoDirect: false, isAudioDirect: true } })).toBe(false);
   });
 });
 

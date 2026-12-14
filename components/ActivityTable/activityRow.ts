@@ -1,9 +1,27 @@
 import type Activity from "@/lib/models/activity";
 
 /** Which streams were transcoded. "other" is a transcode with no per-stream details. */
-export type StreamKind = "direct" | "video" | "audio" | "both" | "other";
+export type StreamKind = "direct" | "directStream" | "video" | "audio" | "both" | "other";
+
+/**
+ * The container was changed but neither video nor audio was re-encoded. Jellyfin reports this as "DirectStream",
+ * and sometimes as "Transcode" with both streams marked as direct.
+ */
+export function isDirectStream(activity: Activity): boolean {
+  const info = activity.transcodingInfo;
+  if (info?.isVideoDirect === false || info?.isAudioDirect === false) {
+    return false;
+  }
+  if (activity.playMethod === "DirectStream") {
+    return true;
+  }
+  return activity.directPlay === false && info?.isVideoDirect === true && info.isAudioDirect === true;
+}
 
 export function getStreamKind(activity: Activity): StreamKind {
+  if (isDirectStream(activity)) {
+    return "directStream";
+  }
   const info = activity.transcodingInfo;
   if (!info) return activity.directPlay === false ? "other" : "direct";
   const video = info.isVideoDirect === false;

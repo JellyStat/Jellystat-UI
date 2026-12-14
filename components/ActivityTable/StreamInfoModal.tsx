@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import Activity from "@/lib/models/activity";
 import { BaseTranscodingInfo } from "@/lib/models/baseTranscodingInfo";
+import { isDirectStream } from "./activityRow";
 import "@/types/global-extensions";
 import { Alert, Badge, Button, cn, IconButton, Modal, ModalPanel, ModalTitle } from "@/components/ui";
 
@@ -130,7 +131,7 @@ export function StreamInfoModal({ activity, open, onClose }: Props) {
   } else {
     tbRaw = obRaw;
   }
-  const playMethod = activity.playMethod || "DirectPlay";
+  const playMethod = isDirectStream(activity) ? "DirectStream" : activity.playMethod || "DirectPlay";
 
   const transcodeBitrate = tbRaw?.formatBitrate() ?? "-";
 

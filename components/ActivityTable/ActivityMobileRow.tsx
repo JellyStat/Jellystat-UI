@@ -52,6 +52,7 @@ export function ActivityMobileRow({
 
   const chipLabel: Record<StreamKind, string> = {
     direct: t("common.direct", "Direct"),
+    directStream: t("stream.direct_stream", "Direct Stream"),
     video: t("common.video", "Video"),
     audio: t("common.audio", "Audio"),
     both: t("activity.video_and_audio", "V + A"),
@@ -63,7 +64,8 @@ export function ActivityMobileRow({
     ...(kind === "audio" || kind === "both" ? [t("common.audio", "Audio")] : []),
   ].join(", ");
   const transcode = t("common.transcode", "Transcode");
-  const streamLabel = kind === "direct" ? chipLabel.direct : streams ? `${transcode}: ${streams}` : transcode;
+  const streamLabel =
+    kind === "direct" || kind === "directStream" ? chipLabel[kind] : streams ? `${transcode}: ${streams}` : transcode;
 
   const typeLabel =
     activity.item?.type === ItemTypes.Movie
