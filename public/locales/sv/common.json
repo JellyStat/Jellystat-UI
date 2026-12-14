@@ -1,1 +1,8 @@
-{}
+{
+  "activity": {
+    "clear_filters": "Rensa filter ({{n}})",
+    "clear_selection": "Rensa urvalet",
+    "confirm_delete_desc_one": "Detta raderar {{count}} valda aktivitetsposter permanent och tar bort dem från all statistik. Detta går inte att ångra.",
+    "confirm_delete_desc_other": "Detta raderar permanent {{count}} valda aktivitetsposter, inklusive eventuella poster som valts ut på andra sidor, och tar bort dem från all statistik. Detta går inte att ångra."
+  }
+}

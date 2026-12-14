@@ -6,6 +6,7 @@
 // Writes public/locales/<code>/common.json with every key from en-US set to "" (plural keys
 // expanded to the forms the language needs) and adds the language to public/locales/languages.json.
 // Empty strings fall back to English in the app until they are translated.
+// If common.json already exists but the language is missing from languages.json, it is only registered.
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -47,15 +48,21 @@ const registry = readRegistry();
 if (registry.some((l) => l.code.toLowerCase() === code.toLowerCase())) {
   fail(`${code} is already listed in public/locales/languages.json`);
 }
-const file = localeFile(code);
-if (fs.existsSync(file)) {
-  fail(`${path.relative(ROOT, file)} already exists`);
-}
 
 if (!name) {
   // The language's name in its own language, e.g. "français (France)" -> "Français (France)".
   const native = new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code;
   name = native.charAt(0).toLocaleUpperCase(code) + native.slice(1);
+}
+
+const file = localeFile(code);
+if (fs.existsSync(file)) {
+  // The locale file is there but was never registered: register it and leave the file untouched.
+  registry.push({ code, name });
+  writeRegistry(registry);
+  console.log(`${path.relative(ROOT, file)} already exists; left it unchanged.`);
+  console.log(`Added { code: "${code}", name: "${name}" } to public/locales/languages.json.`);
+  process.exit(0);
 }
 
 const template = flatten(readJson(localeFile(SOURCE_LOCALE)));
