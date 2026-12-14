@@ -1324,7 +1324,7 @@
   },
   "watch_stat_cards": {
     "active_users": "Utilizadores mais ativos",
-    "concurrent_streams": "Transmissões simultâneas",
+    "concurrent_streams": "Modo de reprodução",
     "popular_movies": "Filmes mais populares",
     "popular_music": "Musicas mais populares",
     "popular_shows": "Séries mais populares",
