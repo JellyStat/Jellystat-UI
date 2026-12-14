@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import Head from "next/head";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { Activity, Film, Library, MonitorPlay, Music, Tv, Users, type LucideIcon } from "lucide-react";
+import { Activity, Cpu, Film, Library, MonitorPlay, Music, Tv, Users, type LucideIcon } from "lucide-react";
 import Sessions from "@/components/Sessions/Sessions";
 import RecentlyAdded from "@/components/RecentlyAdded/RecentlyAdded";
 import LibraryOverview from "@/components/LibraryOverview/LibraryOverview";
@@ -112,6 +112,13 @@ const leaderboards: Leaderboard[] = [
     icon: Activity,
     title: (t) => t("watch_stat_cards.concurrent_streams", "Concurrent Streams"),
     unit: (t) => t("common.unit.streams", "Streams"),
+  },
+  {
+    id: "leaderboard-transcode-reasons",
+    stat: "transcodeReasons",
+    icon: Cpu,
+    title: (t) => t("watch_stat_cards.transcode_reasons", "Transcode Reasons"),
+    unit: plays,
   },
 ];
 
