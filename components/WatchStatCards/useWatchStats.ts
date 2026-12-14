@@ -24,7 +24,8 @@ export type WatchStat =
   | "libraries"
   | "clients"
   | "users"
-  | "streams";
+  | "streams"
+  | "transcodeReasons";
 
 type Row = { playCount?: number | null; playDuration?: number | null; [key: string]: any };
 
@@ -60,6 +61,12 @@ const sources: Record<WatchStat, Source> = {
   streams: {
     fetch: (days, q) => client.Stats.getTranscodeStats({ days }, q),
     toItem: (m) => ({ id: m.name, name: m.name }),
+    noActivityDate: true,
+  },
+  transcodeReasons: {
+    fetch: (days, q) => client.Stats.getTranscodeReasonStats({ days }, q),
+    // Jellyfin sends identifiers such as "AudioCodecNotSupported"
+    toItem: (m) => ({ id: m.name, name: m.name.replace(/([a-z])([A-Z])/g, "$1 $2") }),
     noActivityDate: true,
   },
 };
