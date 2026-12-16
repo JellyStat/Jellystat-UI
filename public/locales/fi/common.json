@@ -645,7 +645,19 @@
         "keys_undo": "Kumoa / tee uudelleen",
         "keys_undo_keys": "Ctrl+Z / Ctrl+Y (tai Ctrl+Vaihto+Z)",
         "keys_zoom": "Lähennä / loitonna / sovita sivu",
-        "links_columns": "Taulukon sarakkeet ja mittarit: valitse **Hyperlinkki**-muoto. Jätä URL-osoite tyhjäksi, jos arvo on jo URL-osoite, tai kirjoita malli, jossa käytetään paikkamerkkejä {0} ja {1}."
+        "links_columns": "Taulukon sarakkeet ja mittarit: valitse **Hyperlinkki**-muoto. Jätä URL-osoite tyhjäksi, jos arvo on jo URL-osoite, tai kirjoita malli, jossa käytetään paikkamerkkejä {0} ja {1}.",
+        "links_elements": "Teksti ja kuvat: määritä Linkki, jotta koko elementti on napsautettavissa. Myös paikkamerkit toimivat siinä.",
+        "links_encoded": "URL-osoitteen alun jälkeen lisätyt arvot URL-koodataan automaattisesti.",
+        "links_schemes": "Vain http-, https- ja mailto-linkit luodaan; kaikki muu näytetään pelkkänä tekstinä.",
+        "links_title": "Hyperlinkit",
+        "links_where": "Linkit toimivat katseluohjelmassa, HTML-/SVG-viennissä ja palvelimen luomissa PDF-tiedostoissa. Kuvat (PNG) ja selaimessa luodut PDF-tiedostot eivät tue linkkejä.",
+        "params_filter": "Käytä sitä suodattimessa valitsemalla säännön arvoksi @nimi. Tyhjä parametri poistaa säännön käytöstä, mikä mahdollistaa valinnaisten suodattimien käytön.",
+        "params_intro": "Parametrit (Tiedot-välilehti) ovat arvoja, joita katseluohjelma tai ajastus voi muuttaa: teksti, luku, päivämäärä, kyllä/ei tai hakuarvo.",
+        "params_lookup": "**Hakuarvo** on tietolähteestä haettava avattava valikko (arvosarake + valinnainen otsikkosarake), jossa voidaan haluttaessa sallia useiden vaihtoehtojen valinta.",
+        "params_text": "Näytä se tekstissä muodossa {0}.",
+        "start_data": "**Tiedot**-välilehti: lisää tietolähde (mitä kysellään) ja sido sitten elementit siihen.",
+        "start_insert": "**Lisää**-välilehti: vedä elementti sivulle tai napsauta sitä lisätäksesi sen vasempaan yläkulmaan.",
+        "start_intro": "Raportti koostuu yhdestä tai useammasta sivusta, joilla on tietolähteisiin sidottuja elementtejä (tekstiä, mittareita, taulukoita, kaavioita, korttiruudukoita, kuvia ja muotoja)."
       }
     }
   }
