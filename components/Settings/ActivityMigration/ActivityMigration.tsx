@@ -44,12 +44,12 @@ function ItemLabel({ item }: { item: ItemsWithParentData }) {
   return (
     <>
       {code && (
-        <span className="shrink-0 font-mono text-xs font-bold text-gray-300 bg-surface-raised border border-border rounded-lg px-1.5 py-0.5">
+        <span className="shrink-0 font-mono text-xs font-bold text-fg-secondary bg-surface-raised border border-border rounded-lg px-1.5 py-0.5">
           {code}
         </span>
       )}
       <span className="truncate">{item.name}</span>
-      {item.library?.name && <span className="shrink-0 text-xs font-medium text-gray-400">· {item.library.name}</span>}
+      {item.library?.name && <span className="shrink-0 text-xs font-medium text-fg-muted">· {item.library.name}</span>}
     </>
   );
 }
@@ -497,8 +497,8 @@ export default function ActivityMigrationPage() {
         </IconButton>
         <Tv size={18} className="text-primary shrink-0" />
         <div className="min-w-0">
-          <div className="text-sm font-bold text-white truncate">{group.seriesName}</div>
-          <div className="text-xs font-medium text-gray-500">
+          <div className="text-sm font-bold text-fg-strong truncate">{group.seriesName}</div>
+          <div className="text-xs font-medium text-fg-subtle">
             {t("settings.migration_unlinked_count", "{{n}} unlinked", { n: group.children.length })}
             {candidates > 1 &&
               ` · ${t("settings.migration_series_candidates", "{{count}} series match this name", { defaultValue_one: "{{count}} series matches this name", count: candidates })}`}
@@ -523,10 +523,10 @@ export default function ActivityMigrationPage() {
           <div className="flex items-center gap-2 min-w-0">
             {infoButton(activity)}
             {!indent && <Film size={18} className="text-accent shrink-0" />}
-            <span className="text-sm font-bold text-gray-200 truncate">{activity.name}</span>
+            <span className="text-sm font-bold text-fg truncate">{activity.name}</span>
           </div>
         </td>
-        <td className="text-gray-500" aria-hidden="true">
+        <td className="text-fg-subtle" aria-hidden="true">
           <ArrowRight size={16} className="mx-auto" />
         </td>
         <td className="px-4 py-2">{itemSelect(activity)}</td>
@@ -545,7 +545,7 @@ export default function ActivityMigrationPage() {
         <tr className="border-b border-border/50 bg-surface-raised hover:bg-surface-hover transition-colors">
           <td className="px-4 py-3 text-center">{groupCheckbox(group)}</td>
           <td className="px-4 py-3">{seriesInfo(group)}</td>
-          <td className="text-gray-500" aria-hidden="true">
+          <td className="text-fg-subtle" aria-hidden="true">
             <ArrowRight size={16} className="mx-auto" />
           </td>
           <td className="px-4 py-2">{seriesSelect(group, seriesItem)}</td>
@@ -576,7 +576,7 @@ export default function ActivityMigrationPage() {
           <div className="pt-0.5">{rowCheckbox(activity)}</div>
           <div className="-mt-0.5">{infoButton(activity)}</div>
           {!nested && <Film size={18} className="text-accent shrink-0 mt-0.5" />}
-          <span className="flex-1 min-w-0 text-sm font-bold text-gray-200 break-words">{activity.name}</span>
+          <span className="flex-1 min-w-0 text-sm font-bold text-fg break-words">{activity.name}</span>
           <div className="shrink-0 text-right">{itemStatus(activity)}</div>
         </div>
         <div className="flex items-center gap-2">
@@ -683,14 +683,14 @@ export default function ActivityMigrationPage() {
         {loading && activityData.length === 0 && (
           <div className="absolute inset-0 z-20 bg-surface/50 backdrop-blur-sm flex flex-col items-center justify-center gap-3 animate-in fade-in">
             <Spinner size={40} tone="primary" />
-            <span className="text-sm font-bold text-gray-300">{t("settings.migration_scanning", "Scanning activity")}</span>
+            <span className="text-sm font-bold text-fg-secondary">{t("settings.migration_scanning", "Scanning activity")}</span>
           </div>
         )}
         {/* Later loads keep the current rows visible. */}
         {loading && activityData.length > 0 && (
-          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-lg shadow-black/40">
+          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-overlay">
             <Spinner size={14} className="text-primary" />
-            <span className="text-xs font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+            <span className="text-xs font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
         )}
 
@@ -698,14 +698,14 @@ export default function ActivityMigrationPage() {
           <div className="absolute inset-0 z-20 bg-surface/90 backdrop-blur-md flex flex-col items-center justify-center gap-1 animate-in fade-in p-6">
             <AlertCircle size={40} className="text-danger mb-2" />
             <span className="text-lg font-bold text-danger">{t("errors.failed_to_load", "Failed to load")}</span>
-            <span className="text-sm text-gray-400 text-center max-w-md">{error}</span>
+            <span className="text-sm text-fg-muted text-center max-w-md">{error}</span>
           </div>
         )}
 
         {/* Mobile: cards */}
         <div className="md:hidden flex-1 flex flex-col">
           {groups.length > 0 && (
-            <label className="flex items-center gap-3 px-4 py-3 bg-background/80 border-b border-border text-xs font-bold text-gray-400 uppercase tracking-wider select-none cursor-pointer">
+            <label className="flex items-center gap-3 px-4 py-3 bg-background/80 border-b border-border text-xs font-bold text-fg-muted uppercase tracking-wider select-none cursor-pointer">
               <input
                 type="checkbox"
                 className={checkboxClass}
@@ -736,7 +736,7 @@ export default function ActivityMigrationPage() {
               <col className="w-16" />
             </colgroup>
             <thead>
-              <tr className="bg-background/80 border-b border-border text-xs font-bold text-gray-400 uppercase tracking-wider select-none">
+              <tr className="bg-background/80 border-b border-border text-xs font-bold text-fg-muted uppercase tracking-wider select-none">
                 <th className="px-4 py-3 text-center">
                   <input
                     type="checkbox"
@@ -781,7 +781,7 @@ export default function ActivityMigrationPage() {
           onPageChange={setPage}
           summary={
             <>
-              {t("settings.migration_total_unlinked", "Total Unlinked:")} <span className="text-white">{totalCount}</span>
+              {t("settings.migration_total_unlinked", "Total Unlinked:")} <span className="text-fg-strong">{totalCount}</span>
             </>
           }
           labels={{

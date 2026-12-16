@@ -249,7 +249,7 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
               value={draft.payloadTemplate ?? ""}
               onChange={(e) => set({ payloadTemplate: e.target.value })}
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-fg-subtle">
               {t(
                 "settings.webhook_template_help",
                 "Tokens like {{data.user.name}} or {{data.items.0.name}} are paths into the payload below. Text is JSON-escaped, so put text tokens inside quotes; numbers and objects go in as JSON.",
@@ -258,7 +258,7 @@ export default function WebhookEditor({ webhook, events, servers, onClose, onSav
               )}
             </p>
             {sample !== undefined && (
-              <pre className="max-h-56 overflow-auto rounded-xl border border-border bg-background p-4 text-xs text-gray-400 shadow-inner">
+              <pre className="max-h-56 overflow-auto rounded-xl border border-border bg-background p-4 text-xs text-fg-muted shadow-inner">
                 {JSON.stringify(sample, null, 2)}
               </pre>
             )}

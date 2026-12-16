@@ -65,12 +65,12 @@ export default function DateFilter({ keyName, value, onChange }: DateFilterProps
   return (
     <div className="relative">
       <Popover className="relative w-full flex items-center min-w-28">
-        <PopoverButton className="w-full flex items-center gap-2 bg-surface/50 border border-transparent hover:border-border rounded py-1.5 pl-3 pr-7 text-xs text-gray-200 placeholder:text-gray-500  transition-all shadow-inner">
-          <div className="text-gray-500">
+        <PopoverButton className="w-full flex items-center gap-2 bg-surface/50 border border-transparent hover:border-border rounded py-1.5 pl-3 pr-7 text-xs text-fg placeholder:text-fg-subtle  transition-all shadow-inner">
+          <div className="text-fg-subtle">
             <Calendar size={14} />
           </div>
           <div
-            className={`flex-1 text-left text-xs tracking-tight font-normal ${isEmpty ? "text-gray-500" : "text-gray-200"}`}
+            className={`flex-1 text-left text-xs tracking-tight font-normal ${isEmpty ? "text-fg-subtle" : "text-fg"}`}
             role="input"
           >
             {displayText()}
@@ -79,7 +79,7 @@ export default function DateFilter({ keyName, value, onChange }: DateFilterProps
         {!isEmpty && (
           <button
             onClick={handleClear}
-            className="absolute right-2 text-gray-500 hover:text-danger transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="absolute right-2 text-fg-subtle hover:text-danger transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             title={t("common.clear", "Clear")}
             aria-label={t("common.clear", "Clear")}
           >

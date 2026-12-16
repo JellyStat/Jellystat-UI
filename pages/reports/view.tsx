@@ -41,7 +41,7 @@ export default function ReportViewPage() {
           <div className="flex items-center gap-4 min-w-0">
             <Link
               href="/reports"
-              className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-surface-hover"
+              className="p-2 rounded-xl text-fg-muted hover:text-fg-strong hover:bg-surface-hover"
               aria-label={t("common.back_to_reports", "Back to reports")}
             >
               <ArrowLeft size={20} />
@@ -50,8 +50,8 @@ export default function ReportViewPage() {
               <FileBarChart size={24} className="text-primary" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-black text-white tracking-tight truncate">{report?.name ?? "…"}</h1>
-              {report?.description && <p className="text-sm text-gray-400 mt-1">{report.description}</p>}
+              <h1 className="text-2xl font-black text-fg-strong tracking-tight truncate">{report?.name ?? "…"}</h1>
+              {report?.description && <p className="text-sm text-fg-muted mt-1">{report.description}</p>}
             </div>
           </div>
           {isAdmin && id && (
@@ -65,7 +65,7 @@ export default function ReportViewPage() {
               </button>
               <Link
                 href={{ pathname: "/reports/designer", query: { id } }}
-                className="flex items-center gap-2 bg-primary-solid hover:bg-primary-solid-hover text-white px-4 py-2 rounded-xl text-sm font-bold"
+                className="flex items-center gap-2 bg-primary-solid hover:bg-primary-solid-hover text-on-primary px-4 py-2 rounded-xl text-sm font-bold"
               >
                 <Pencil size={16} /> {t("common.edit", "Edit")}
               </Link>

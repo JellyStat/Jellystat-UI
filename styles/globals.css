@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* light:… applies a utility only in the light theme, for the rare effect a token can't express
+   (e.g. a blend mode). Prefer theme tokens for colours. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   --color-brand-cyan: #00a4dc;
   --color-brand-purple: #aa3bff;
@@ -39,6 +43,72 @@
   /* Secondary text: Tailwind's gray-500 is 3.9:1 on cards; this is 6.0:1 (5.4:1 on hover rows).
      gray-600 stays for borders and decoration only (the guard test blocks it on text). */
   --color-gray-500: #8b93a1;
+
+  /* Text roles. Use these instead of text-white / text-gray-*, so a theme can recolour them.
+     Strongest to faintest; the dark values are the gray shades they replaced. */
+  --color-fg-strong: #fff; /* headings, hover and selected text */
+  --color-fg: var(--color-gray-200); /* body text */
+  --color-fg-secondary: var(--color-gray-300);
+  --color-fg-muted: var(--color-gray-400); /* labels, inactive items */
+  --color-fg-subtle: var(--color-gray-500); /* hints, captions, metadata */
+  --color-on-danger: #fff;
+  /* Text over images and the fixed bg-black/N overlays on them: stays light in every theme. */
+  --color-on-media: var(--color-gray-100);
+
+  /* Elevation. Use these instead of shadow-{size} shadow-black/N, so each theme sets its own depth.
+     card: resting cards and panels. raised: hover lift, paper on a canvas. overlay: menus, popovers,
+     tooltips, dialogs and drawers. The values live in --elevation-* below, per theme. */
+  --shadow-card: var(--elevation-card);
+  --shadow-raised: var(--elevation-raised);
+  --shadow-overlay: var(--elevation-overlay);
+}
+
+/* Themes. pages/_document sets data-theme on <html> before the first paint (see lib/theme.ts).
+   Dark is the @theme default above; a theme only overrides tokens. Plain variables such as --chart-axis
+   live here rather than in @theme, which drops variables no class uses. */
+:root {
+  color-scheme: dark;
+  --chart-axis: #71717a;
+
+  /* Black on near-black barely shows, so dark mode needs strong shadows. */
+  --elevation-card: 0 20px 25px -5px rgb(0 0 0 / 20%), 0 8px 10px -6px rgb(0 0 0 / 20%);
+  --elevation-raised: 0 25px 50px -12px rgb(0 0 0 / 40%);
+  --elevation-overlay: 0 25px 50px -12px rgb(0 0 0 / 60%);
+}
+
+/* Text tokens all reach at least 4.5:1 on background, surface and surface-hover. */
+[data-theme="light"] {
+  color-scheme: light;
+  --chart-axis: #71717a;
+
+  /* On light surfaces a shadow only needs to hint at depth. */
+  --elevation-card: 0 1px 2px rgb(0 0 0 / 4%), 0 4px 12px -2px rgb(0 0 0 / 6%);
+  --elevation-raised: 0 2px 4px rgb(0 0 0 / 4%), 0 12px 24px -6px rgb(0 0 0 / 10%);
+  --elevation-overlay: 0 4px 8px rgb(0 0 0 / 5%), 0 16px 32px -8px rgb(0 0 0 / 14%);
+
+  --color-background: #f4f4f5;
+  --color-surface: #fff;
+  --color-surface-hover: #ebebee;
+  --color-surface-raised: #fafafa;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+
+  --color-fg-strong: #09090b;
+  --color-fg: #27272a;
+  --color-fg-secondary: #3f3f46;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #5f5f68;
+
+  /* Brand colours darkened so they still read as text on white. */
+  --color-primary-soft: #7e22ce;
+  --color-accent: #006a96;
+  --color-accent-hover: #005a80;
+  --color-on-accent: #fff;
+  --color-success: #047857;
+  --color-warning: #a3480a;
+  --color-danger: #c8143f;
+  --color-danger-hover: #a3102f;
+  --color-info: #0369a1;
 }
 
 @layer base {
@@ -54,7 +124,7 @@
 
   html,
   body {
-    @apply bg-background text-gray-100 antialiased h-full w-full overflow-hidden;
+    @apply bg-background text-fg-strong antialiased h-full w-full overflow-hidden;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     margin: 0;
@@ -74,7 +144,7 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-zinc-800 rounded-full border-[1px] border-background;
+    @apply bg-border rounded-full border-[1px] border-background;
   }
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-zinc-600;

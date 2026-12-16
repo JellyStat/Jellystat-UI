@@ -34,8 +34,8 @@ export default function Checkbox({
       />
       {(label || description) && (
         <span className="min-w-0">
-          {label && <span className="block text-sm font-bold text-gray-200">{label}</span>}
-          {description && <span className="block text-xs text-gray-500">{description}</span>}
+          {label && <span className="block text-sm font-bold text-fg">{label}</span>}
+          {description && <span className="block text-xs text-fg-subtle">{description}</span>}
         </span>
       )}
     </label>

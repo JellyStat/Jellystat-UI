@@ -128,7 +128,7 @@ export default function Dashboard({
 
       {editing && hidden.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 p-4 rounded-2xl bg-surface/50 border border-dashed border-border">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mr-2">
+          <span className="text-xs font-bold text-fg-muted uppercase tracking-wider mr-2">
             {t("dashboard.hidden_widgets", "Hidden widgets")}
           </span>
           {hidden.map((p) => (
@@ -186,7 +186,7 @@ export default function Dashboard({
                   // The widget shows its own title below, so the toolbar only names it for screen readers
                   // One row at any width: the dropdowns give up space (their labels truncate) before anything wraps
                   <div role="group" aria-label={widget.title} className="flex items-center gap-2">
-                    <GripVertical size={16} className="text-gray-500 shrink-0" aria-hidden />
+                    <GripVertical size={16} className="text-fg-subtle shrink-0" aria-hidden />
                     {/* Phones show every widget full width, so widths are only offered where they apply */}
                     <div role="group" aria-label={t("dashboard.width", "Width")} className="hidden md:block w-28 min-w-0">
                       <Select<WidgetWidth>

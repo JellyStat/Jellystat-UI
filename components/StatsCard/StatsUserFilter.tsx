@@ -58,13 +58,13 @@ export default function StatsUserFilter({ value, onChange }: Props) {
           "relative flex items-center justify-center size-9 rounded-xl border bg-surface/80 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           filterActive
             ? "border-primary text-primary"
-            : "border-border text-gray-400 hover:text-white hover:border-border-strong data-open:border-primary",
+            : "border-border text-fg-muted hover:text-fg-strong hover:border-border-strong data-open:border-primary",
           focusRing
         )}
       >
         <UserRound size={16} />
         {filterActive && (
-          <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-primary text-[10px] font-bold leading-4 text-white text-center">
+          <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-primary text-[10px] font-bold leading-4 text-on-primary text-center">
             {value.length}
           </span>
         )}

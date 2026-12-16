@@ -1,4 +1,5 @@
-// Chart colours as hex, for libraries that need literal values (recharts, canvas, PDF export).
+// Chart colours for recharts. The brand colours are hex because they are the same in every theme; the neutrals
+// are CSS variables so they follow the active theme (SVG attributes accept var()).
 // Keep in sync with the tokens in styles/globals.css.
 export const chartColors = {
   primary: "#aa3bff",
@@ -7,11 +8,11 @@ export const chartColors = {
   warning: "#fbbf24",
   danger: "#f43f5e",
   info: "#38bdf8",
-  grid: "#27272a", // --color-border
-  cursor: "#3f3f46", // --color-border-strong
-  axis: "#71717a", // zinc-500, axis labels
-  tooltipBg: "#121214", // --color-surface
-  tooltipText: "#e5e7eb", // gray-200
+  grid: "var(--color-border)",
+  cursor: "var(--color-border-strong)",
+  axis: "var(--chart-axis)", // axis labels
+  tooltipBg: "var(--color-surface)",
+  tooltipText: "var(--color-fg)",
 } as const;
 
 // Ordered series palette for multi-series and categorical charts.

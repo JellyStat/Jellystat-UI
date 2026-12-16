@@ -42,7 +42,7 @@ export default function BooleanFilter({
   }, [debounced]);
 
   const options: { value: boolean | null; label: string; active: string }[] = [
-    { value: null, label: t("common.all", "All"), active: "bg-surface-hover text-white" },
+    { value: null, label: t("common.all", "All"), active: "bg-surface-hover text-fg-strong" },
     { value: true, label: trueLabel ?? t("common.yes", "Yes"), active: "bg-success/15 text-success" },
     { value: false, label: falseLabel ?? t("common.no", "No"), active: "bg-danger/15 text-danger" },
   ];
@@ -64,7 +64,7 @@ export default function BooleanFilter({
             onClick={() => setQuery(option.value)}
             className={cn(
               "px-2 py-1 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",
-              isActive ? option.active : "text-gray-500 hover:text-gray-200"
+              isActive ? option.active : "text-fg-subtle hover:text-fg"
             )}
           >
             {option.label}

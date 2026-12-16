@@ -79,15 +79,15 @@ export default function LibrarySettingsPage() {
         {loading && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 animate-in fade-in">
             <Spinner size={48} tone="primary" />
-            <span className="text-sm font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+            <span className="text-sm font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
         )}
 
         {error && !loading && (
           <Card className="max-w-lg mx-auto mt-12 flex flex-col items-center text-center animate-in fade-in">
             <AlertCircle size={48} className="text-danger mb-4" />
-            <span className="text-lg font-bold text-white mb-2">{t("errors.failed_to_load_libraries", "Failed to load libraries")}</span>
-            <span className="text-sm text-gray-400">{error}</span>
+            <span className="text-lg font-bold text-fg-strong mb-2">{t("errors.failed_to_load_libraries", "Failed to load libraries")}</span>
+            <span className="text-sm text-fg-muted">{error}</span>
             <Button variant="outline" onClick={fetchPage} className="mt-6">
               {t("common.try_again", "Try again")}
             </Button>

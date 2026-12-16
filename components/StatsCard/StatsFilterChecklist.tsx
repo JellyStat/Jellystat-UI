@@ -50,14 +50,14 @@ export default function StatsFilterChecklist({ title, items, value, onChange }: 
   const toggleAll = () => update(allChecked ? [] : allIds);
 
   return (
-    <div className="bg-surface border border-border rounded-2xl shadow-2xl shadow-black/60 p-3">
+    <div className="bg-surface border border-border rounded-2xl shadow-overlay p-3">
       <div className="flex items-center justify-between gap-2 px-1 pb-2 mb-2 border-b border-border/50">
-        <span className="text-xs font-bold uppercase tracking-widest text-gray-500">{title}</span>
+        <span className="text-xs font-bold uppercase tracking-widest text-fg-subtle">{title}</span>
         <button
           type="button"
           onClick={toggleAll}
           className={cn(
-            "text-xs font-bold text-gray-400 hover:text-accent transition-colors cursor-pointer rounded-md",
+            "text-xs font-bold text-fg-muted hover:text-accent transition-colors cursor-pointer rounded-md",
             focusRing
           )}
         >
@@ -73,7 +73,7 @@ export default function StatsFilterChecklist({ title, items, value, onChange }: 
             label={item.label}
             checked={checkedIds.includes(item.id)}
             onChange={() => toggle(item.id)}
-            className="px-1 py-1.5 rounded-lg hover:bg-white/5"
+            className="px-1 py-1.5 rounded-lg hover:bg-fg-strong/5"
           />
         ))}
       </div>

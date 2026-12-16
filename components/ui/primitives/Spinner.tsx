@@ -5,7 +5,7 @@ const toneClass = {
   current: '',
   primary: 'text-primary',
   accent: 'text-accent',
-  muted: 'text-gray-500',
+  muted: 'text-fg-subtle',
 } as const;
 
 export type SpinnerProps = LucideProps & {

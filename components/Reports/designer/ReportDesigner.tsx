@@ -487,7 +487,7 @@ function DesignerShell() {
   const dataErrors = Object.values(preview.model?.data ?? {}).filter((d) => d.error).length;
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-background text-gray-200">
+    <div className="fixed inset-0 z-40 flex flex-col bg-background text-fg">
       {/* Toolbar */}
       <div className="h-12 shrink-0 flex items-center gap-1 px-2 border-b border-border bg-surface overflow-x-auto">
         <ToolButton title={dt("common.back_to_reports", "Back to reports")} onClick={leave}>
@@ -504,7 +504,7 @@ function DesignerShell() {
               { coalesceKey: "report-name" },
             )
           }
-          className="w-40 sm:w-56 bg-transparent border border-transparent hover:border-border focus:border-primary rounded-md px-2 py-1 text-sm font-bold text-white outline-none"
+          className="w-40 sm:w-56 bg-transparent border border-transparent hover:border-border focus:border-primary rounded-md px-2 py-1 text-sm font-bold text-fg-strong outline-none"
         />
         {dirty && <span className="text-xs text-warning shrink-0">{dt("reports.designer.unsaved", "unsaved")}</span>}
         <div className="w-px h-6 bg-border mx-1 shrink-0" />
@@ -532,7 +532,7 @@ function DesignerShell() {
               setZoom(Number(ev.target.value));
             }
           }}
-          className="bg-background border border-border rounded-md px-1 py-1 text-xs text-gray-300 outline-none cursor-pointer shrink-0"
+          className="bg-background border border-border rounded-md px-1 py-1 text-xs text-fg-secondary outline-none cursor-pointer shrink-0"
         >
           {!ZOOMS.includes(zoom) && <option value={String(zoom)}>{Math.round(zoom * 100)}%</option>}
           {ZOOMS.map((z) => (
@@ -571,7 +571,7 @@ function DesignerShell() {
           <button
             type="button"
             onClick={() => setExportOpen(!exportOpen)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs font-bold text-gray-300 hover:text-white hover:border-gray-500 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs font-bold text-fg-secondary hover:text-fg-strong hover:border-gray-500 cursor-pointer"
           >
             {exporting ? <Spinner size={14} className="" /> : <Download size={14} />} {dt("common.export", "Export")} <ChevronDown size={12} />
           </button>
@@ -608,7 +608,7 @@ function DesignerShell() {
           type="button"
           onClick={save}
           disabled={saving}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-solid text-white text-xs font-bold hover:bg-primary-solid-hover cursor-pointer disabled:opacity-50 shrink-0"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-solid text-on-primary text-xs font-bold hover:bg-primary-solid-hover cursor-pointer disabled:opacity-50 shrink-0"
         >
           {saving ? <Spinner size={14} className="" /> : <Save size={14} />} {dt("common.save", "Save")}
         </button>
@@ -642,7 +642,7 @@ function DesignerShell() {
                   onClick={() => setLeftTab(t.key)}
                   className={clsx(
                     "flex flex-col items-center gap-0.5 py-2 text-xs font-bold cursor-pointer border-b-2",
-                    leftTab === t.key ? "text-primary-soft border-primary" : "text-gray-500 border-transparent hover:text-gray-200",
+                    leftTab === t.key ? "text-primary-soft border-primary" : "text-fg-subtle border-transparent hover:text-fg",
                   )}
                 >
                   <t.icon size={15} />
@@ -666,7 +666,7 @@ function DesignerShell() {
               {layoutPages(renderModel).map((p, i) => (
                 <div
                   key={`${p.page}-${p.continuation}`}
-                  className="shadow-2xl shadow-black/60"
+                  className="shadow-raised"
                   style={{
                     width: definition.page.width * zoom,
                     height: definition.page.height * zoom,
@@ -682,7 +682,7 @@ function DesignerShell() {
             <DesignerCanvas model={renderModel} settings={{ zoom, setZoom, snap, showGrid, gridSize: 8 }} onContextMenu={openMenu} />
           )}
           {/* Status bar */}
-          <div className="h-7 shrink-0 flex items-center gap-4 px-3 border-t border-border bg-surface text-xs text-gray-500">
+          <div className="h-7 shrink-0 flex items-center gap-4 px-3 border-t border-border bg-surface text-xs text-fg-subtle">
             <span>
               {dt("reports.designer.page_n_of_m", "Page {{n}} of {{m}}", { n: state.pageIndex + 1, m: definition.pages.length })}
             </span>
@@ -708,7 +708,7 @@ function DesignerShell() {
                     onClick={() => designer.setPage(i)}
                     className={clsx(
                       "w-5 h-5 rounded text-xs cursor-pointer",
-                      i === state.pageIndex ? "bg-primary-solid text-white" : "hover:bg-surface-hover",
+                      i === state.pageIndex ? "bg-primary-solid text-on-primary" : "hover:bg-surface-hover",
                     )}
                   >
                     {i + 1}

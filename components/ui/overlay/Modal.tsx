@@ -43,7 +43,7 @@ export function ModalPanel({ size = 'md', className, ...rest }: ModalPanelProps)
     <DialogPanel
       transition
       className={cn(
-        'w-full rounded-2xl border border-border bg-surface p-5 md:p-6 shadow-2xl shadow-black/40 duration-100 ease-out data-closed:transform-[scale(95%)] data-closed:opacity-0',
+        'w-full rounded-2xl border border-border bg-surface p-5 md:p-6 shadow-overlay duration-100 ease-out data-closed:transform-[scale(95%)] data-closed:opacity-0',
         sizeClass[size],
         className
       )}
@@ -57,7 +57,7 @@ export function ModalTitle({ className, ...rest }: ComponentProps<'h2'>) {
   return (
     <DialogTitle
       as="h2"
-      className={cn('text-xl font-bold text-white tracking-tight', className)}
+      className={cn('text-xl font-bold text-fg-strong tracking-tight', className)}
       {...rest}
     />
   );
@@ -82,11 +82,11 @@ export function ModalHeader({
     <div className={cn('mb-6', className)}>
       <div className="flex items-center gap-3">
         {icon && <IconChip tone={iconTone}>{icon}</IconChip>}
-        <DialogTitle as="h2" className="text-2xl font-bold text-white tracking-tight">
+        <DialogTitle as="h2" className="text-2xl font-bold text-fg-strong tracking-tight">
           {title}
         </DialogTitle>
       </div>
-      {description && <p className="mt-2 text-sm text-gray-400 font-medium">{description}</p>}
+      {description && <p className="mt-2 text-sm text-fg-muted font-medium">{description}</p>}
     </div>
   );
 }

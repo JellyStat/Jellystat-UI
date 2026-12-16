@@ -46,17 +46,17 @@ export default function ItemOptions({ item }: Props) {
             <AlertTriangle className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-gray-200">{t("library.DangerZone", "Danger Zone")}</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-fg">{t("library.DangerZone", "Danger Zone")}</h2>
           </div>
         </div>
 
         <div className="space-y-0 px-5 py-3">
           <div className="flex items-center justify-between gap-6 py-4">
             <div className="min-w-0 flex-1">
-              <h5 className="text-2xl font-bold tracking-tight text-gray-200">
+              <h5 className="text-2xl font-bold tracking-tight text-fg">
                 {t("item.deleteArchivedItem", "Delete Archived Item")}
               </h5>
-              <p className="mt-1 max-w-2xl text-sm text-gray-400">
+              <p className="mt-1 max-w-2xl text-sm text-fg-muted">
                 {t(
                   "item.deleteArchivedItemDescription",
                   "Delete this archived item and its contents. This action cannot be rolled back.",
@@ -79,7 +79,7 @@ export default function ItemOptions({ item }: Props) {
               cancelText={t("common.cancel", "Cancel")}
               onConfirm={deleteArchivedItem}
               tone="danger"
-              className="inline-flex items-center justify-center rounded-xl border border-danger/60 bg-danger-solid px-4 py-3 text-base font-semibold text-white transition hover:bg-danger-solid-hover"
+              className="inline-flex items-center justify-center rounded-xl border border-danger/60 bg-danger-solid px-4 py-3 text-base font-semibold text-on-danger transition hover:bg-danger-solid-hover"
             />
           </div>
         </div>

@@ -240,7 +240,7 @@ function StepFields({
               />
               <button
                 type="button"
-                className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                 onClick={() => set({ sort: (step.sort ?? []).filter((_, j) => j !== i) })}
               >
                 <Trash2 size={12} />
@@ -249,7 +249,7 @@ function StepFields({
           ))}
           <button
             type="button"
-            className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+            className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
             onClick={() => set({ sort: [...(step.sort ?? []), { field: columns[0]?.name ?? "", desc: true } as ReportSort] })}
           >
             <Plus size={12} /> {dt("reports.designer.sort_column", "Sort column")}
@@ -270,7 +270,7 @@ function StepFields({
           <Field label={dt("reports.designer.expression", "Expression")}>
             <TextInput multiline rows={2} value={step.expression ?? ""} placeholder="watch / plays / 60" onChange={(v) => set({ expression: v })} />
           </Field>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-fg-subtle">
             Columns:{" "}
             {columns
               .filter((c) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(c.name))
@@ -367,20 +367,20 @@ export default function TransformsEditor({
       {transforms.map((step, i) => (
         <div key={i} className="rounded-lg border border-border bg-background/40 p-2 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-gray-500">{i + 1}</span>
-            <span className="text-xs font-bold text-gray-200 flex-1" title={TRANSFORM_LABELS[step.type]?.help}>
+            <span className="text-xs font-mono text-fg-subtle">{i + 1}</span>
+            <span className="text-xs font-bold text-fg flex-1" title={TRANSFORM_LABELS[step.type]?.help}>
               {TRANSFORM_LABELS[step.type]?.label ?? step.type}
             </span>
-            <button type="button" title={dt("reports.designer.move_up", "Move up")} className="p-0.5 text-gray-500 hover:text-white cursor-pointer" onClick={() => move(i, -1)}>
+            <button type="button" title={dt("reports.designer.move_up", "Move up")} className="p-0.5 text-fg-subtle hover:text-fg-strong cursor-pointer" onClick={() => move(i, -1)}>
               <ArrowUp size={12} />
             </button>
-            <button type="button" title={dt("reports.designer.move_down", "Move down")} className="p-0.5 text-gray-500 hover:text-white cursor-pointer" onClick={() => move(i, 1)}>
+            <button type="button" title={dt("reports.designer.move_down", "Move down")} className="p-0.5 text-fg-subtle hover:text-fg-strong cursor-pointer" onClick={() => move(i, 1)}>
               <ArrowDown size={12} />
             </button>
             <button
               type="button"
               title={dt("reports.designer.remove_step", "Remove step")}
-              className="p-0.5 text-gray-500 hover:text-danger cursor-pointer"
+              className="p-0.5 text-fg-subtle hover:text-danger cursor-pointer"
               onClick={() => onChange(transforms.filter((_, j) => j !== i))}
             >
               <Trash2 size={12} />

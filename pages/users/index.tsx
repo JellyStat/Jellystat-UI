@@ -161,7 +161,7 @@ export default function UsersPage() {
           }}
         />
       ) : (
-        <UserIcon size={20} className="text-gray-500" />
+        <UserIcon size={20} className="text-fg-subtle" />
       )}
     </div>
   );
@@ -182,15 +182,15 @@ export default function UsersPage() {
       `${API_BASE}/Proxy/Images/Items/Primary?Id=${encodeURIComponent(activity.seriesId ?? activity.itemId ?? "")}&Width=160&ServerId=${encodeURIComponent(user.serverId ?? "")}`;
 
     return (
-      <div key={user.id} className="bg-surface border border-border rounded-2xl overflow-hidden">
+      <div key={user.id} className="bg-surface border border-border rounded-2xl shadow-card overflow-hidden">
         <div className="flex items-center gap-4 px-3.5">
           <Link href={`/users/${user.id}`} className={cn("flex-1 min-w-0 flex items-center gap-3 py-3.5", cardFocus)}>
             <div className={cn("shrink-0", !user.tracked && "opacity-50")}>{renderAvatar(user)}</div>
             <div className="min-w-0">
-              <div className={cn("text-sm font-bold truncate", user.tracked ? "text-gray-100" : "text-gray-400")}>
+              <div className={cn("text-sm font-bold truncate", user.tracked ? "text-fg-strong" : "text-fg-muted")}>
                 {user.username}
               </div>
-              <div className="text-xs text-gray-500 truncate">
+              <div className="text-xs text-fg-subtle truncate">
                 {activity
                   ? [formatTimeAgo(activity.dateCreated), activity.client].filter(Boolean).join(" \u00b7 ")
                   : t("empty.no_activity_found", "No activity found")}
@@ -210,7 +210,7 @@ export default function UsersPage() {
             className={cn("mx-3.5 p-2 flex items-center gap-3 bg-background rounded-lg", cardFocus)}
           >
             <div className="relative w-8 h-12 shrink-0 rounded overflow-hidden bg-surface-hover flex items-center justify-center">
-              <Film size={16} className="text-gray-500" />
+              <Film size={16} className="text-fg-subtle" />
               <img
                 key={posterUrl}
                 src={posterUrl}
@@ -222,9 +222,9 @@ export default function UsersPage() {
                 }}
               />
             </div>
-            <div className="min-w-0 text-xs text-gray-500">
+            <div className="min-w-0 text-xs text-fg-subtle">
               <div className="truncate">{t("common.last_watched", "Last Watched")}</div>
-              <div className="text-sm font-bold text-gray-200 truncate">
+              <div className="text-sm font-bold text-fg truncate">
                 {activity.seriesName || activity.name || t("common.unknown", "Unknown")}
               </div>
               {activity.seriesName && <div className="truncate">{formatEpisode(user)}</div>}
@@ -236,15 +236,15 @@ export default function UsersPage() {
           <dl
             className={cn(
               "grid grid-cols-2 divide-x divide-border px-3.5 pt-3 pb-3.5 tabular-nums",
-              user.tracked ? "text-gray-100" : "text-gray-400",
+              user.tracked ? "text-fg-strong" : "text-fg-muted",
             )}
           >
             <div className="flex flex-col-reverse">
-              <dt className="text-xs text-gray-500">{t("common.unit.plays", "Plays")}</dt>
+              <dt className="text-xs text-fg-subtle">{t("common.unit.plays", "Plays")}</dt>
               <dd className="font-bold">{(user.playCount || 0).toLocaleString()}</dd>
             </div>
             <div className="pl-3.5 flex flex-col-reverse">
-              <dt className="text-xs text-gray-500">{t("users.watch_time", "Watch Time")}</dt>
+              <dt className="text-xs text-fg-subtle">{t("users.watch_time", "Watch Time")}</dt>
               <dd className="font-bold">{formatShortDuration(user.playDuration) || "-"}</dd>
             </div>
           </dl>
@@ -269,12 +269,12 @@ export default function UsersPage() {
         />
 
         {/* Main Table Container */}
-        <div className="md:bg-surface md:border md:border-border md:rounded-2xl md:shadow-xl md:shadow-black/20 overflow-hidden flex flex-col relative min-h-[400px]">
+        <div className="md:bg-surface md:border md:border-border md:rounded-2xl md:shadow-card overflow-hidden flex flex-col relative min-h-[400px]">
           {/* Loading Overlay */}
           {loading && (
             <div className="absolute inset-0 z-20 bg-surface/50 backdrop-blur-sm flex flex-col items-center justify-center animate-in fade-in">
               <Spinner size={40} className="text-primary mb-3" />
-              <span className="text-sm font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+              <span className="text-sm font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
             </div>
           )}
 
@@ -283,7 +283,7 @@ export default function UsersPage() {
             <div className="absolute inset-0 z-20 bg-surface/90 backdrop-blur-md flex flex-col items-center justify-center animate-in fade-in p-6">
               <AlertCircle size={40} className="text-danger mb-3" />
               <span className="text-lg font-bold text-danger mb-1">{t("errors.failed_to_load", "Failed to load")}</span>
-              <span className="text-sm text-gray-400 text-center max-w-md">{error}</span>
+              <span className="text-sm text-fg-muted text-center max-w-md">{error}</span>
             </div>
           )}
 
@@ -297,7 +297,7 @@ export default function UsersPage() {
           </div>
           <div className="md:hidden flex-1 pb-3 flex flex-col gap-3">
             {!loading && userData.length === 0 ? (
-              <div className="p-12 text-center text-gray-500">
+              <div className="p-12 text-center text-fg-subtle">
                 <Users size={40} className="mx-auto mb-3 opacity-20" />
                 <span className="font-medium">{t("empty.no_users_found", "No users found")}</span>
               </div>
@@ -309,7 +309,7 @@ export default function UsersPage() {
           <div className="hidden md:block overflow-x-auto custom-scrollbar flex-1">
             <table className="w-full text-left border-collapse whitespace-nowrap">
               <thead>
-                <tr className="bg-background/80 border-b border-border text-xs font-bold text-gray-500 uppercase tracking-wider select-none">
+                <tr className="bg-background/80 border-b border-border text-xs font-bold text-fg-subtle uppercase tracking-wider select-none">
                   <th className="p-3 w-16 text-center">{t("users.avatar", "Avatar")}</th>
                   <SortableHeader
                     label={t("common.user", "User")}
@@ -373,7 +373,7 @@ export default function UsersPage() {
               <tbody>
                 {!loading && userData.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="p-16 text-center text-gray-500">
+                    <td colSpan={8} className="p-16 text-center text-fg-subtle">
                       <Users size={48} className="mx-auto mb-4 opacity-20" />
                       <span className="font-medium text-lg">{t("empty.no_users_found", "No users found")}</span>
                     </td>
@@ -384,10 +384,10 @@ export default function UsersPage() {
                       {/* Avatar */}
                       <td className="p-3 text-center">{renderAvatar(user)}</td>
 
-                      <td className="p-3 text-sm font-bold text-gray-200">
+                      <td className="p-3 text-sm font-bold text-fg">
                         <Link
                           href={`/users/${user.id}`}
-                          className="text-sm font-bold text-gray-100 hover:text-accent transition-colors"
+                          className="text-sm font-bold text-fg-strong hover:text-accent transition-colors"
                         >
                           {user.username}
                         </Link>
@@ -400,25 +400,25 @@ export default function UsersPage() {
                         {user.latestActivity?.itemId ? (
                           <Link
                             href={`/libraries/items/${user.latestActivity.itemId}`}
-                            className="text-sm font-bold text-gray-100 hover:text-accent transition-colors line-clamp-2 leading-tight"
+                            className="text-sm font-bold text-fg-strong hover:text-accent transition-colors line-clamp-2 leading-tight"
                             title={formatLastWatched(user)}
                           >
                             {formatLastWatched(user)}
                           </Link>
                         ) : (
-                          <span className="text-gray-500 text-sm">-</span>
+                          <span className="text-fg-subtle text-sm">-</span>
                         )}
                       </td>
 
-                      <td className="p-3 text-xs text-gray-400">{user.latestActivity?.client ?? "-"}</td>
+                      <td className="p-3 text-xs text-fg-muted">{user.latestActivity?.client ?? "-"}</td>
 
-                      <td className="p-3 text-center text-sm font-bold text-gray-200 tabular-nums">{user.playCount || 0}</td>
+                      <td className="p-3 text-center text-sm font-bold text-fg tabular-nums">{user.playCount || 0}</td>
 
-                      <td className="p-3 text-right text-xs font-mono text-gray-400">
+                      <td className="p-3 text-right text-xs font-mono text-fg-muted">
                         {user.playDuration?.secondsToDurationString?.() || "-"}
                       </td>
 
-                      <td className="p-3 text-right text-xs font-mono text-gray-400">{formatLastActivityDate(user)}</td>
+                      <td className="p-3 text-right text-xs font-mono text-fg-muted">{formatLastActivityDate(user)}</td>
                     </tr>
                   ))
                 )}
@@ -433,7 +433,7 @@ export default function UsersPage() {
             onPageChange={setPage}
             summary={
               <>
-                {t("users.total_users", "Total Users:")} <span className="text-white">{pageCount}</span>
+                {t("users.total_users", "Total Users:")} <span className="text-fg-strong">{pageCount}</span>
               </>
             }
             labels={{

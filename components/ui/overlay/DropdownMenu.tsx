@@ -37,7 +37,7 @@ export default function DropdownMenu({
       <MenuItems
         anchor={{ to: `bottom ${align}`, gap: 4 }}
         transition
-        className="z-50 min-w-40 rounded-xl border border-border bg-surface p-1 shadow-2xl shadow-black/40 focus:outline-none transition duration-100 ease-out data-closed:opacity-0"
+        className="z-50 min-w-40 rounded-xl border border-border bg-surface p-1 shadow-overlay focus:outline-none transition duration-100 ease-out data-closed:opacity-0"
       >
         {items.map((item, idx) => (
           <MenuItem key={idx} disabled={item.disabled}>
@@ -46,7 +46,7 @@ export default function DropdownMenu({
               onClick={item.onClick}
               className={cn(
                 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium cursor-pointer data-focus:bg-surface-hover data-disabled:opacity-50 data-disabled:cursor-not-allowed',
-                item.danger ? 'text-danger' : 'text-gray-200 data-focus:text-white'
+                item.danger ? 'text-danger' : 'text-fg data-focus:text-fg-strong'
               )}
             >
               {item.icon}

@@ -41,7 +41,7 @@ export function PagesSection({ e }: { e: ReportElement }) {
                   <NumberInput value={e.continueTop ?? 40} min={0} max={e.y} onChange={(v) => set({ continueTop: v ?? 40 }, "continueTop")} />
                 </div>
               </Field>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-fg-subtle">
                 {dt("reports.designer.the_extra_pages_repeat_everything_above_the_head", "The extra pages repeat everything above the header line and everything below this element, like page headers and footers. Elements in between only appear on the first page. This element starts at the header line there.")}
               </p>
             </>
@@ -50,7 +50,7 @@ export function PagesSection({ e }: { e: ReportElement }) {
       )}
       {!isGrowing(e) && zones && (
         <>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-fg-subtle">
             {!inZone
               ? dt("reports.designer.between_the_header_line_and_the_growing_element", "Between the header line and the growing element: first page only.")
               : e.firstPageOnly
@@ -86,7 +86,7 @@ export function ConditionsSection({ e, columns }: { e: ReportElement; columns: R
 
   return (
     <Section title={dt("reports.designer.conditional_formatting", "Conditional formatting")} defaultOpen={conditions.length > 0}>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-fg-subtle">
         {e.type === "metric"
           ? dt("reports.designer.checked_against_the_first_row_styles_the_value", "Checked against the first row; styles the value.")
           : e.type === "cards"
@@ -104,7 +104,7 @@ export function ConditionsSection({ e, columns }: { e: ReportElement; columns: R
               <button
                 type="button"
                 title={dt("reports.designer.remove", "Remove")}
-                className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                 onClick={() =>
                   setAll(
                     conditions.filter((_, j) => j !== i),
@@ -153,7 +153,7 @@ export function ConditionsSection({ e, columns }: { e: ReportElement; columns: R
       })}
       <button
         type="button"
-        className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+        className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
         onClick={() =>
           setAll(
             [
@@ -257,7 +257,7 @@ export function CardsSection({ e, columns, picker }: { e: ReportElement; columns
           </div>
         </Field>
       ))}
-      <p className="text-xs text-gray-500">{dt("reports.designer.row_token_help", "Use {{row.FIELD}} for the card's row, with an optional |format, e.g. {{row.Plays|integer}} plays.")}</p>
+      <p className="text-xs text-fg-subtle">{dt("reports.designer.row_token_help", "Use {{row.FIELD}} for the card's row, with an optional |format, e.g. {{row.Plays|integer}} plays.")}</p>
 
       <Field label={dt("reports.designer.card_fill", "Card fill")}>
         <ColorInput value={o.cardBackground} allowNone onChange={(v) => set({ cardBackground: v }, "cardBackground")} />

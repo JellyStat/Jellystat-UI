@@ -15,12 +15,15 @@ import "@/lib/i18n";
 import { applyDetectedLanguage } from "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui";
+import { useThemePreference } from "@/lib/theme";
 
 const STARTUP_TIMEOUT_MS = 20_000;
 const SLOW_HINT_MS = 5_000;
 
 function App({ Component, pageProps }: AppProps) {
   const { t } = useTranslation("common");
+  // Sonner takes the same three values ("system" follows the OS), so the toasts match the page.
+  const [theme] = useThemePreference();
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -119,9 +122,9 @@ function App({ Component, pageProps }: AppProps) {
         <link rel="shortcut icon" href="/favicon.svg" />
       </Head>
 
-      <Toaster theme="dark" richColors position="top-right" mobileOffset={{ top: 72 }} />
+      <Toaster theme={theme} richColors position="top-right" mobileOffset={{ top: 72 }} />
 
-      <div className="flex flex-col lg:flex-row h-dvh w-full bg-background font-sans text-gray-200 selection:bg-primary/30 overflow-hidden">
+      <div className="flex flex-col lg:flex-row h-dvh w-full bg-background font-sans text-fg selection:bg-primary/30 overflow-hidden">
         {/* Render Sidebar unless on Auth/Setup pages */}
         {!hideNav && <SideNav />}
 
@@ -135,9 +138,9 @@ function App({ Component, pageProps }: AppProps) {
             {showLoading && (
               <div className="h-full w-full flex flex-col items-center justify-center animate-in fade-in duration-500">
                 <Spinner size={48} className="text-primary mb-4" />
-                <p className="text-gray-400 font-medium tracking-wide">{t("app.connecting", "Connecting to Jellystat")}</p>
+                <p className="text-fg-muted font-medium tracking-wide">{t("app.connecting", "Connecting to Jellystat")}</p>
                 {slow && (
-                  <p className="mt-2 text-sm text-gray-500 text-center px-4" role="status">
+                  <p className="mt-2 text-sm text-fg-subtle text-center px-4" role="status">
                     {t("app.connecting_slow", "Still waiting for {{url}}. Check that the Jellystat API is running.", {
                       url: apiUrl,
                     })}
@@ -156,10 +159,10 @@ function App({ Component, pageProps }: AppProps) {
                     <div className="mx-auto w-16 h-16 bg-danger/10 text-danger rounded-full flex items-center justify-center mb-6 border border-danger/20 shadow-inner">
                       <AlertTriangle size={32} />
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
+                    <h2 className="text-2xl md:text-3xl font-bold text-fg-strong mb-3 tracking-tight">
                       {t("errors.connection_failed", "Connection Failed")}
                     </h2>
-                    <p className="text-gray-400 text-sm mb-8">
+                    <p className="text-fg-muted text-sm mb-8">
                       {t(
                         "errors.the_application_was_unable_to_start_due",
                         "The application was unable to start due to an error contacting the API. Please ensure your backend is running.",
@@ -173,7 +176,7 @@ function App({ Component, pageProps }: AppProps) {
                     <button
                       onClick={() => void fetchSystem(true)}
                       disabled={retrying}
-                      className="bg-danger-solid hover:bg-danger-solid-hover text-white font-bold py-3 px-8 rounded-xl transition-all disabled:opacity-50 flex items-center justify-center mx-auto shadow-lg shadow-danger/20 cursor-pointer active:scale-95"
+                      className="bg-danger-solid hover:bg-danger-solid-hover text-on-danger font-bold py-3 px-8 rounded-xl transition-all disabled:opacity-50 flex items-center justify-center mx-auto shadow-lg shadow-danger/20 cursor-pointer active:scale-95"
                     >
                       {retrying ? <Spinner size={18} className="mr-2" /> : null}
                       {retrying ? t("app.retrying", "Retrying") : t("common.retry_connection", "Retry Connection")}

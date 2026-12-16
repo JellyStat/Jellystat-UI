@@ -200,13 +200,13 @@ export default function HomePage() {
           toolbar={(visibleIds) =>
             available.some((l) => visibleIds.has(l.id)) && (
               <div className="flex items-center gap-3 bg-surface/60 backdrop-blur-md border border-border p-1.5 rounded-xl shadow-inner">
-                <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-2">{t("common.days", "Days")}:</label>
+                <label className="text-xs font-bold text-fg-muted uppercase tracking-wider ml-2">{t("common.days", "Days")}:</label>
                 <NumberField
                   value={days}
                   min={1}
                   max={999}
                   onChange={(value) => changeDays(value ?? 1)}
-                  className="w-20 appearance-none bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-gray-200 text-center focus:outline-none focus:ring-1 focus:ring-primary "
+                  className="w-20 appearance-none bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-fg text-center focus:outline-none focus:ring-1 focus:ring-primary "
                 />
               </div>
             )

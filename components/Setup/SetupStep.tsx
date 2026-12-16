@@ -19,14 +19,14 @@ export default function SetupStep({ icon, title, description, gradient, glow, ch
       <div className="flex flex-col items-center text-center mb-8">
         <div
           className={cn(
-            "w-16 h-16 bg-gradient-to-br rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 mb-6 border border-white/10 text-white",
+            "w-16 h-16 bg-gradient-to-br rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 mb-6 border border-on-primary/10 text-on-primary",
             gradient,
           )}
         >
           {icon}
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">{title}</h2>
-        <p className="text-sm text-gray-400 font-medium">{description}</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-fg-strong tracking-tight mb-2">{title}</h2>
+        <p className="text-sm text-fg-muted font-medium">{description}</p>
       </div>
 
       <Card variant="glass" padding="none" className="p-6 md:p-8 relative">

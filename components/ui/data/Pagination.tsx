@@ -57,7 +57,7 @@ export default function Pagination({
       )}
     >
       {summary && (
-        <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">{summary}</span>
+        <span className="text-xs font-bold text-fg-subtle uppercase tracking-wider">{summary}</span>
       )}
       <div className="flex flex-wrap items-center gap-2 sm:gap-4 ml-auto">
         {loading && <Spinner size={14} tone="primary" />}
@@ -80,12 +80,12 @@ export default function Pagination({
               min={1}
               max={totalPages}
               ariaLabel={labels.jumpToPage}
-              className="w-16 bg-background border border-border hover:border-border-strong focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none rounded-lg py-1.5 px-2 text-xs text-center font-mono tabular-nums text-gray-200 shadow-inner"
+              className="w-16 bg-background border border-border hover:border-border-strong focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none rounded-lg py-1.5 px-2 text-xs text-center font-mono tabular-nums text-fg shadow-inner"
             />
-            <span className="text-xs font-mono tabular-nums text-gray-400">/ {totalPages}</span>
+            <span className="text-xs font-mono tabular-nums text-fg-muted">/ {totalPages}</span>
           </div>
         ) : (
-          <span className="text-xs font-mono tabular-nums text-gray-400 whitespace-nowrap">
+          <span className="text-xs font-mono tabular-nums text-fg-muted whitespace-nowrap">
             {labels.pageOf}
           </span>
         )}

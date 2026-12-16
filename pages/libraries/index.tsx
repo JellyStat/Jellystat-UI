@@ -58,7 +58,7 @@ export default function LibrariesPage() {
         {loading && (
           <div className="w-full py-32 flex flex-col items-center justify-center">
             <Spinner size={48} className="text-primary mb-4" />
-            <span className="text-gray-400 font-medium tracking-wide">{t("common.loading", "Loading")}</span>
+            <span className="text-fg-muted font-medium tracking-wide">{t("common.loading", "Loading")}</span>
           </div>
         )}
 
@@ -77,9 +77,9 @@ export default function LibrariesPage() {
 
         {/* Empty State */}
         {!loading && !error && libs.length === 0 && (
-          <div className="w-full py-24 bg-surface/30 border-2 border-dashed border-border rounded-3xl flex flex-col items-center justify-center text-gray-500">
+          <div className="w-full py-24 bg-surface/30 border-2 border-dashed border-border rounded-3xl flex flex-col items-center justify-center text-fg-subtle">
             <Database size={48} className="mb-4 opacity-20" />
-            <span className="font-bold text-lg tracking-wide text-gray-400">
+            <span className="font-bold text-lg tracking-wide text-fg-muted">
               {t("empty.no_libraries_found", "No libraries found")}
             </span>
             <span className="text-sm mt-1 text-center max-w-sm">

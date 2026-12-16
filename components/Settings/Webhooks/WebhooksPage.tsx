@@ -137,7 +137,7 @@ export default function WebhooksPage() {
           {error && !loading && (
             <div className="p-4 flex items-center gap-3 border-b border-border/50">
               <AlertCircle size={18} className="text-danger shrink-0" />
-              <span className="text-sm text-gray-400">{error}</span>
+              <span className="text-sm text-fg-muted">{error}</span>
             </div>
           )}
 
@@ -152,13 +152,13 @@ export default function WebhooksPage() {
                 >
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-bold text-white break-all">{w.name}</h3>
+                      <h3 className="font-bold text-fg-strong break-all">{w.name}</h3>
                       <Switch
                         checked={w.enabled}
                         onChange={() => handleToggle(w)}
                         disabled={busy !== null}
                         label={
-                          <span className="text-xs font-bold text-gray-400">
+                          <span className="text-xs font-bold text-fg-muted">
                             {w.enabled ? t("common.on", "On") : t("common.off", "Off")}
                           </span>
                         }
@@ -166,7 +166,7 @@ export default function WebhooksPage() {
                       <Badge tone="accent">{w.type}</Badge>
                       <Badge tone="primary">{serverName(w.serverId)}</Badge>
                     </div>
-                    <div className="text-xs text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
+                    <div className="text-xs text-fg-subtle flex flex-wrap gap-x-4 gap-y-1">
                       <span>{w.events.map(eventLabel).join(", ")}</span>
                       {w.lastTriggeredAt ? (
                         <span

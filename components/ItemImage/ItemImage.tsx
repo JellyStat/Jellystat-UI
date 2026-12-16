@@ -81,7 +81,7 @@ export default function ItemImage({
           )}
 
           {/* Icons & Loading Spinners */}
-          <div className="absolute z-30 flex items-center justify-center text-gray-500 drop-shadow-lg">
+          <div className="absolute z-30 flex items-center justify-center text-fg-subtle drop-shadow-lg">
             {!imageLoaded && !imageError && (
               <Spinner size={32} className="text-primary" />
             )}
@@ -115,11 +115,11 @@ export default function ItemImage({
         />
 
         {/* Inner shadow overlay for depth */}
-        <div className="absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none"></div>
+        <div className="absolute inset-0 ring-1 ring-inset ring-on-media/10 pointer-events-none"></div>
 
         {/* Archived Badge (if applicable) */}
         {archived && (
-          <div className="absolute top-2 right-2 z-20 bg-black/80 backdrop-blur-md text-xs font-bold text-gray-300 px-2 py-1 rounded-md border border-white/10 uppercase tracking-widest shadow-lg">
+          <div className="absolute top-2 right-2 z-20 bg-black/80 backdrop-blur-md text-xs font-bold text-on-media/80 px-2 py-1 rounded-md border border-on-media/10 uppercase tracking-widest shadow-lg">
             {t("common.archived", "Archived")}
           </div>
         )}

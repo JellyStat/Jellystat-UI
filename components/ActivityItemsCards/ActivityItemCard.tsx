@@ -34,7 +34,7 @@ export const ActivityItemCard: React.FC<Props> = ({ item, width = 160, height = 
 
   return (
     <div
-      className="bg-surface/60 backdrop-blur-md border border-border rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:border-primary/50 shadow-lg hover:shadow-primary/10"
+      className="bg-surface/60 backdrop-blur-md border border-border rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:border-primary/50 shadow-card hover:shadow-raised"
       style={{ width }}
     >
       {/* Image Container */}
@@ -61,7 +61,7 @@ export const ActivityItemCard: React.FC<Props> = ({ item, width = 160, height = 
             </span>
           )}
 
-          <span className="flex items-center gap-1 text-xs font-bold text-gray-400 bg-background/80 rounded border border-border/50 truncate max-w-[80px] shadow-inner">
+          <span className="flex items-center gap-1 text-xs font-bold text-fg-muted bg-background/80 rounded border border-border/50 truncate max-w-[80px] shadow-inner">
             <User size={12} className="shrink-0" />
             <Link
               href={`/users/${encodeURIComponent(item.latestActivity?.userId ?? "")}`}
@@ -73,7 +73,7 @@ export const ActivityItemCard: React.FC<Props> = ({ item, width = 160, height = 
         </div>
 
         {/* Title */}
-        <h4 className="text-sm font-bold text-gray-200 leading-tight line-clamp-2">
+        <h4 className="text-sm font-bold text-fg leading-tight line-clamp-2">
           <Link
             href={`/libraries/items/${encodeURIComponent(item.parent?.id ?? "")}`}
             className="hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
@@ -86,7 +86,7 @@ export const ActivityItemCard: React.FC<Props> = ({ item, width = 160, height = 
         {isValidParent && (
           <Link
             href={`/libraries/items/${encodeURIComponent(item.id ?? "")}`}
-            className="block text-xs text-gray-300 line-clamp-1 hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+            className="block text-xs text-fg-secondary line-clamp-1 hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
           >
             {item.name}
           </Link>
@@ -94,7 +94,7 @@ export const ActivityItemCard: React.FC<Props> = ({ item, width = 160, height = 
 
         {/* Season / Episode Index */}
         {item.parentIndex != null && (
-          <p className="text-xs text-gray-400 tracking-wider uppercase mt-auto pt-1">{indexString}</p>
+          <p className="text-xs text-fg-muted tracking-wider uppercase mt-auto pt-1">{indexString}</p>
         )}
       </div>
     </div>

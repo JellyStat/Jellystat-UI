@@ -106,7 +106,7 @@ export default function SetupPage() {
         {loading ? (
           <div className="flex flex-col items-center justify-center animate-in fade-in z-10">
             <Spinner size={48} className="text-primary mb-4" />
-            <p className="text-gray-400 font-medium tracking-wide">
+            <p className="text-fg-muted font-medium tracking-wide">
               {t("setup.checking_system", "Checking system configuration")}
             </p>
           </div>
@@ -115,11 +115,11 @@ export default function SetupPage() {
             <div className="mx-auto w-16 h-16 bg-danger/10 text-danger rounded-full flex items-center justify-center mb-6 border border-danger/20 shadow-inner">
               <AlertTriangle size={32} />
             </div>
-            <h2 className="text-2xl font-bold text-white mb-2">{t("errors.configuration_error", "Configuration Error")}</h2>
-            <p className="text-gray-400 text-sm mb-6">{error}</p>
+            <h2 className="text-2xl font-bold text-fg-strong mb-2">{t("errors.configuration_error", "Configuration Error")}</h2>
+            <p className="text-fg-muted text-sm mb-6">{error}</p>
             <button
               onClick={() => void fetchSystem()}
-              className="bg-danger-solid hover:bg-danger-solid-hover text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-danger/20"
+              className="bg-danger-solid hover:bg-danger-solid-hover text-on-danger font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-danger/20"
             >
               {t("common.retry_connection", "Retry Connection")}
             </button>
@@ -143,7 +143,7 @@ export default function SetupPage() {
                   const isActive = activeIndex === index;
                   const Icon = step.icon;
 
-                  let ringColor = "ring-border bg-surface text-gray-500";
+                  let ringColor = "ring-border bg-surface text-fg-subtle";
                   if (isCompleted)
                     ringColor = "ring-success bg-success text-black shadow-[0_0_15px_rgba(52,211,153,0.4)]";
                   if (isActive) ringColor = step.activeClasses;
@@ -157,11 +157,11 @@ export default function SetupPage() {
                       </div>
                       <div className="text-center w-full">
                         <p
-                          className={`text-sm font-bold transition-colors duration-300 ${isActive ? "text-white" : isCompleted ? "text-gray-300" : "text-gray-500"}`}
+                          className={`text-sm font-bold transition-colors duration-300 ${isActive ? "text-fg-strong" : isCompleted ? "text-fg-secondary" : "text-fg-subtle"}`}
                         >
                           {step.label}
                         </p>
-                        <p className="text-xs uppercase tracking-wider text-gray-500 mt-0.5 hidden sm:block">
+                        <p className="text-xs uppercase tracking-wider text-fg-subtle mt-0.5 hidden sm:block">
                           {step.description}
                         </p>
                       </div>
@@ -177,7 +177,7 @@ export default function SetupPage() {
               {isTransitioning && (
                 <div className="absolute inset-0 z-50 bg-background/50 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center animate-in fade-in">
                   <Spinner size={40} className="text-primary mb-3" />
-                  <span className="text-sm font-bold text-white tracking-wide">{t("common.loading", "Loading")}</span>
+                  <span className="text-sm font-bold text-fg-strong tracking-wide">{t("common.loading", "Loading")}</span>
                 </div>
               )}
 

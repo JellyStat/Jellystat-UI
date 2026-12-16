@@ -63,7 +63,7 @@ export default function ReportDesignerPage() {
         <title>{doc?.name || t("reports.designer_title", "Report designer")} | Jellystat</title>
       </Head>
       {error && (
-        <div className="p-6 flex items-center gap-3 text-gray-300">
+        <div className="p-6 flex items-center gap-3 text-fg-secondary">
           <AlertCircle className="text-danger" /> {error}
         </div>
       )}

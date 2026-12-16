@@ -56,7 +56,7 @@ export default function LayersPanel() {
   const rows = [...page.elements].reverse();
 
   if (!rows.length) {
-    return <p className="p-4 text-xs text-gray-500">{dt("reports.designer.empty.this_page_is_empty_add_elements_from_the", "This page is empty. Add elements from the Insert tab.")}</p>;
+    return <p className="p-4 text-xs text-fg-subtle">{dt("reports.designer.empty.this_page_is_empty_add_elements_from_the", "This page is empty. Add elements from the Insert tab.")}</p>;
   }
 
   return (
@@ -107,18 +107,18 @@ export default function LayersPanel() {
             onDoubleClick={() => setRenaming(e.id)}
             className={clsx(
               "group flex items-center gap-2 px-2 py-1.5 mx-1 rounded-md text-xs cursor-pointer border-t-2",
-              selected ? "bg-primary/15 text-white" : "text-gray-400 hover:bg-surface-hover hover:text-gray-200",
+              selected ? "bg-primary/15 text-fg-strong" : "text-fg-muted hover:bg-surface-hover hover:text-fg",
               dropIndex === row && dragId !== e.id ? "border-primary" : "border-transparent",
               e.hidden && "opacity-50",
             )}
           >
-            <GripVertical size={12} className="text-gray-500 shrink-0 cursor-grab" />
+            <GripVertical size={12} className="text-fg-subtle shrink-0 cursor-grab" />
             <Icon size={14} className="shrink-0 text-primary" />
             {renaming === e.id ? (
               <input
                 autoFocus
                 defaultValue={e.name ?? elementLabel(e)}
-                className="flex-1 min-w-0 bg-background border border-primary rounded px-1 text-xs text-white outline-none"
+                className="flex-1 min-w-0 bg-background border border-primary rounded px-1 text-xs text-fg-strong outline-none"
                 onClick={(ev) => ev.stopPropagation()}
                 onKeyDown={(ev) => {
                   ev.stopPropagation();
@@ -142,7 +142,7 @@ export default function LayersPanel() {
             <button
               type="button"
               title={e.locked ? dt("reports.designer.unlock", "Unlock") : dt("reports.designer.lock", "Lock")}
-              className={clsx("p-0.5 hover:text-white cursor-pointer", e.locked ? "text-warning" : "opacity-0 group-hover:opacity-100")}
+              className={clsx("p-0.5 hover:text-fg-strong cursor-pointer", e.locked ? "text-warning" : "opacity-0 group-hover:opacity-100")}
               onClick={(ev) => {
                 ev.stopPropagation();
                 updateElements([e.id], (x) => {
@@ -155,7 +155,7 @@ export default function LayersPanel() {
             <button
               type="button"
               title={e.hidden ? dt("reports.designer.show", "Show") : dt("reports.designer.hide", "Hide")}
-              className={clsx("p-0.5 hover:text-white cursor-pointer", e.hidden ? "text-gray-300" : "opacity-0 group-hover:opacity-100")}
+              className={clsx("p-0.5 hover:text-fg-strong cursor-pointer", e.hidden ? "text-fg-secondary" : "opacity-0 group-hover:opacity-100")}
               onClick={(ev) => {
                 ev.stopPropagation();
                 updateElements([e.id], (x) => {

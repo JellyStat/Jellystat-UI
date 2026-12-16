@@ -72,11 +72,11 @@ export default function ResolutionStatsCard({ gridify, showLibraryFilter = false
     }
 
     return (
-      <div className="bg-surface/40 border border-border rounded-3xl shadow-xl shadow-black/20 overflow-hidden flex flex-col h-full p-6 sm:p-8 ">
+      <div className="bg-surface/40 border border-border rounded-3xl shadow-card overflow-hidden flex flex-col h-full p-6 sm:p-8 ">
         {loading ? (
           <div className="w-full h-[400px] flex flex-col items-center justify-center">
             <Spinner size={40} className="text-primary mb-4" />
-            <span className="text-gray-400 font-medium tracking-wide">{t("common.loading", "Loading")}</span>
+            <span className="text-fg-muted font-medium tracking-wide">{t("common.loading", "Loading")}</span>
           </div>
         ) : error ? (
           <ErrorCard message={error} />
@@ -97,7 +97,7 @@ export default function ResolutionStatsCard({ gridify, showLibraryFilter = false
         <div className="flex justify-between gap-3 mb-6">
           <div className="flex items-center gap-3">
             <PieChartIcon size={28} className="text-primary" />
-            <h2 className="text-2xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl font-bold text-fg-strong tracking-tight">
               {t("stats.resolution_stats", "Resolution Statistics")}
             </h2>
           </div>

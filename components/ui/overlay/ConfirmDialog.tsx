@@ -43,7 +43,7 @@ export default function ConfirmDialog({
     <Modal open={open} onClose={() => onResult(false)}>
       <ModalPanel size="sm">
         <ModalHeader icon={<Icon size={22} />} iconTone={tone} title={title} />
-        <p className="-mt-2 mb-6 text-sm text-gray-400 font-medium">{description}</p>
+        <p className="-mt-2 mb-6 text-sm text-fg-muted font-medium">{description}</p>
         {confirmPhrase && (
           <div className="-mt-2 mb-6 space-y-1.5">
             <Label htmlFor={inputId}>{confirmPhrase.label}</Label>

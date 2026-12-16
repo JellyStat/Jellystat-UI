@@ -24,7 +24,7 @@ export function inputClass(
 ) {
   const s = sizeClass[size];
   return cn(
-    'w-full bg-background border text-gray-200 placeholder:text-gray-500 shadow-inner transition-all focus:outline-none focus:ring-1 disabled:opacity-50 disabled:cursor-not-allowed',
+    'w-full bg-background border text-fg placeholder:text-fg-subtle shadow-inner transition-all focus:outline-none focus:ring-1 disabled:opacity-50 disabled:cursor-not-allowed',
     s.field,
     hasLeftIcon && s.left,
     hasRightSlot && s.right,
@@ -59,7 +59,7 @@ export default function Input({
       {leftIcon && (
         <div
           className={cn(
-            'absolute inset-y-0 left-0 flex items-center pointer-events-none text-gray-500 transition-colors',
+            'absolute inset-y-0 left-0 flex items-center pointer-events-none text-fg-subtle transition-colors',
             sizeClass[size].icon,
             error ? 'text-danger' : 'group-focus-within:text-primary'
           )}
@@ -96,7 +96,7 @@ export function InputAction({
       type={type}
       tabIndex={tabIndex}
       className={cn(
-        'absolute inset-y-0 right-0 flex items-center text-gray-500 hover:text-gray-200 transition-colors cursor-pointer focus:outline-none',
+        'absolute inset-y-0 right-0 flex items-center text-fg-subtle hover:text-fg transition-colors cursor-pointer focus:outline-none',
         size === 'sm' ? 'pr-2.5' : 'pr-3.5',
         className
       )}

@@ -42,7 +42,7 @@ export default function CalculatedFieldsEditor({
             <button
               type="button"
               title={dt("reports.designer.remove", "Remove")}
-              className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+              className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
               onClick={() => onChange(calculated.filter((_, j) => j !== i))}
             >
               <Trash2 size={12} />
@@ -54,23 +54,23 @@ export default function CalculatedFieldsEditor({
       <div className="flex items-center gap-3">
         <button
           type="button"
-          className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+          className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
           onClick={() => onChange([...calculated, { name: `Calc${calculated.length + 1}`, expression: "", type: null, label: null }])}
         >
           <Plus size={12} /> {dt("reports.designer.calculated_field", "Calculated field")}
         </button>
       </div>
       {calculated.length > 0 && (
-        <details className="text-xs text-gray-500">
-          <summary className="cursor-pointer hover:text-gray-200">{dt("reports.designer.expression_help", "Expression help")}</summary>
+        <details className="text-xs text-fg-subtle">
+          <summary className="cursor-pointer hover:text-fg">{dt("reports.designer.expression_help", "Expression help")}</summary>
           <p className="mt-1">{EXPRESSION_HELP}</p>
           <p className="mt-1">
-            {dt("reports.designer.fields", "Fields:")} <span className="text-gray-400">{fields.map((f) => f.key).join(", ")}</span>
+            {dt("reports.designer.fields", "Fields:")} <span className="text-fg-muted">{fields.map((f) => f.key).join(", ")}</span>
           </p>
           <p className="mt-1">
-            {dt("reports.designer.examples", "Examples:")} <code className="text-gray-300">Duration / 3600.0</code> ·{" "}
-            <code className="text-gray-300">iif(CompletionPercentage &gt;= 90, &quot;Finished&quot;, &quot;Partial&quot;)</code> ·{" "}
-            <code className="text-gray-300">SeriesName ?? Name</code> · <code className="text-gray-300">DateCreated.Hour</code>
+            {dt("reports.designer.examples", "Examples:")} <code className="text-fg-secondary">Duration / 3600.0</code> ·{" "}
+            <code className="text-fg-secondary">iif(CompletionPercentage &gt;= 90, &quot;Finished&quot;, &quot;Partial&quot;)</code> ·{" "}
+            <code className="text-fg-secondary">SeriesName ?? Name</code> · <code className="text-fg-secondary">DateCreated.Hour</code>
           </p>
         </details>
       )}

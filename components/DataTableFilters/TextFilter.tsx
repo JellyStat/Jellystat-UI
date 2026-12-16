@@ -48,7 +48,7 @@ export default function TextFilter({
   return (
     <div className="relative flex items-center w-full group min-w-[100px]">
       {/* Left Search Icon */}
-      <div className="absolute left-2.5 text-gray-500 transition-colors pointer-events-none">
+      <div className="absolute left-2.5 text-fg-subtle transition-colors pointer-events-none">
         <Search size={14} />
       </div>
 
@@ -59,7 +59,7 @@ export default function TextFilter({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className={cn(
-          "w-full bg-surface/80 border border-transparent hover:border-border rounded py-1.5 pl-8 pr-8 text-xs text-gray-200 placeholder:text-gray-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-all shadow-inner",
+          "w-full bg-surface/80 border border-transparent hover:border-border rounded py-1.5 pl-8 pr-8 text-xs text-fg placeholder:text-fg-subtle focus:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-all shadow-inner",
           inputClassName,
         )}
       />
@@ -68,7 +68,7 @@ export default function TextFilter({
       {query && (
         <button
           onClick={clearQuery}
-          className="absolute right-2 text-gray-500 hover:text-danger transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+          className="absolute right-2 text-fg-subtle hover:text-danger transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
           title={t("common.clear", "Clear")}
             aria-label={t("common.clear", "Clear")}
         >

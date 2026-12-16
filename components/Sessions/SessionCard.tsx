@@ -143,8 +143,8 @@ function LabeledText({ label, value }: { label: string; value: string | undefine
   if (!value) return null;
   return (
     <div className="flex items-center gap-2 w-full flex-nowrap">
-      <span className="text-xs text-gray-500 font-bold uppercase tracking-wider w-20 text-right shrink-0">{label}</span>
-      <span className="text-xs text-gray-200 font-medium truncate" title={value}>
+      <span className="text-xs text-fg-subtle font-bold uppercase tracking-wider w-20 text-right shrink-0">{label}</span>
+      <span className="text-xs text-fg font-medium truncate" title={value}>
         {value}
       </span>
     </div>
@@ -190,10 +190,10 @@ export default function SessionCard({ session }: SessionCardProps) {
   const indexString = item.parentIndexNumber && item.indexNumber ? `S${item.parentIndexNumber} - E${item.indexNumber}` : null;
 
   return (
-    <div className="relative flex flex-col bg-surface border border-border rounded-2xl overflow-hidden shadow-xl hover:border-accent/40 hover:shadow-accent/10 transition-all duration-300 group">
+    <div className="relative flex flex-col bg-surface border border-border rounded-2xl overflow-hidden shadow-card hover:border-accent/40 hover:shadow-raised transition-all duration-300 group">
       {/* Background Blur Image */}
       <div
-        className="absolute inset-0 bg-cover bg-center z-0 opacity-30 mix-blend-screen"
+        className="absolute inset-0 bg-cover bg-center z-0 opacity-30 mix-blend-screen light:mix-blend-multiply"
         style={{ backgroundImage: `url('${backgroundImage}')` }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-background/90 to-background/60 z-0"></div>
@@ -201,7 +201,7 @@ export default function SessionCard({ session }: SessionCardProps) {
       {/* Top Section: Media Cover + Telemetry Data */}
       <div className="relative z-10 flex h-[240px]">
         {/* Left: Poster */}
-        <div className="hidden xl:block shrink-0 h-full border-r border-white/5">
+        <div className="hidden xl:block shrink-0 h-full border-r border-fg-strong/5">
           <ItemImage
             imageUrl={imageUrl}
             imageHash={item.imageHash}
@@ -247,11 +247,11 @@ export default function SessionCard({ session }: SessionCardProps) {
           </div>
 
           {/* Footer Row (IP, ETA, Time) */}
-          <div className="flex flex-col gap-1 w-full mt-auto pt-2 border-t border-white/5">
+          <div className="flex flex-col gap-1 w-full mt-auto pt-2 border-t border-fg-strong/5">
             <LabeledText label={t("common.ip_address", "IP Address")} value={ip} />
             <LabeledText label={t("session.eta", "ETA")} value={eta} />
             <div className="text-right w-full mt-1">
-              <span className="text-xs font-mono text-gray-400 bg-background/50 px-2 py-1 rounded shadow-inner border border-border">
+              <span className="text-xs font-mono text-fg-muted bg-background/50 px-2 py-1 rounded shadow-inner border border-border">
                 {session.playState?.positionTicks?.ticksToTimeString?.() || "0:00"} /{" "}
                 {item?.runtimeTicks?.ticksToTimeString?.() || "0:00"}
               </span>
@@ -261,7 +261,7 @@ export default function SessionCard({ session }: SessionCardProps) {
       </div>
 
       {/* Progress Bar */}
-      <div className="relative z-10 w-full h-1.5 bg-black/50 border-y border-white/5">
+      <div className="relative z-10 w-full h-1.5 bg-black/50 border-y border-on-media/5">
         <div
           className="h-full bg-gradient-to-r from-primary to-accent shadow-[0_0_10px_rgba(0,164,220,0.4)] transition-all duration-1000 ease-out"
           style={{ width: `${Math.min(100, Math.max(0, progressVal))}%` }}
@@ -280,21 +280,21 @@ export default function SessionCard({ session }: SessionCardProps) {
           <div className="flex flex-col min-w-0">
             {isLiveTv ? (
               // Live TV channels have no library item page to link to
-              <span className="text-sm font-bold text-white truncate drop-shadow-sm">
+              <span className="text-sm font-bold text-fg-strong truncate drop-shadow-sm">
                 {item?.name}
                 {item.currentProgram?.name ? ` - ${item.currentProgram.name}` : ""}
               </span>
             ) : (
               <Link
                 href={`/libraries/items/${encodeURIComponent(item?.id ?? "")}`}
-                className="text-sm font-bold text-white truncate drop-shadow-sm hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                className="text-sm font-bold text-fg-strong truncate drop-shadow-sm hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
               >
                 {item.seriesName ? `${item.seriesName} : ` : ""}
                 {item?.name}
               </Link>
             )}
             {item?.type === ItemTypes.Episode && (
-              <div className="flex items-center gap-1.5 text-xs text-gray-400 font-bold uppercase tracking-wider mt-0.5">
+              <div className="flex items-center gap-1.5 text-xs text-fg-muted font-bold uppercase tracking-wider mt-0.5">
                 <TypeIcon size={10} />
                 {indexString && <span className="truncate">{indexString}</span>}
               </div>
@@ -306,7 +306,7 @@ export default function SessionCard({ session }: SessionCardProps) {
         <div className="flex items-center gap-2 shrink-0 bg-background/50 pl-3 pr-1 py-1 rounded-full border border-border shadow-inner">
           <Link
             href={`/users/${encodeURIComponent(session.userId ?? "")}`}
-            className="text-xs font-bold text-gray-200 hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+            className="text-xs font-bold text-fg hover:text-primary-soft transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
           >
             {session.userName}
           </Link>
@@ -315,12 +315,12 @@ export default function SessionCard({ session }: SessionCardProps) {
             <img
               src={userImage}
               alt={session.userName}
-              className="w-6 h-6 rounded-full object-cover border border-white/10"
+              className="w-6 h-6 rounded-full object-cover border border-fg-strong/10"
               onError={() => setFailedUserImage(userImage)}
             />
           ) : (
             // Fallback avatar icon for users without a profile image
-            <div className="w-6 h-6 rounded-full flex items-center justify-center bg-surface border border-white/10 text-gray-400 shrink-0">
+            <div className="w-6 h-6 rounded-full flex items-center justify-center bg-surface border border-fg-strong/10 text-fg-muted shrink-0">
               <User size={14} />
             </div>
           )}

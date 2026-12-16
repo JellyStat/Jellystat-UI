@@ -103,10 +103,10 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
     <Modal open onClose={onClose}>
         <ModalPanel className="p-0 md:p-0 max-w-6xl h-full max-h-[92dvh] flex flex-col overflow-hidden">
           <div className="flex items-center justify-between gap-4 px-5 py-3 border-b border-border">
-            <ModalTitle className="flex items-center gap-2 text-lg font-bold text-white">
+            <ModalTitle className="flex items-center gap-2 text-lg font-bold text-fg-strong">
               <Database size={20} className="text-primary" /> {dt("reports.designer.data_source", "Data source")}
             </ModalTitle>
-            <button type="button" onClick={onClose} className="p-1 text-gray-400 hover:text-white cursor-pointer" aria-label={dt("common.close", "Close")}>
+            <button type="button" onClick={onClose} className="p-1 text-fg-muted hover:text-fg-strong cursor-pointer" aria-label={dt("common.close", "Close")}>
               <X size={18} />
             </button>
           </div>
@@ -125,7 +125,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                     onClick={() => set({ derive: m.value ? (draft.derive ?? { mode: "join", sources: [], on: [], joinType: "left" }) : null })}
                     className={clsx(
                       "px-3 py-1.5 cursor-pointer",
-                      derived === m.value ? "bg-primary-solid text-white" : "text-gray-400 hover:text-white",
+                      derived === m.value ? "bg-primary-solid text-on-primary" : "text-fg-muted hover:text-fg-strong",
                     )}
                   >
                     {m.label}
@@ -172,7 +172,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
 
               {!derived && (
                 <>
-                  {dataset && <p className="text-xs text-gray-500 -mt-3">{dataset.description}</p>}
+                  {dataset && <p className="text-xs text-fg-subtle -mt-3">{dataset.description}</p>}
 
                   <Field label={dt("reports.designer.calculated_fields", "Calculated fields")} hint={dt("reports.designer.computed_per_row_in_the_database_use_them_like_a", "Computed per row in the database; use them like any other field")}>
                     <CalculatedFieldsEditor
@@ -197,11 +197,11 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                         This data source was saved with a raw Gridify filter, which is no longer supported, so it won&apos;t run until the filter is
                         removed:
                       </p>
-                      <code className="block break-all text-gray-200">{draft.gridifyFilter}</code>
+                      <code className="block break-all text-fg">{draft.gridifyFilter}</code>
                       <p>{dt("reports.designer.add_the_same_conditions_to_the_filter_above_then", "Add the same conditions to the filter above, then remove this one.")}</p>
                       <button
                         type="button"
-                        className="font-bold underline cursor-pointer hover:text-white"
+                        className="font-bold underline cursor-pointer hover:text-fg-strong"
                         onClick={() => set({ gridifyFilter: null })}
                       >
                         {dt("reports.designer.remove_the_raw_filter", "Remove the raw filter")}
@@ -223,7 +223,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                         }}
                         className={clsx(
                           "px-3 py-1.5 cursor-pointer",
-                          grouped === m.value ? "bg-primary-solid text-white" : "text-gray-400 hover:text-white",
+                          grouped === m.value ? "bg-primary-solid text-on-primary" : "text-fg-muted hover:text-fg-strong",
                         )}
                       >
                         {m.label}
@@ -237,7 +237,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                         {fields.map((f) => (
                           <label
                             key={f.key}
-                            className="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer"
+                            className="flex items-center gap-1.5 text-xs text-fg-secondary cursor-pointer"
                             title={f.description ?? undefined}
                           >
                             <input
@@ -309,7 +309,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                                 />
                                 <button
                                   type="button"
-                                  className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                                  className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                                   onClick={() => set({ groupBy: draft.groupBy.filter((_, j) => j !== i) })}
                                 >
                                   <Trash2 size={12} />
@@ -320,7 +320,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                           {draft.groupBy.length < 4 && (
                             <button
                               type="button"
-                              className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+                              className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
                               onClick={() => {
                                 const f = fields.find((x) => x.groupable);
                                 if (f) {
@@ -384,7 +384,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                               />
                               <button
                                 type="button"
-                                className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                                className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                                 onClick={() => set({ aggregates: draft.aggregates.filter((_, j) => j !== i) })}
                               >
                                 <Trash2 size={12} />
@@ -393,7 +393,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                           ))}
                           <button
                             type="button"
-                            className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+                            className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
                             onClick={() =>
                               set({
                                 aggregates: [
@@ -445,21 +445,21 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                           </select>
                           <button
                             type="button"
-                            className="p-1 text-gray-500 hover:text-white cursor-pointer"
+                            className="p-1 text-fg-subtle hover:text-fg-strong cursor-pointer"
                             onClick={() => set({ sort: moveItem(draft.sort, i, -1) })}
                           >
                             <ArrowUp size={12} />
                           </button>
                           <button
                             type="button"
-                            className="p-1 text-gray-500 hover:text-white cursor-pointer"
+                            className="p-1 text-fg-subtle hover:text-fg-strong cursor-pointer"
                             onClick={() => set({ sort: moveItem(draft.sort, i, 1) })}
                           >
                             <ArrowDown size={12} />
                           </button>
                           <button
                             type="button"
-                            className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                            className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                             onClick={() => set({ sort: draft.sort.filter((_, j) => j !== i) })}
                           >
                             <Trash2 size={12} />
@@ -468,7 +468,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                       ))}
                       <button
                         type="button"
-                        className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+                        className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
                         onClick={() => {
                           const first = grouped ? queryColumns[0]?.name : fields[0]?.key;
                           if (first) {
@@ -506,10 +506,10 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
             <div className="flex flex-col min-h-0 p-5 gap-3">
               <div className="flex items-start gap-3">
                 {/* Wraps (and scrolls past a few lines) so the button always stays in view */}
-                <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1 max-h-16 overflow-y-auto text-xs text-gray-400">
+                <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1 max-h-16 overflow-y-auto text-xs text-fg-muted">
                   <span>{dt("reports.designer.columns", "Columns:")}</span>
                   {outputColumns.map((c) => (
-                    <code key={c.name} className="text-gray-300 break-all">
+                    <code key={c.name} className="text-fg-secondary break-all">
                       {c.name}
                     </code>
                   ))}
@@ -518,7 +518,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                   type="button"
                   onClick={run}
                   disabled={running}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 border border-primary/40 text-primary-soft hover:bg-primary hover:text-white text-xs font-bold cursor-pointer disabled:opacity-50 shrink-0"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 border border-primary/40 text-primary-soft hover:bg-primary hover:text-on-primary text-xs font-bold cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   {running ? <Spinner size={14} className="" /> : <Play size={14} />} Run preview
                 </button>
@@ -526,13 +526,13 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
               <div className="flex-1 min-h-0 overflow-auto rounded-lg border border-border bg-background">
                 {error && <p className="p-4 text-xs text-danger">{error}</p>}
                 {preview?.error && <p className="p-4 text-xs text-danger">{preview.error}</p>}
-                {!preview && !error && <p className="p-4 text-xs text-gray-500">{dt("reports.designer.run_the_query_to_see_the_first_100_rows", "Run the query to see the first 100 rows.")}</p>}
+                {!preview && !error && <p className="p-4 text-xs text-fg-subtle">{dt("reports.designer.run_the_query_to_see_the_first_100_rows", "Run the query to see the first 100 rows.")}</p>}
                 {preview && !preview.error && (
                   <table className="w-full text-xs">
                     <thead className="sticky top-0 bg-surface">
                       <tr>
                         {preview.columns.map((c) => (
-                          <th key={c.name} className="text-left font-bold text-gray-300 px-2 py-1.5 border-b border-border whitespace-nowrap">
+                          <th key={c.name} className="text-left font-bold text-fg-secondary px-2 py-1.5 border-b border-border whitespace-nowrap">
                             {c.name}
                           </th>
                         ))}
@@ -542,7 +542,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                       {preview.rows.map((row, r) => (
                         <tr key={r} className="border-b border-border/40">
                           {preview.columns.map((c) => (
-                            <td key={c.name} className="px-2 py-1 text-gray-400 whitespace-nowrap max-w-[240px] truncate">
+                            <td key={c.name} className="px-2 py-1 text-fg-muted whitespace-nowrap max-w-[240px] truncate">
                               {formatValue(row[c.name], null, c.type, timeZone)}
                             </td>
                           ))}
@@ -553,7 +553,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
                 )}
               </div>
               {preview && !preview.error && (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-fg-subtle">
                   {preview.rows.length} rows{preview.truncated ? " (more available)" : ""} in {preview.elapsedMs} ms
                 </p>
               )}
@@ -564,7 +564,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-background border border-border text-gray-200 hover:text-white text-sm cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-background border border-border text-fg hover:text-fg-strong text-sm cursor-pointer"
             >
               {dt("common.cancel", "Cancel")}
             </button>
@@ -572,7 +572,7 @@ export default function DataSourceEditor({ source, allSources, parameters, timeZ
               type="button"
               onClick={() => onApply(final())}
               disabled={!draft.name.trim()}
-              className="px-4 py-2 rounded-lg bg-primary-solid text-white text-sm font-bold hover:bg-primary-solid-hover cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-primary-solid text-on-primary text-sm font-bold hover:bg-primary-solid-hover cursor-pointer disabled:opacity-50"
             >
               {dt("reports.designer.apply", "Apply")}
             </button>

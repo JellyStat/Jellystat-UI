@@ -114,7 +114,7 @@ export function SelectAsync<T>({
         type="button"
         disabled
         aria-label={ariaLabel}
-        className="w-full flex items-center gap-2 bg-transparent border border-border rounded-xl py-2.5 px-4 text-sm text-gray-500 cursor-not-allowed"
+        className="w-full flex items-center gap-2 bg-transparent border border-border rounded-xl py-2.5 px-4 text-sm text-fg-subtle cursor-not-allowed"
       >
         <Lock size={14} className="shrink-0" />
         <span className="truncate">{disabledText ?? resolvedPlaceholder}</span>
@@ -144,12 +144,12 @@ export function SelectAsync<T>({
             )}
           >
             <span
-              className={`min-w-0 flex items-center gap-2 mr-2 text-left ${isPlaceholder ? "text-gray-500" : "text-gray-200 font-medium"}`}
+              className={`min-w-0 flex items-center gap-2 mr-2 text-left ${isPlaceholder ? "text-fg-subtle" : "text-fg font-medium"}`}
             >
               {typeof displayText === "string" ? <span className="truncate">{displayText}</span> : displayText}
             </span>
 
-            <span className="text-gray-500 shrink-0 pointer-events-none">
+            <span className="text-fg-subtle shrink-0 pointer-events-none">
               {loading ? (
                 <Spinner size={16} className="text-primary" />
               ) : (
@@ -163,14 +163,14 @@ export function SelectAsync<T>({
 
           <PopoverPanel
             anchor={{ to: "bottom start", gap: 8 }}
-            className="z-50 w-(--button-width) min-w-64 bg-surface/95 border border-border rounded-xl shadow-2xl shadow-black/50 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="z-50 w-(--button-width) min-w-64 bg-surface/95 border border-border rounded-xl shadow-overlay focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
           >
             {header && (
-              <div className="px-3 pt-3 pb-1 text-xs font-bold text-gray-400 uppercase tracking-wider">{header}</div>
+              <div className="px-3 pt-3 pb-1 text-xs font-bold text-fg-muted uppercase tracking-wider">{header}</div>
             )}
             <div className="p-1 max-h-60 overflow-y-auto custom-scrollbar">
               {loading || data === null ? (
-                <div className="p-4 flex items-center justify-center text-sm text-gray-400 font-medium">
+                <div className="p-4 flex items-center justify-center text-sm text-fg-muted font-medium">
                   <Spinner size={16} className="mr-2 text-primary" />
                   {t("common.loading", "Loading")}
                 </div>
@@ -186,7 +186,7 @@ export function SelectAsync<T>({
                       className={`w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 text-sm rounded-lg transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-primary/10 text-primary-soft font-bold"
-                          : "text-gray-300 hover:bg-surface-hover hover:text-white"
+                          : "text-fg-secondary hover:bg-surface-hover hover:text-fg-strong"
                       }`}
                     >
                       <span className="min-w-0 flex-1 flex items-center gap-2">
@@ -197,7 +197,7 @@ export function SelectAsync<T>({
                   );
                 })
               ) : (
-                <div className="p-4 text-center text-sm text-gray-500">
+                <div className="p-4 text-center text-sm text-fg-subtle">
                   {t("empty.no_matching_items_found", "No matching items found")}
                 </div>
               )}

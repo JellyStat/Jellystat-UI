@@ -63,12 +63,12 @@ function ElementLink({ e }: { e: ReportElement }) {
 
 function TokenHelp() {
   return (
-    <details className="text-xs text-gray-500">
-      <summary className="cursor-pointer hover:text-gray-200">{dt("reports.designer.placeholders", "Placeholders")}</summary>
+    <details className="text-xs text-fg-subtle">
+      <summary className="cursor-pointer hover:text-fg">{dt("reports.designer.placeholders", "Placeholders")}</summary>
       <ul className="mt-1 space-y-0.5">
         {TOKEN_HELP.map((t) => (
           <li key={t.token}>
-            <code className="text-gray-300">{t.token}</code> {t.description}
+            <code className="text-fg-secondary">{t.token}</code> {t.description}
           </li>
         ))}
       </ul>
@@ -262,14 +262,14 @@ function Arrange() {
           <>
             <button
               type="button"
-              className="text-xs px-1.5 py-1 rounded text-gray-400 hover:text-white hover:bg-surface-hover cursor-pointer"
+              className="text-xs px-1.5 py-1 rounded text-fg-muted hover:text-fg-strong hover:bg-surface-hover cursor-pointer"
               onClick={() => matchSize("width")}
             >
               {dt("reports.designer.same_width", "Same width")}
             </button>
             <button
               type="button"
-              className="text-xs px-1.5 py-1 rounded text-gray-400 hover:text-white hover:bg-surface-hover cursor-pointer"
+              className="text-xs px-1.5 py-1 rounded text-fg-muted hover:text-fg-strong hover:bg-surface-hover cursor-pointer"
               onClick={() => matchSize("height")}
             >
               {dt("reports.designer.same_height", "Same height")}
@@ -411,7 +411,7 @@ function MetricContent({ e }: { e: ReportElement }) {
           <TextInput value={e.link ?? ""} placeholder="{{value}}" onChange={(v) => set("link", v || null)} />
         </Field>
       )}
-      <p className="text-xs text-gray-500">{dt("reports.designer.shows_the_value_from_the_first_row_use_a_summary", "Shows the value from the first row. Use a Summary data source for totals.")}</p>
+      <p className="text-xs text-fg-subtle">{dt("reports.designer.shows_the_value_from_the_first_row_use_a_summary", "Shows the value from the first row. Use a Summary data source for totals.")}</p>
     </Section>
   );
 }
@@ -420,7 +420,7 @@ function MetricContent({ e }: { e: ReportElement }) {
 function ColumnField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-0.5 min-w-0">
-      <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">{label}</span>
+      <span className="text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">{label}</span>
       {children}
     </label>
   );
@@ -454,8 +454,8 @@ function TableContent({ e }: { e: ReportElement }) {
       <Field label={cols.length ? dt("reports.designer.columns_2", "Columns") : dt("reports.designer.columns_showing_all", "Columns (showing all)")}>
         <div className="space-y-2">
           {cols.map((c, i) => (
-            <div key={i} className="rounded-lg border border-border bg-white/[0.02] overflow-hidden">
-              <div className="flex items-center gap-1.5 px-1.5 py-1.5 bg-white/[0.04] border-b border-border">
+            <div key={i} className="rounded-lg border border-border bg-fg-strong/[0.02] overflow-hidden">
+              <div className="flex items-center gap-1.5 px-1.5 py-1.5 bg-fg-strong/[0.04] border-b border-border">
                 <span className="shrink-0 w-5 h-5 flex items-center justify-center rounded bg-primary/15 text-[10px] font-bold text-primary-soft">
                   {i + 1}
                 </span>
@@ -471,7 +471,7 @@ function TableContent({ e }: { e: ReportElement }) {
                 />
                 <button
                   type="button"
-                  className="shrink-0 p-1 text-gray-500 hover:text-danger cursor-pointer"
+                  className="shrink-0 p-1 text-fg-subtle hover:text-danger cursor-pointer"
                   onClick={() =>
                     setCols(
                       cols.filter((_, j) => j !== i),
@@ -560,7 +560,7 @@ function TableContent({ e }: { e: ReportElement }) {
           <div className="flex gap-2">
             <button
               type="button"
-              className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+              className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
               onClick={() => {
                 const next = columns.find((x) => !cols.some((c) => c.field === x.name)) ?? columns[0];
                 if (next) {
@@ -585,7 +585,7 @@ function TableContent({ e }: { e: ReportElement }) {
             {cols.length === 0 && columns.length > 0 && (
               <button
                 type="button"
-                className="text-xs text-gray-400 hover:text-white cursor-pointer"
+                className="text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
                 onClick={() =>
                   setCols(
                     columns.map((x) => ({
@@ -712,7 +712,7 @@ function ChartContent({ e }: { e: ReportElement }) {
               />
               <button
                 type="button"
-                className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                 onClick={() => set({ series: c.series.filter((_, j) => j !== i) }, `s${i}del`)}
               >
                 <Trash2 size={12} />
@@ -722,7 +722,7 @@ function ChartContent({ e }: { e: ReportElement }) {
           {(!pie || c.series.length === 0) && (
             <button
               type="button"
-              className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+              className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
               onClick={() => {
                 const next = numeric.find((x) => !c.series.some((s) => s.field === x.name)) ?? numeric[0] ?? columns[0];
                 if (next) {
@@ -913,14 +913,14 @@ function ImageContent({ e }: { e: ReportElement }) {
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="w-full flex items-center justify-center gap-2 px-2 py-2 rounded-md border border-dashed border-border text-xs text-gray-300 hover:text-white hover:border-primary cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-2 py-2 rounded-md border border-dashed border-border text-xs text-fg-secondary hover:text-fg-strong hover:border-primary cursor-pointer"
           >
             <Upload size={14} /> {dt("reports.designer.upload_image", "Upload image")}
           </button>
           <Field label={dt("reports.designer.or_url", "Or URL")}>
             <TextInput value={e.src?.startsWith("data:") ? "" : (e.src ?? "")} placeholder="https://..." onChange={(v) => setSrc(v || null)} />
           </Field>
-          {e.src?.startsWith("data:") && <p className="text-xs text-gray-500">Embedded image ({Math.round((e.src.length * 0.75) / 1024)} KB)</p>}
+          {e.src?.startsWith("data:") && <p className="text-xs text-fg-subtle">Embedded image ({Math.round((e.src.length * 0.75) / 1024)} KB)</p>}
           {e.src && !e.src.startsWith("data:") && (
             <p className="text-xs text-warning">
               {dt("reports.designer.server_exports_only_fetch_urls_from_your_jellyfi", "Server exports only fetch URLs from your Jellyfin/Emby server or Jellystat. For other sites, upload the image instead.")}

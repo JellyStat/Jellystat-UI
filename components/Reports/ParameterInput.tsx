@@ -25,8 +25,8 @@ interface Props {
 }
 
 const inputClasses = {
-  md: "w-full min-w-0 bg-background border border-border rounded-lg px-2.5 py-1.5 text-sm text-gray-200 outline-none focus:border-primary",
-  sm: "w-full min-w-0 bg-background border border-border rounded-lg px-2 py-1 text-xs text-gray-200 outline-none focus:border-primary",
+  md: "w-full min-w-0 bg-background border border-border rounded-lg px-2.5 py-1.5 text-sm text-fg outline-none focus:border-primary",
+  sm: "w-full min-w-0 bg-background border border-border rounded-lg px-2 py-1 text-xs text-fg outline-none focus:border-primary",
   lg: uiInputClass({}, "min-w-0"),
 };
 
@@ -119,31 +119,31 @@ function LookupInput({ parameter, value, onChange, source, values, className, si
           onKeyDown={(ev) => ev.stopPropagation()}
         />
         <div className={clsx("absolute inset-y-0 flex items-center gap-0.5", size === "lg" ? "right-3" : "right-1")}>
-          {loading && <Spinner size={12} className="text-gray-500" />}
+          {loading && <Spinner size={12} className="text-fg-subtle" />}
           {selected.length > 0 && (
-            <button type="button" title={dt("common.clear", "Clear")} className="p-0.5 text-gray-500 hover:text-white cursor-pointer" onClick={() => onChange(null)}>
+            <button type="button" title={dt("common.clear", "Clear")} className="p-0.5 text-fg-subtle hover:text-fg-strong cursor-pointer" onClick={() => onChange(null)}>
               <X size={12} />
             </button>
           )}
-          <ComboboxButton className="p-0.5 text-gray-500 hover:text-white cursor-pointer">
+          <ComboboxButton className="p-0.5 text-fg-subtle hover:text-fg-strong cursor-pointer">
             <ChevronDown size={size === "lg" ? 16 : 14} />
           </ComboboxButton>
         </div>
       </div>
       <ComboboxOptions
         anchor="bottom start"
-        className="z-[70] w-(--input-width) min-w-48 max-h-64 overflow-y-auto rounded-xl border border-border bg-surface p-1 shadow-2xl shadow-black/60 empty:invisible [--anchor-gap:4px]"
+        className="z-[70] w-(--input-width) min-w-48 max-h-64 overflow-y-auto rounded-xl border border-border bg-surface p-1 shadow-overlay empty:invisible [--anchor-gap:4px]"
       >
         {error && <div className="px-3 py-2 text-xs text-danger">{error}</div>}
-        {!error && !loading && filtered.length === 0 && <div className="px-3 py-2 text-xs text-gray-500">{dt("reports.designer.empty.no_matches", "No matches")}</div>}
+        {!error && !loading && filtered.length === 0 && <div className="px-3 py-2 text-xs text-fg-subtle">{dt("reports.designer.empty.no_matches", "No matches")}</div>}
         {filtered.map((o) => (
           <ComboboxOption
             key={String(o.value)}
             value={o.value}
             className={clsx(
-              "group flex items-center gap-2 px-3 rounded-lg text-gray-200",
+              "group flex items-center gap-2 px-3 rounded-lg text-fg",
               size === "sm" ? "py-1 text-xs" : "py-1.5 text-sm",
-              "cursor-pointer data-focus:bg-surface-hover data-focus:text-white",
+              "cursor-pointer data-focus:bg-surface-hover data-focus:text-fg-strong",
             )}
           >
             <Check size={13} className="invisible text-primary shrink-0 group-data-selected:visible" />

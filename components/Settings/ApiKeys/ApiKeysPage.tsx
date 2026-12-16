@@ -99,7 +99,7 @@ export default function ApiKeysPage() {
           {error && !loading && (
             <div className="p-4 flex items-center gap-3 border-b border-border/50">
               <AlertCircle size={18} className="text-danger shrink-0" />
-              <span className="text-sm text-gray-400">{error}</span>
+              <span className="text-sm text-fg-muted">{error}</span>
             </div>
           )}
 
@@ -117,15 +117,15 @@ export default function ApiKeysPage() {
                   >
                     <div className="min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-bold text-white break-all">{key.name}</h3>
+                        <h3 className="font-bold text-fg-strong break-all">{key.name}</h3>
                         <Badge tone={isAdmin ? "danger" : "accent"} className="gap-1">
                           {isAdmin ? <ShieldCheck size={11} /> : <Eye size={11} />}
                           {isAdmin ? t("settings.api_key_admin", "Full admin") : t("settings.api_key_read_only", "Read only")}
                         </Badge>
                         {!isAdmin && server && <Badge tone="primary">{server}</Badge>}
                       </div>
-                      <div className="text-xs text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
-                        <code className="text-gray-400">{key.keyPrefix}…</code>
+                      <div className="text-xs text-fg-subtle flex flex-wrap gap-x-4 gap-y-1">
+                        <code className="text-fg-muted">{key.keyPrefix}…</code>
                         <span>
                           {t("settings.api_key_created_at", "Created")} {formatDate(key.createdAt)}
                         </span>

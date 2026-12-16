@@ -25,12 +25,12 @@ export default function Switch({ checked, onChange, label, description, disabled
           focusRing,
         )}
       >
-        <span className="inline-block size-3.5 translate-x-0.5 rounded-full bg-gray-400 transition-transform group-data-checked:translate-x-4 group-data-checked:bg-white" />
+        <span className="inline-block size-3.5 translate-x-0.5 rounded-full bg-fg-muted transition-transform group-data-checked:translate-x-4 group-data-checked:bg-on-primary" />
       </HeadlessSwitch>
       {(label || description) && (
         <div className="min-w-0 -mt-0.5">
-          {label && <Label className="text-sm font-medium text-gray-200 cursor-pointer">{label}</Label>}
-          {description && <p className="text-xs text-gray-500">{description}</p>}
+          {label && <Label className="text-sm font-medium text-fg cursor-pointer">{label}</Label>}
+          {description && <p className="text-xs text-fg-subtle">{description}</p>}
         </div>
       )}
     </Field>

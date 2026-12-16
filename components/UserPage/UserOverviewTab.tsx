@@ -21,7 +21,7 @@ export default function UserOverView({ user }: Props) {
 
   const lastWatchedQuery = useMemo(() => {
     if (!user) return undefined;
-    return new GridifyQueryBuilder().addCondition("UserId", op.Equal, user.id);
+    return new GridifyQueryBuilder().addCondition("UserId", op.Equal, user.id).and().addCondition("item", op.NotEqual, "null");
   }, [user]);
 
   if (!user) return null;

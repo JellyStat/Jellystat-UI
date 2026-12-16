@@ -27,6 +27,7 @@ import BackupsPage from "@/components/Settings/Backups/BackupsPage";
 import ApiKeysPage from "@/components/Settings/ApiKeys/ApiKeysPage";
 import WebhooksPage from "@/components/Settings/Webhooks/WebhooksPage";
 import LanguageSwitcher from "@/components/Settings/LanguageSwitcher";
+import ThemeSwitcher from "@/components/Settings/ThemeSwitcher";
 import { getHourFormat, setHourFormat, type HourFormat } from "@/lib/dateFormat";
 import { VersionInfo } from "@/lib/models/VersionInfo";
 import versionManager from "@/lib/versionManager";
@@ -223,14 +224,14 @@ export default function SettingsPage() {
               <div className="mb-6">
                 <div className="flex items-center gap-3 mb-6">
                   <Settings size={24} className="text-accent" />
-                  <h3 className="text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-xl font-bold text-fg-strong tracking-tight">
                     {t("settings.general_title", "General Settings")}
                   </h3>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-surface-hover/50 rounded-2xl border border-border">
                   <div>
-                    <h4 className="text-sm font-bold text-gray-200">{t("common.language", "Language")}</h4>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <h4 className="text-sm font-bold text-fg">{t("common.language", "Language")}</h4>
+                    <p className="text-xs text-fg-subtle mt-1">
                       {t("settings.language_desc", "Select your preferred language")}
                     </p>
                   </div>
@@ -238,13 +239,13 @@ export default function SettingsPage() {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 p-4 mt-3 bg-surface-hover/50 rounded-2xl border border-border">
                   <div>
-                    <h4 className="text-sm font-bold text-gray-200">{t("settings.hour_format", "Time Format")}</h4>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <h4 className="text-sm font-bold text-fg">{t("settings.hour_format", "Time Format")}</h4>
+                    <p className="text-xs text-fg-subtle mt-1">
                       {t("settings.hour_format_desc", "Show times on a 12-hour or 24-hour clock")}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock size={16} className="text-gray-400" />
+                    <Clock size={16} className="text-fg-muted" />
                     <Select<HourFormat>
                       data={hourFormatOptions.map((value) => ({ value }))}
                       value={hourFormat}
@@ -262,12 +263,18 @@ export default function SettingsPage() {
                     />
                   </div>
                 </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4 mt-3 bg-surface-hover/50 rounded-2xl border border-border">
+                  <div>
+                    <h4 className="text-sm font-bold text-fg">{t("settings.theme", "Theme")}</h4>
+                  </div>
+                  <ThemeSwitcher />
+                </div>
               </div>
 
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <Info size={24} className="text-accent" />
-                  <h3 className="text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-xl font-bold text-fg-strong tracking-tight">
                     {t("settings.version_title", "Version Info")}
                   </h3>
                 </div>
@@ -280,11 +287,11 @@ export default function SettingsPage() {
                     </colgroup>
                     <tbody className="divide-y divide-border">
                       <tr>
-                        <td className="p-3 sm:p-4 text-sm font-bold text-gray-200">{t("settings.api", "API")}</td>
-                        <td className="p-3 sm:p-4 text-sm text-gray-200">{versionInfo?.apiVersion ?? "-"}</td>
+                        <td className="p-3 sm:p-4 text-sm font-bold text-fg">{t("settings.api", "API")}</td>
+                        <td className="p-3 sm:p-4 text-sm text-fg">{versionInfo?.apiVersion ?? "-"}</td>
                         <td className="whitespace-nowrap p-3 sm:p-4">
                           {!versionInfo ? (
-                            <span className="text-sm text-gray-500">-</span>
+                            <span className="text-sm text-fg-subtle">-</span>
                           ) : versionInfo.apiHasUpdate && !isCheckingUpdates ? (
                             <span
                               title={t("settings.api_update_available", "Update available: pull the latest Docker image to update")}
@@ -299,11 +306,11 @@ export default function SettingsPage() {
                         </td>
                       </tr>
                       <tr>
-                        <td className="p-3 sm:p-4 text-sm font-bold text-gray-200">{t("settings.ui_tag", "UI Tag")}</td>
-                        <td className="p-3 sm:p-4 text-sm text-gray-200">{versionInfo?.currentUiTag ?? "-"}</td>
+                        <td className="p-3 sm:p-4 text-sm font-bold text-fg">{t("settings.ui_tag", "UI Tag")}</td>
+                        <td className="p-3 sm:p-4 text-sm text-fg">{versionInfo?.currentUiTag ?? "-"}</td>
                         <td className="whitespace-nowrap p-3 sm:p-4">
                           {!versionInfo ? (
-                            <span className="text-sm text-gray-500">-</span>
+                            <span className="text-sm text-fg-subtle">-</span>
                           ) : versionInfo.uiHasUpdate && !isCheckingUpdates ? (
                             <button
                               onClick={updateUI}
@@ -333,14 +340,14 @@ export default function SettingsPage() {
               <div className="mt-6">
                 <div className="flex items-center gap-3 mb-6">
                   <BookOpen size={24} className="text-accent" />
-                  <h3 className="text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-xl font-bold text-fg-strong tracking-tight">
                     {t("settings.about_title", "About")}
                   </h3>
                 </div>
                 <div className="rounded-2xl border border-border bg-surface-hover/50 divide-y divide-border">
                   {aboutLinks.map((link) => (
                     <div key={link.url} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 p-3 sm:p-4">
-                      <span className="text-sm font-bold text-gray-200">{link.label}</span>
+                      <span className="text-sm font-bold text-fg">{link.label}</span>
                       <a
                         href={link.url}
                         target="_blank"

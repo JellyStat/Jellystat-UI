@@ -26,6 +26,7 @@ import { wsClient } from "@/lib/wsClient";
 import WebSocketMessageTypes from "@/lib/models/enums/WebSocketMessageTypes";
 import { WebsocketMessage } from "@/lib/models/WebsocketMessage";
 import { Badge, Select, StatusIndicator } from "@/components/ui";
+import { ThemeCycleButton, ThemeToggle } from "@/components/Settings/ThemeSwitcher";
 
 export default function SideNav() {
   const router = useRouter();
@@ -183,7 +184,7 @@ export default function SideNav() {
   const brand = (
     <>
       <img src="/favicon.svg" alt="" className="w-10 h-10 mr-3 shrink-0" />
-      <span className="text-2xl font-black tracking-tighter bg-clip-text text-transparent bg-linear-to-r from-gray-100 to-gray-400">
+      <span className="text-2xl font-black tracking-tighter bg-clip-text text-transparent bg-linear-to-r from-fg-strong to-fg-muted">
         Jellystat
       </span>
     </>
@@ -197,6 +198,7 @@ export default function SideNav() {
           {brand}
         </Link>
         <div className="flex items-center gap-3">
+          <ThemeCycleButton />
           <span
             className="flex items-center"
             title={isConnected ? t("status.online", "System Online") : t("status.offline", "System Offline")}
@@ -212,7 +214,7 @@ export default function SideNav() {
             aria-label={t("nav.open_menu", "Open menu")}
             aria-expanded={mobileOpen}
             aria-controls="jellystat-sidenav"
-            className="w-11 h-11 -mr-1.5 flex items-center justify-center rounded-xl text-gray-300 hover:text-white hover:bg-surface-hover active:scale-95 transition-all cursor-pointer"
+            className="w-11 h-11 -mr-1.5 flex items-center justify-center rounded-xl text-fg-secondary hover:text-fg-strong hover:bg-surface-hover active:scale-95 transition-all cursor-pointer"
           >
             <Menu size={24} />
           </button>
@@ -230,7 +232,7 @@ export default function SideNav() {
 
       <aside
         id="jellystat-sidenav"
-        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] lg:static lg:z-20 lg:w-64 lg:max-w-none lg:translate-x-0 h-dvh max-h-dvh bg-surface border-r border-border flex flex-col shrink-0 shadow-2xl shadow-black/50 transition-transform duration-300 ease-out lg:transition-none ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] lg:static lg:z-20 lg:w-64 lg:max-w-none lg:translate-x-0 h-dvh max-h-dvh bg-surface border-r border-border flex flex-col shrink-0 shadow-overlay transition-transform duration-300 ease-out lg:transition-none ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -241,7 +243,7 @@ export default function SideNav() {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label={t("nav.close_menu", "Close menu")}
-            className="lg:hidden w-10 h-10 -mr-2 flex items-center justify-center rounded-xl text-gray-400 hover:text-white hover:bg-surface-hover cursor-pointer"
+            className="lg:hidden w-10 h-10 -mr-2 flex items-center justify-center rounded-xl text-fg-muted hover:text-fg-strong hover:bg-surface-hover cursor-pointer"
           >
             <X size={22} />
           </button>
@@ -260,7 +262,7 @@ export default function SideNav() {
                 className={`w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200 font-medium group ${
                   isActive
                     ? "bg-primary/10 text-primary-soft shadow-inner border border-primary/20"
-                    : "text-gray-400 hover:text-gray-200 hover:bg-surface-hover border border-transparent"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-hover border border-transparent"
                 }`}
               >
                 <Icon
@@ -286,7 +288,7 @@ export default function SideNav() {
           <div className="pt-4 mt-4 border-t border-border/50">
             <button
               onClick={handleLogout}
-              className="w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200 font-medium text-gray-400 hover:text-danger hover:bg-danger/10 group cursor-pointer"
+              className="w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200 font-medium text-fg-muted hover:text-danger hover:bg-danger/10 group cursor-pointer"
             >
               <LogOut size={20} className="opacity-70 group-hover:opacity-100 transition-opacity" />
               <span className="ml-3 tracking-wide">{t("nav.logout", "Logout")}</span>
@@ -300,14 +302,16 @@ export default function SideNav() {
           <div className="flex items-center gap-3">
             <StatusIndicator tone={isConnected ? "success" : "danger"} />
             <div className="flex flex-col text-left">
-              <span className="text-sm font-bold text-gray-200">
+              <span className="text-sm font-bold text-fg">
                 {isConnected ? t("status.online", "System Online") : t("status.offline", "System Offline")}
               </span>
-              <span className={`text-xs font-mono tracking-wider ${isConnected ? "text-gray-500" : "text-danger/80"}`}>
+              <span className={`text-xs font-mono tracking-wider ${isConnected ? "text-fg-subtle" : "text-danger/80"}`}>
                 {isConnected ? t("status.connected", "WS CONNECTED") : t("status.disconnected", "DISCONNECTED")}
               </span>
             </div>
           </div>
+
+          <ThemeToggle />
 
           {/* Admin Server Switcher */}
           {isAdmin && serverOptions.length > 0 && (

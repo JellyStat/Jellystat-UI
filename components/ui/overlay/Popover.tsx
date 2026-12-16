@@ -42,9 +42,9 @@ export function PopoverField({
           focusRing
         )}
       >
-        {icon && <span className="text-gray-500 shrink-0">{icon}</span>}
+        {icon && <span className="text-fg-subtle shrink-0">{icon}</span>}
         <span
-          className={cn('flex-1 truncate text-left', empty ? 'text-gray-500' : 'text-gray-200')}
+          className={cn('flex-1 truncate text-left', empty ? 'text-fg-subtle' : 'text-fg')}
         >
           {children}
         </span>
@@ -55,7 +55,7 @@ export function PopoverField({
           onClick={onClear}
           title={clearLabel}
           aria-label={clearLabel}
-          className="absolute right-2.5 text-gray-500 hover:text-danger transition-colors cursor-pointer focus:outline-none"
+          className="absolute right-2.5 text-fg-subtle hover:text-danger transition-colors cursor-pointer focus:outline-none"
         >
           <X size={14} />
         </button>

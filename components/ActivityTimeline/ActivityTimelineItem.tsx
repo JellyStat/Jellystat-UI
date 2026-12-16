@@ -66,7 +66,7 @@ export default function ActivityTimelineItem({ entry, side }: Props) {
           side === "left" ? "md:col-start-1 md:justify-self-end" : "md:col-start-3 md:justify-self-start"
         } flex items-center gap-4 ${side === "left" ? "md:flex-row-reverse" : ""} w-full md:w-auto md:max-w-[95%]`}
       >
-        <div className="shrink-0 w-24 md:w-32 aspect-2/3 rounded-xl overflow-hidden border border-border shadow-lg shadow-black/20">
+        <div className="shrink-0 w-24 md:w-32 aspect-2/3 rounded-xl overflow-hidden border border-border shadow-card">
           <ItemImage
             imageUrl={imageUrl}
             imageHash={entry.imageHash}
@@ -81,16 +81,16 @@ export default function ActivityTimelineItem({ entry, side }: Props) {
         <div className={`flex flex-col gap-1 min-w-0 ${textAlign}`}>
           <span className="text-xs font-bold uppercase tracking-wider text-accent">{dateLabel}</span>
           <h3
-            className="text-base md:text-lg font-bold text-gray-200 leading-tight line-clamp-2 hover:text-primary-soft transition-colors cursor-pointer"
+            className="text-base md:text-lg font-bold text-fg leading-tight line-clamp-2 hover:text-primary-soft transition-colors cursor-pointer"
             onClick={goToItem}
           >
             {entry.title}
           </h3>
-          {seasons && <p className="text-sm text-gray-300">{seasons}</p>}
+          {seasons && <p className="text-sm text-fg-secondary">{seasons}</p>}
           {entry.isSeries && entry.episodeCount > 0 && (
-            <p className="text-xs text-gray-400">{t("common.episode_count", "{{episodeCount}} Episodes", { episodeCount: entry.episodeCount })}</p>
+            <p className="text-xs text-fg-muted">{t("common.episode_count", "{{episodeCount}} Episodes", { episodeCount: entry.episodeCount })}</p>
           )}
-          <p className="flex items-center gap-1.5 text-xs text-gray-500 uppercase tracking-wider">
+          <p className="flex items-center gap-1.5 text-xs text-fg-subtle uppercase tracking-wider">
             <Clock size={12} />
             {durationLabel}
           </p>

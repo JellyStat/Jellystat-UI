@@ -163,13 +163,13 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
     <Modal open onClose={onClose}>
         <ModalPanel className="p-0 md:p-0 max-w-3xl max-h-[92dvh] flex flex-col overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3 border-b border-border">
-            <ModalTitle className="flex items-center gap-2 text-lg font-bold text-white">
+            <ModalTitle className="flex items-center gap-2 text-lg font-bold text-fg-strong">
               <CalendarClock size={20} className="text-accent" /> {t("common.schedules", "Schedules")}
             </ModalTitle>
             <button
               type="button"
               onClick={onClose}
-              className="p-1 text-gray-400 hover:text-white cursor-pointer"
+              className="p-1 text-fg-muted hover:text-fg-strong cursor-pointer"
               aria-label={t("common.close", "Close")}
             >
               <X size={18} />
@@ -179,17 +179,17 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {!editing && (
               <>
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-fg-muted">
                   {t(
                     "reports.schedules_intro",
                     "Render {{name}} on the server and post it to a webhook on a schedule, or run one now to test it. Automations can also call the export endpoint below with an API key.",
                     { name: reportName },
                   )}{" "}
-                  <code className="text-gray-300 break-all">GET /Reports/Export?Id={reportId}&amp;Format=pdf</code>
+                  <code className="text-fg-secondary break-all">GET /Reports/Export?Id={reportId}&amp;Format=pdf</code>
                 </p>
                 {loading && <Spinner className="text-primary" />}
                 {!loading && schedules.length === 0 && (
-                  <p className="text-sm text-gray-500">{t("empty.no_schedules_yet", "No schedules yet.")}</p>
+                  <p className="text-sm text-fg-subtle">{t("empty.no_schedules_yet", "No schedules yet.")}</p>
                 )}
                 <div className="space-y-2">
                   {schedules.map((s) => (
@@ -197,12 +197,12 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <Webhook size={14} className="text-accent shrink-0" />
-                          <span className="font-bold text-sm text-white truncate">{s.name}</span>
+                          <span className="font-bold text-sm text-fg-strong truncate">{s.name}</span>
                           <Badge tone={s.enabled ? "success" : "neutral"} shape="square">
                             {s.enabled ? t("common.on", "On") : t("common.off", "Off")}
                           </Badge>
                         </div>
-                        <div className="text-xs text-gray-500 mt-1 flex flex-wrap gap-x-3">
+                        <div className="text-xs text-fg-subtle mt-1 flex flex-wrap gap-x-3">
                           <span>
                             {s.format.toUpperCase()} → {s.webhookType}
                           </span>
@@ -230,7 +230,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                           type="button"
                           disabled={busy !== null}
                           onClick={() => run(s.id!)}
-                          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border text-xs text-gray-300 hover:text-white hover:border-accent cursor-pointer disabled:opacity-50"
+                          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border text-xs text-fg-secondary hover:text-fg-strong hover:border-accent cursor-pointer disabled:opacity-50"
                         >
                           {busy === s.id ? <Spinner size={13} className="" /> : <Play size={13} />}{" "}
                           {t("reports.schedule_run_now", "Run now")}
@@ -238,7 +238,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                         <button
                           type="button"
                           onClick={() => setEditing({ ...s, webhookSecret: null })}
-                          className="p-1.5 rounded-lg border border-border text-gray-400 hover:text-white cursor-pointer"
+                          className="p-1.5 rounded-lg border border-border text-fg-muted hover:text-fg-strong cursor-pointer"
                           aria-label={t("common.edit", "Edit")}
                         >
                           <Pencil size={13} />
@@ -252,7 +252,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                           description={t("reports.schedule_delete_desc", "{{name}} will stop being delivered.", { name: s.name })}
                           confirmText={t("common.delete", "Delete")}
                           cancelText={t("common.cancel", "Cancel")}
-                          className="p-1.5 rounded-lg border border-border text-gray-400 hover:text-danger cursor-pointer"
+                          className="p-1.5 rounded-lg border border-border text-fg-muted hover:text-danger cursor-pointer"
                         >
                           <Trash2 size={13} />
                           <span className="sr-only">{t("common.delete", "Delete")}</span>
@@ -264,7 +264,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                 <button
                   type="button"
                   onClick={() => setEditing(emptySchedule(reportId, reportName, t("reports.schedule_name_suffix", "delivery")))}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-background hover:border-accent text-sm font-bold text-gray-200 cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-background hover:border-accent text-sm font-bold text-fg cursor-pointer"
                 >
                   <Plus size={16} className="text-accent" /> {t("reports.new_schedule", "New schedule")}
                 </button>
@@ -317,7 +317,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                     />
                   </Field>
                 </div>
-                <p className="text-xs text-gray-500 -mt-1">{WEBHOOK_HELP[editing.webhookType]}</p>
+                <p className="text-xs text-fg-subtle -mt-1">{WEBHOOK_HELP[editing.webhookType]}</p>
                 <Field label={t("reports.schedule_webhook_url", "Webhook URL")} htmlFor="schedule-url">
                   <Input
                     id="schedule-url"
@@ -360,7 +360,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                     <div className="grid sm:grid-cols-2 gap-2">
                       {parameters.map((p) => (
                         <div key={p.name} className="flex items-center gap-2">
-                          <span className="text-xs text-gray-400 w-24 truncate">{p.label || p.name}</span>
+                          <span className="text-xs text-fg-muted w-24 truncate">{p.label || p.name}</span>
                           <ParameterInput
                             parameter={p}
                             className="flex-1"
@@ -394,7 +394,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="px-4 py-2 rounded-lg bg-background border border-border text-gray-200 hover:text-white text-sm cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-background border border-border text-fg hover:text-fg-strong text-sm cursor-pointer"
               >
                 {t("common.back", "Back")}
               </button>
@@ -402,7 +402,7 @@ export default function ReportSchedulesDialog({ reportId, reportName, parameters
                 type="button"
                 onClick={save}
                 disabled={busy !== null || !editing.name.trim() || !editing.webhookUrl}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-solid hover:bg-primary-solid-hover text-white text-sm font-bold cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-solid hover:bg-primary-solid-hover text-on-primary text-sm font-bold cursor-pointer disabled:opacity-50"
               >
                 {busy === "save" && <Spinner size={14} className="" />} {t("reports.save_schedule", "Save schedule")}
               </button>

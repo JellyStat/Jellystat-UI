@@ -137,7 +137,7 @@ export default function StatsCard({ type, id }: Props) {
     <div className="w-full animate-in fade-in duration-500">
       {/* Header & Settings */}
       <div className="flex items-center justify-between mb-4 relative">
-        <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+        <h2 className="text-2xl font-bold text-fg-strong tracking-tight flex items-center gap-3">
           <Activity className="text-primary" size={28} />
           {title}
         </h2>
@@ -147,8 +147,8 @@ export default function StatsCard({ type, id }: Props) {
             onClick={() => setOpen((o) => !o)}
             className={`p-2 rounded-xl border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary ${
               open
-                ? "bg-surface border-primary text-white shadow-inner"
-                : "bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-surface-hover"
+                ? "bg-surface border-primary text-fg-strong shadow-inner"
+                : "bg-transparent border-transparent text-fg-muted hover:text-fg-strong hover:bg-surface-hover"
             }`}
             aria-label={t("stats_card.toggle_settings", "Toggle Stats Settings")}
           >
@@ -156,8 +156,8 @@ export default function StatsCard({ type, id }: Props) {
           </button>
 
           {open && (
-            <div className="absolute right-0 top-full mt-2 w-56 bg-surface/95 backdrop-blur-xl border border-border rounded-2xl shadow-2xl z-50 p-3 flex flex-col gap-1.5 animate-in slide-in-from-top-2 zoom-in-95">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 px-2">
+            <div className="absolute right-0 top-full mt-2 w-56 bg-surface/95 backdrop-blur-xl border border-border rounded-2xl shadow-overlay z-50 p-3 flex flex-col gap-1.5 animate-in slide-in-from-top-2 zoom-in-95">
+              <span className="text-xs font-bold text-fg-subtle uppercase tracking-wider mb-1 px-2">
                 {t("stats_card.timeframes", "Timeframes")}
               </span>
               {PERIODS.map((p) => {
@@ -184,7 +184,7 @@ export default function StatsCard({ type, id }: Props) {
                     >
                       {isChecked && (
                         <svg
-                          className="w-3 h-3 text-white"
+                          className="w-3 h-3 text-on-primary"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -197,7 +197,7 @@ export default function StatsCard({ type, id }: Props) {
                       )}
                     </div>
                     <span
-                      className={`text-sm font-medium ${isChecked ? "text-white" : "text-gray-400 group-hover:text-gray-200"}`}
+                      className={`text-sm font-medium ${isChecked ? "text-fg-strong" : "text-fg-muted group-hover:text-fg"}`}
                     >
                       {p.label(t)}
                     </span>
@@ -225,12 +225,12 @@ export default function StatsCard({ type, id }: Props) {
           return (
             <div
               key={p.key}
-              className="bg-surface/60 backdrop-blur-md border border-border rounded-2xl p-5 shadow-xl shadow-black/20 flex flex-col relative overflow-hidden group hover:border-primary/40 transition-colors"
+              className="bg-surface/60 backdrop-blur-md border border-border rounded-2xl p-5 shadow-card flex flex-col relative overflow-hidden group hover:border-primary/40 transition-colors"
             >
               {/* Subtle ambient background glow */}
               <div className="absolute -bottom-12 -right-12 w-24 h-24 bg-accent/10 blur-[40px] rounded-full pointer-events-none group-hover:bg-primary/10 transition-colors duration-500"></div>
 
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 relative z-10">
+              <span className="text-xs font-bold text-fg-muted uppercase tracking-wider mb-4 relative z-10">
                 {p.label(t)}
               </span>
 
@@ -245,8 +245,8 @@ export default function StatsCard({ type, id }: Props) {
                       <PlaySquare size={18} />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-2xl font-black text-white leading-none">{stat?.plays ?? 0}</span>
-                      <span className="text-xs uppercase tracking-wider text-gray-500 mt-0.5">
+                      <span className="text-2xl font-black text-fg-strong leading-none">{stat?.plays ?? 0}</span>
+                      <span className="text-xs uppercase tracking-wider text-fg-subtle mt-0.5">
                         {t("common.unit.plays", "Plays")}
                       </span>
                     </div>
@@ -257,12 +257,12 @@ export default function StatsCard({ type, id }: Props) {
                       <Clock size={18} />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-sm font-bold text-gray-200 leading-none mt-1">
+                      <span className="text-sm font-bold text-fg leading-none mt-1">
                         {stat?.seconds
                           ? ((stat.seconds as any).secondsToDurationString?.() ?? `${stat.seconds} sec`)
                           : t("stats_card.zero_seconds", "0 Seconds")}
                       </span>
-                      <span className="text-xs uppercase tracking-wider text-gray-500 mt-0.5">
+                      <span className="text-xs uppercase tracking-wider text-fg-subtle mt-0.5">
                         {t("common.duration", "Duration")}
                       </span>
                     </div>

@@ -49,7 +49,7 @@ export default function LibraryCard({ lib }: { lib: LibrariesWithStats }) {
   return (
     <Link
       href={`/libraries/${encodeURIComponent(lib.id)}`}
-      className="group flex flex-col bg-surface/50 backdrop-blur-md border border-border rounded-2xl overflow-hidden hover:border-gray-500 transition-all duration-300 shadow-xl shadow-black/20 hover:-translate-y-1 hover:shadow-2xl min-h-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="group flex flex-col bg-surface/50 backdrop-blur-md border border-border rounded-2xl overflow-hidden hover:border-gray-500 transition-all duration-300 shadow-card hover:-translate-y-1 hover:shadow-raised min-h-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       {/* Header & Image Banner */}
       <div className="relative h-40 w-full overflow-hidden bg-background shrink-0">
@@ -73,14 +73,14 @@ export default function LibraryCard({ lib }: { lib: LibrariesWithStats }) {
         <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/80 to-transparent"></div>
 
         {lib.archived && (
-          <div className="absolute top-2 right-2 z-20 bg-black/80 backdrop-blur-md text-xs font-bold text-gray-300 px-2 py-1 rounded-md border border-white/10 uppercase tracking-widest shadow-lg">
+          <div className="absolute top-2 right-2 z-20 bg-black/80 backdrop-blur-md text-xs font-bold text-on-media/80 px-2 py-1 rounded-md border border-on-media/10 uppercase tracking-widest shadow-lg">
             {t("common.archived", "Archived")}
           </div>
         )}
 
         {/* Title Overlay */}
         <div className="absolute bottom-0 left-0 w-full p-5 flex justify-between items-end">
-          <h2 className="text-2xl font-bold text-gray-200 tracking-tight drop-shadow-lg truncate pr-4">{lib.name}</h2>
+          <h2 className="text-2xl font-bold text-fg tracking-tight drop-shadow-lg truncate pr-4">{lib.name}</h2>
           <Badge shape="square">{lib.type}</Badge>
         </div>
       </div>
@@ -117,13 +117,13 @@ export default function LibraryCard({ lib }: { lib: LibrariesWithStats }) {
         {/* Activity & Breakdown */}
         <div className="flex flex-col gap-3">
           <div className="flex items-start gap-2 text-sm">
-            <History size={16} className="text-gray-500 shrink-0 mt-0.5" />
+            <History size={16} className="text-fg-subtle shrink-0 mt-0.5" />
             <div className="flex flex-col min-w-0">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+              <span className="text-xs font-bold text-fg-subtle uppercase tracking-wider">
                 {t("library.last_played", "Last Played")}
               </span>
-              <span className="font-medium text-gray-200 truncate">{lastPlayed}</span>
-              <span className="text-xs font-mono text-gray-400 mt-0.5">{lastActivityDate}</span>
+              <span className="font-medium text-fg truncate">{lastPlayed}</span>
+              <span className="text-xs font-mono text-fg-muted mt-0.5">{lastActivityDate}</span>
             </div>
           </div>
 
@@ -133,9 +133,9 @@ export default function LibraryCard({ lib }: { lib: LibrariesWithStats }) {
               {lib.typeCounts.map((tItem) => (
                 <div
                   key={tItem.type}
-                  className="flex items-center bg-background border border-border px-2 py-1 rounded text-xs font-bold text-gray-300 shadow-inner"
+                  className="flex items-center bg-background border border-border px-2 py-1 rounded text-xs font-bold text-fg-secondary shadow-inner"
                 >
-                  <span className="text-gray-500 mr-1.5">{tItem.type}:</span>
+                  <span className="text-fg-subtle mr-1.5">{tItem.type}:</span>
                   {tItem.count ?? 0}
                 </div>
               ))}
@@ -150,10 +150,10 @@ export default function LibraryCard({ lib }: { lib: LibrariesWithStats }) {
 function StatBlock({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="flex flex-col">
-      <div className="flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+      <div className="flex items-center gap-1.5 text-xs font-bold text-fg-subtle uppercase tracking-wider mb-1">
         {icon} {label}
       </div>
-      <span className="text-sm font-bold text-gray-200 tracking-tight truncate">{value}</span>
+      <span className="text-sm font-bold text-fg tracking-tight truncate">{value}</span>
     </div>
   );
 }

@@ -10,15 +10,15 @@ const variantGroups = {
       'bg-primary-solid hover:bg-primary-solid-hover text-on-primary font-bold shadow-lg shadow-primary/20',
     accent: 'bg-accent hover:bg-accent-hover text-on-accent font-bold shadow-lg shadow-accent/20',
     danger:
-      'bg-danger-solid hover:bg-danger-solid-hover text-white font-bold shadow-lg shadow-danger/20',
+      'bg-danger-solid hover:bg-danger-solid-hover text-on-danger font-bold shadow-lg shadow-danger/20',
     // Low-emphasis destructive action, e.g. a Delete button in a list row.
     dangerSoft:
-      'bg-danger/10 border border-danger/60 text-danger hover:bg-danger-solid hover:text-white shadow-inner',
+      'bg-danger/10 border border-danger/60 text-danger hover:bg-danger-solid hover:text-on-danger shadow-inner',
     secondary:
-      'bg-background border border-border text-gray-200 hover:text-white hover:border-border-strong font-medium',
+      'bg-background border border-border text-fg hover:text-fg-strong hover:border-border-strong font-medium',
     outline:
-      'bg-surface hover:bg-surface-hover border border-border text-gray-200 hover:text-white hover:border-border-strong shadow-inner',
-    ghost: 'text-gray-400 hover:text-white hover:bg-surface-hover',
+      'bg-surface hover:bg-surface-hover border border-border text-fg hover:text-fg-strong hover:border-border-strong shadow-inner',
+    ghost: 'text-fg-muted hover:text-fg-strong hover:bg-surface-hover',
   },
   // Shared control heights; Input uses the md height.
   size: {

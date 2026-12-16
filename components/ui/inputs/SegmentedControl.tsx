@@ -45,7 +45,7 @@ export default function SegmentedControl<T extends string>({
                 'px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 cursor-pointer',
                 isActive
                   ? 'bg-accent text-on-accent shadow-md shadow-accent/20'
-                  : 'text-gray-400 hover:text-white hover:bg-surface-hover',
+                  : 'text-fg-muted hover:text-fg-strong hover:bg-surface-hover',
                 focusRing
               )}
             >

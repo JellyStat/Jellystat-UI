@@ -172,14 +172,14 @@ export default function FilterBuilder({ node, fields, parameters, onChange, onRe
               onClick={() => onChange({ ...node, combinator: c })}
               className={clsx(
                 "px-2 py-0.5 cursor-pointer uppercase",
-                (node.combinator ?? "and") === c ? "bg-primary-solid text-white" : "text-gray-400 hover:text-white",
+                (node.combinator ?? "and") === c ? "bg-primary-solid text-on-primary" : "text-fg-muted hover:text-fg-strong",
               )}
             >
               {c}
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-1 text-xs text-gray-400 cursor-pointer">
+        <label className="flex items-center gap-1 text-xs text-fg-muted cursor-pointer">
           <input
             type="checkbox"
             className="accent-primary"
@@ -191,7 +191,7 @@ export default function FilterBuilder({ node, fields, parameters, onChange, onRe
         <div className="flex-1" />
         <button
           type="button"
-          className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+          className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
           onClick={() =>
             onChange({
               ...node,
@@ -203,19 +203,19 @@ export default function FilterBuilder({ node, fields, parameters, onChange, onRe
         </button>
         <button
           type="button"
-          className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer"
+          className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer"
           onClick={() => onChange({ ...node, rules: [...rules, { combinator: "and", rules: [] }] })}
         >
           <FolderPlus size={12} /> {dt("reports.designer.group", "Group")}
         </button>
         {onRemove && (
-          <button type="button" title={dt("reports.designer.remove_group", "Remove group")} className="p-0.5 text-gray-500 hover:text-danger cursor-pointer" onClick={onRemove}>
+          <button type="button" title={dt("reports.designer.remove_group", "Remove group")} className="p-0.5 text-fg-subtle hover:text-danger cursor-pointer" onClick={onRemove}>
             <Trash2 size={12} />
           </button>
         )}
       </div>
 
-      {rules.length === 0 && <p className="text-xs text-gray-500 px-1">{dt("reports.designer.no_conditions_every_row_is_included", "No conditions: every row is included.")}</p>}
+      {rules.length === 0 && <p className="text-xs text-fg-subtle px-1">{dt("reports.designer.no_conditions_every_row_is_included", "No conditions: every row is included.")}</p>}
 
       {rules.map((rule, i) =>
         rule.rules ? (
@@ -296,7 +296,7 @@ export default function FilterBuilder({ node, fields, parameters, onChange, onRe
             <button
               type="button"
               title={dt("reports.designer.remove_rule", "Remove rule")}
-              className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+              className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
               onClick={() => removeRule(i)}
             >
               <Trash2 size={12} />

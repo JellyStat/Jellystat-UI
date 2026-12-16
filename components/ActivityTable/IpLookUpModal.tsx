@@ -75,7 +75,7 @@ export function IpLookupModal({ ip }: Props) {
       <button
         type="button"
         onClick={open}
-        className="inline-flex items-center gap-1 cursor-pointer hover:text-accent transition-colors underline decoration-dotted decoration-gray-500 underline-offset-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+        className="inline-flex items-center gap-1 cursor-pointer hover:text-accent transition-colors underline decoration-dotted decoration-fg-subtle underline-offset-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
         title={t("ip_lookup.lookup", "Look up location")}
       >
         <MapPin size={12} aria-hidden="true" className="shrink-0" />
@@ -90,7 +90,7 @@ export function IpLookupModal({ ip }: Props) {
           />
 
           {loading && (
-            <div className="py-16 flex flex-col items-center justify-center gap-3 text-gray-400">
+            <div className="py-16 flex flex-col items-center justify-center gap-3 text-fg-muted">
               <Spinner size={32} tone="primary" />
               <span className="text-sm font-medium">{t("common.loading", "Loading")}</span>
             </div>
@@ -127,13 +127,13 @@ export function IpLookupModal({ ip }: Props) {
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
                   {rows.map((r) => (
                     <div key={r.label} className="contents">
-                      <dt className="font-bold text-gray-400 uppercase tracking-wider text-xs pt-0.5">{r.label}</dt>
-                      <dd className="text-gray-200 break-words">{r.value}</dd>
+                      <dt className="font-bold text-fg-muted uppercase tracking-wider text-xs pt-0.5">{r.label}</dt>
+                      <dd className="text-fg break-words">{r.value}</dd>
                     </div>
                   ))}
                 </dl>
               ) : (
-                <p className="text-sm text-gray-400">{t("empty.no_location_details_are_available_for", "No location details are available for this IP.")}</p>
+                <p className="text-sm text-fg-muted">{t("empty.no_location_details_are_available_for", "No location details are available for this IP.")}</p>
               )}
 
               {mapUrls && (
@@ -149,7 +149,7 @@ export function IpLookupModal({ ip }: Props) {
                     href={mapUrls.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="self-end inline-flex items-center gap-1.5 text-xs font-bold text-gray-400 hover:text-accent transition-colors"
+                    className="self-end inline-flex items-center gap-1.5 text-xs font-bold text-fg-muted hover:text-accent transition-colors"
                   >
                     {t("ip_lookup.open_map", "Open in OpenStreetMap")} <ExternalLink size={12} />
                   </a>

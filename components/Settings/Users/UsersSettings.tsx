@@ -118,7 +118,7 @@ export default function UsersSettingsPage() {
           {error && !loading && (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 p-6 text-center">
               <AlertCircle size={32} className="text-danger" />
-              <span className="text-sm text-gray-400">{error}</span>
+              <span className="text-sm text-fg-muted">{error}</span>
             </div>
           )}
 
@@ -135,9 +135,9 @@ export default function UsersSettingsPage() {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-full bg-surface-raised border border-border flex items-center justify-center shrink-0">
-                        <UserIcon size={20} className="text-gray-500" />
+                        <UserIcon size={20} className="text-fg-subtle" />
                       </div>
-                      <h3 className="font-bold text-white truncate min-w-0">{user.username}</h3>
+                      <h3 className="font-bold text-fg-strong truncate min-w-0">{user.username}</h3>
                       {defaultServer && <Badge tone="primary">{defaultServer}</Badge>}
                     </div>
 

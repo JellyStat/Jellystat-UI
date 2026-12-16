@@ -11,12 +11,12 @@ export const useCapabilities = () => useContext(CapabilitiesContext);
 export const PreviewDataContext = createContext<Record<string, ReportDataResult>>({});
 
 export const inputClass =
-  "w-full min-w-0 bg-background border border-border rounded-md px-2 py-1 text-xs text-gray-200 outline-none focus:border-primary transition-colors disabled:opacity-50";
+  "w-full min-w-0 bg-background border border-border rounded-md px-2 py-1 text-xs text-fg outline-none focus:border-primary transition-colors disabled:opacity-50";
 
 export function Field({ label, children, className, hint }: { label: string; children: ReactNode; className?: string; hint?: string }) {
   return (
     <label className={clsx("flex flex-col gap-1 min-w-0", className)} title={hint}>
-      <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">{label}</span>
+      <span className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">{label}</span>
       {children}
     </label>
   );
@@ -40,7 +40,7 @@ export function Section({
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="flex items-center gap-1 text-xs font-bold text-gray-300 hover:text-white cursor-pointer"
+          className="flex items-center gap-1 text-xs font-bold text-fg-secondary hover:text-fg-strong cursor-pointer"
         >
           {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
           {title}
@@ -183,7 +183,7 @@ export function ColorInput({
       />
       <TextInput value={value ?? ""} onChange={(v) => onChange(v.trim() === "" ? null : v.trim())} placeholder={allowNone ? "none" : "#000000"} />
       {allowNone && value && (
-        <button type="button" onClick={() => onChange(null)} className="p-1 text-gray-500 hover:text-white cursor-pointer" title={dt("reports.designer.none", "None")}>
+        <button type="button" onClick={() => onChange(null)} className="p-1 text-fg-subtle hover:text-fg-strong cursor-pointer" title={dt("reports.designer.none", "None")}>
           <X size={12} />
         </button>
       )}
@@ -193,7 +193,7 @@ export function ColorInput({
 
 export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
-    <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer select-none">
+    <label className="flex items-center gap-2 text-xs text-fg-secondary cursor-pointer select-none">
       <input type="checkbox" checked={checked} onChange={(ev) => onChange(ev.target.checked)} className="accent-primary cursor-pointer" />
       {label}
     </label>
@@ -224,7 +224,7 @@ export function ToolButton({
       disabled={disabled}
       className={clsx(
         "p-1.5 rounded-md transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default",
-        active ? "bg-primary/20 text-primary-soft" : "text-gray-400 hover:text-white hover:bg-surface-hover",
+        active ? "bg-primary/20 text-primary-soft" : "text-fg-muted hover:text-fg-strong hover:bg-surface-hover",
         className,
       )}
     >

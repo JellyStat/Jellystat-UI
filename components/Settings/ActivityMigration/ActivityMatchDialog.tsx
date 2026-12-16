@@ -56,10 +56,10 @@ export default function ActivityMatchDialog({ open, onClose, activity, target, s
               {t("settings.migration_search_title", "Search Activity Match")}
             </ModalTitle>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider shrink-0">
+              <span className="text-xs font-bold text-fg-muted uppercase tracking-wider shrink-0">
                 {t("settings.migration_unlinked", "Unlinked")}
               </span>
-              <span className="px-2.5 py-0.5 rounded-lg bg-background border border-border text-gray-200 font-bold truncate">
+              <span className="px-2.5 py-0.5 rounded-lg bg-background border border-border text-fg font-bold truncate">
                 {unlinkedLabel}
               </span>
             </div>
@@ -89,7 +89,7 @@ type Crumb = { id: string; name: string };
 
 function EpisodeCode({ code }: { code: string }) {
   return (
-    <span className="shrink-0 font-mono text-xs font-bold text-gray-200 bg-surface-raised border border-border rounded-lg px-1.5 py-0.5">
+    <span className="shrink-0 font-mono text-xs font-bold text-fg bg-surface-raised border border-border rounded-lg px-1.5 py-0.5">
       {code}
     </span>
   );
@@ -252,11 +252,11 @@ function MatchSearch({
           </button>
           {crumbs.map((crumb, i) => (
             <span key={crumb.id} className="flex items-center gap-2">
-              <span className="text-gray-500" aria-hidden="true">
+              <span className="text-fg-subtle" aria-hidden="true">
                 /
               </span>
               {i === crumbs.length - 1 ? (
-                <span className="text-gray-200">{crumb.name}</span>
+                <span className="text-fg">{crumb.name}</span>
               ) : (
                 <button onClick={() => goTo(i + 1)} className="text-accent hover:underline cursor-pointer">
                   {crumb.name}
@@ -274,7 +274,7 @@ function MatchSearch({
         ) : loading ? (
           <div className="p-8 flex flex-col items-center gap-2">
             <Spinner size={24} tone="primary" />
-            <span className="text-gray-500 text-sm font-medium">{t("common.loading", "Loading")}</span>
+            <span className="text-fg-subtle text-sm font-medium">{t("common.loading", "Loading")}</span>
           </div>
         ) : results.length === 0 ? (
           <EmptyState
@@ -296,8 +296,8 @@ function MatchSearch({
                   <>
                     {code && <EpisodeCode code={code} />}
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-bold text-gray-200 break-words">{item.name}</span>
-                      <span className="block text-xs text-gray-400 truncate">{meta}</span>
+                      <span className="block text-sm font-bold text-fg break-words">{item.name}</span>
+                      <span className="block text-xs text-fg-muted truncate">{meta}</span>
                     </span>
                   </>
                 );
@@ -309,7 +309,7 @@ function MatchSearch({
                         className="w-full flex items-center gap-3 p-3 text-left hover:bg-surface-hover transition-colors cursor-pointer"
                       >
                         {content}
-                        <ChevronRight size={16} className="text-gray-500 shrink-0" aria-hidden="true" />
+                        <ChevronRight size={16} className="text-fg-subtle shrink-0" aria-hidden="true" />
                       </button>
                     ) : (
                       <label
@@ -336,7 +336,7 @@ function MatchSearch({
             {/* Tablet and up: table */}
             <table className="hidden md:table w-full text-left border-collapse whitespace-nowrap">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-background border-b border-border text-xs font-bold text-gray-400 uppercase tracking-wider select-none">
+                <tr className="bg-background border-b border-border text-xs font-bold text-fg-muted uppercase tracking-wider select-none">
                   <th className="px-4 py-3 w-12">
                     <span className="sr-only">{t("common.choose", "Choose")}</span>
                   </th>
@@ -360,7 +360,7 @@ function MatchSearch({
                     >
                       <td className="px-4 py-3 text-center">
                         {container ? (
-                          <ChevronRight size={16} className="text-gray-500 mx-auto" aria-hidden="true" />
+                          <ChevronRight size={16} className="text-fg-subtle mx-auto" aria-hidden="true" />
                         ) : (
                           <input
                             type="radio"
@@ -373,9 +373,9 @@ function MatchSearch({
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        {code ? <EpisodeCode code={code} /> : <span className="text-gray-500">-</span>}
+                        {code ? <EpisodeCode code={code} /> : <span className="text-fg-subtle">-</span>}
                       </td>
-                      <td className="px-4 py-3 text-sm font-bold text-gray-200">
+                      <td className="px-4 py-3 text-sm font-bold text-fg">
                         {container ? (
                           <button
                             onClick={(e) => {
@@ -390,9 +390,9 @@ function MatchSearch({
                           item.name
                         )}
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-400">{item.parent?.name ?? "-"}</td>
-                      <td className="px-4 py-3 text-sm text-gray-400">{item.type}</td>
-                      <td className="px-4 py-3 text-sm text-gray-400">{item.library?.name ?? "-"}</td>
+                      <td className="px-4 py-3 text-sm text-fg-muted">{item.parent?.name ?? "-"}</td>
+                      <td className="px-4 py-3 text-sm text-fg-muted">{item.type}</td>
+                      <td className="px-4 py-3 text-sm text-fg-muted">{item.library?.name ?? "-"}</td>
                     </tr>
                   );
                 })}
@@ -404,11 +404,11 @@ function MatchSearch({
 
       {/* Footer */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-        <span className="text-sm text-gray-400 min-w-0 sm:truncate">
+        <span className="text-sm text-fg-muted min-w-0 sm:truncate">
           {selected ? (
             <>
               {t("settings.migration_link_to", "Link to")}{" "}
-              <span className="text-white font-bold">{selectedCode ? `${selectedCode} · ${selected.name}` : selected.name}</span>
+              <span className="text-fg-strong font-bold">{selectedCode ? `${selectedCode} · ${selected.name}` : selected.name}</span>
             </>
           ) : target === "series" ? (
             t("settings.migration_choose_series_hint", "Choose the series these plays belong to.")

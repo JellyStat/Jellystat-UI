@@ -136,7 +136,7 @@ export default function UpdateUserModal({ userId, onClose, onCreated }: Props) {
       {loading && !user && (
         <div className="w-full h-[450px] flex flex-col items-center justify-center gap-3">
           <Spinner size={40} tone="primary" />
-          <span className="text-sm text-gray-400 font-medium">{t("common.loading", "Loading")}</span>
+          <span className="text-sm text-fg-muted font-medium">{t("common.loading", "Loading")}</span>
         </div>
       )}
 

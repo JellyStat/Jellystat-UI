@@ -25,9 +25,9 @@ export default function EmptyState({
         className
       )}
     >
-      <Icon size={48} className="text-gray-500 opacity-30 mb-4" />
-      <h3 className="text-xl font-bold text-gray-300">{title}</h3>
-      {message && <p className="text-sm text-gray-500">{message}</p>}
+      <Icon size={48} className="text-fg-subtle opacity-30 mb-4" />
+      <h3 className="text-xl font-bold text-fg-secondary">{title}</h3>
+      {message && <p className="text-sm text-fg-subtle">{message}</p>}
     </div>
   );
 }

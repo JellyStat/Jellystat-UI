@@ -25,7 +25,7 @@ export default function CombineEditor({
   const columnOptions = (cols: ReportColumn[]) => cols.map((c) => ({ value: c.name, label: c.label === c.name ? c.name : `${c.label} (${c.name})` }));
 
   if (others.length === 0) {
-    return <p className="text-xs text-gray-500">{dt("reports.designer.add_other_data_sources_first_this_one_combines_t", "Add other data sources first; this one combines their results.")}</p>;
+    return <p className="text-xs text-fg-subtle">{dt("reports.designer.add_other_data_sources_first_this_one_combines_t", "Add other data sources first; this one combines their results.")}</p>;
   }
 
   return (
@@ -39,7 +39,7 @@ export default function CombineEditor({
             key={m.value}
             type="button"
             onClick={() => set({ mode: m.value as ReportDerive["mode"], sources: m.value === "join" ? derive.sources.slice(0, 2) : derive.sources })}
-            className={clsx("px-3 py-1.5 cursor-pointer", derive.mode === m.value ? "bg-primary-solid text-white" : "text-gray-400 hover:text-white")}
+            className={clsx("px-3 py-1.5 cursor-pointer", derive.mode === m.value ? "bg-primary-solid text-on-primary" : "text-fg-muted hover:text-fg-strong")}
           >
             {m.label}
           </button>
@@ -48,7 +48,7 @@ export default function CombineEditor({
 
       {derive.mode === "join" ? (
         <>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-fg-subtle">
             Adds the right source&apos;s columns to each matching row of the left source, e.g. this month&apos;s plays next to last month&apos;s per
             user.
           </p>
@@ -81,7 +81,7 @@ export default function CombineEditor({
                     options={columnOptions(leftColumns)}
                     onChange={(v) => set({ on: derive.on.map((x, j) => (j === i ? { ...x, left: v } : x)) })}
                   />
-                  <span className="text-xs text-gray-500">=</span>
+                  <span className="text-xs text-fg-subtle">=</span>
                   <Select
                     value={k.right}
                     placeholder={dt("reports.designer.right_column", "Right column")}
@@ -90,7 +90,7 @@ export default function CombineEditor({
                   />
                   <button
                     type="button"
-                    className="p-1 text-gray-500 hover:text-danger cursor-pointer"
+                    className="p-1 text-fg-subtle hover:text-danger cursor-pointer"
                     onClick={() => set({ on: derive.on.filter((_, j) => j !== i) })}
                   >
                     <Trash2 size={12} />
@@ -100,7 +100,7 @@ export default function CombineEditor({
               <button
                 type="button"
                 disabled={!left || !right}
-                className="flex items-center gap-1 text-xs text-gray-400 hover:text-white cursor-pointer disabled:opacity-40"
+                className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong cursor-pointer disabled:opacity-40"
                 onClick={() => {
                   // Suggest a column both sides share
                   const shared = leftColumns.find((c) => rightColumns.some((r) => r.name.toLowerCase() === c.name.toLowerCase()));
@@ -131,11 +131,11 @@ export default function CombineEditor({
         </>
       ) : (
         <>
-          <p className="text-xs text-gray-500">{dt("reports.designer.all_rows_of_each_chosen_source_one_after_another", "All rows of each chosen source, one after another; columns with the same name line up.")}</p>
+          <p className="text-xs text-fg-subtle">{dt("reports.designer.all_rows_of_each_chosen_source_one_after_another", "All rows of each chosen source, one after another; columns with the same name line up.")}</p>
           <Field label={dt("reports.designer.sources", "Sources")}>
             <div className="grid grid-cols-2 gap-1">
               {others.map((o) => (
-                <label key={o.id} className="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
+                <label key={o.id} className="flex items-center gap-1.5 text-xs text-fg-secondary cursor-pointer">
                   <input
                     type="checkbox"
                     className="accent-primary"

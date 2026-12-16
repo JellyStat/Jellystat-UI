@@ -48,7 +48,7 @@ export default function Sessions() {
           pulse={sessions.length > 0}
           label={sessions.length == 0 ? t("empty.no_active_streams", "No active streams") : t("sessions.live", "Live")}
         />
-        <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+        <h2 className="text-xl font-bold text-fg-strong tracking-tight flex items-center gap-2">
           {t("sessions.active_streams", "Active Streams")}
         </h2>
       </div>

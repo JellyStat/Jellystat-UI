@@ -369,7 +369,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           {!isSubRow && hasGroup ? (
             <button
               onClick={() => toggleRow(activity.id ?? "")}
-              className="p-1 rounded hover:bg-surface border border-transparent hover:border-border text-gray-400 hover:text-white transition-all cursor-pointer"
+              className="p-1 rounded hover:bg-surface border border-transparent hover:border-border text-fg-muted hover:text-fg-strong transition-all cursor-pointer"
             >
               {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
             </button>
@@ -383,13 +383,13 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         <td className="p-3 whitespace-normal max-w-[320px]">
           <Link
             href={`/users/${activity.userId}`}
-            className="text-sm font-bold text-gray-200 hover:text-accent transition-colors line-clamp-2 leading-tight"
+            className="text-sm font-bold text-fg hover:text-accent transition-colors line-clamp-2 leading-tight"
             title={activity.userName}
           >
             {activity.userName}
           </Link>
         </td>
-        <td className="p-3 text-xs font-mono text-gray-500">
+        <td className="p-3 text-xs font-mono text-fg-subtle">
           {activity.ipAddress && isRemoteIp(activity.ipAddress) ? (
             <IpLookupModal ip={activity.ipAddress} />
           ) : (
@@ -401,7 +401,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           {activity.itemType === ItemTypes.TvChannel ? (
             // Live TV channels have no library item page to link to
             <span
-              className="text-sm font-bold text-gray-200 line-clamp-2 leading-tight"
+              className="text-sm font-bold text-fg line-clamp-2 leading-tight"
               title={activity.fullName || activity.name}
             >
               {activity.fullName || activity.name}
@@ -409,7 +409,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           ) : (
             <Link
               href={`/libraries/items/${activity.itemId}`}
-              className="text-sm font-bold text-gray-200 hover:text-accent transition-colors line-clamp-2 leading-tight"
+              className="text-sm font-bold text-fg hover:text-accent transition-colors line-clamp-2 leading-tight"
               title={activity.fullName || activity.name}
             >
               {activity.fullName || activity.name}
@@ -420,7 +420,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         <td className="p-3">
           <button
             onClick={() => openStreamModal(activity)}
-            className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-accent transition-colors cursor-pointer underline decoration-dotted decoration-gray-500 underline-offset-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="inline-flex items-center gap-1.5 text-xs text-fg-muted hover:text-accent transition-colors cursor-pointer underline decoration-dotted decoration-fg-subtle underline-offset-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             title={t("activity.view_stream_info", "View stream details")}
           >
             <Info size={12} aria-hidden="true" className="shrink-0" />
@@ -436,15 +436,15 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
             {formatTranscode(activity)}
           </button>
         </td>
-        <td className="p-3 text-xs text-gray-400">{activity.device}</td>
+        <td className="p-3 text-xs text-fg-muted">{activity.device}</td>
 
-        <td className="p-3 text-xs text-gray-400 font-mono">
+        <td className="p-3 text-xs text-fg-muted font-mono">
           {formatDateTime(activity.dateCreated) || "-"}
         </td>
 
-        <td className="p-3 text-center text-sm font-bold text-gray-200">{activity.playCount || 0}</td>
+        <td className="p-3 text-center text-sm font-bold text-fg">{activity.playCount || 0}</td>
 
-        <td className="p-3 text-right text-xs font-mono text-gray-400">
+        <td className="p-3 text-right text-xs font-mono text-fg-muted">
           {activity.playDuration?.secondsToDurationString?.() || "-"}
         </td>
       </tr>
@@ -501,7 +501,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
       tone="danger"
       disabled={deleting}
       onConfirm={deleteSelected}
-      className="flex items-center gap-2 bg-danger/10 hover:bg-danger text-danger hover:text-white border border-danger/20 hover:border-danger py-2 px-4 rounded-xl text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+      className="flex items-center gap-2 bg-danger/10 hover:bg-danger text-danger hover:text-on-danger border border-danger/20 hover:border-danger py-2 px-4 rounded-xl text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
     />
   );
 
@@ -510,7 +510,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
       {/* Mobile: replaces the header while selecting */}
       {selectMode && (
         <div className="md:hidden flex items-center gap-2 min-h-11">
-          <span className="flex-1 min-w-0 truncate text-base font-bold text-gray-200">
+          <span className="flex-1 min-w-0 truncate text-base font-bold text-fg">
             {t("activity.n_selected", "{{n}} selected", { n: selectedIds.length })}
           </span>
           <Button variant="ghost" className="px-3" onClick={exitSelectMode} disabled={deleting}>
@@ -522,7 +522,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
 
       {/* Header */}
       <div className={`${selectMode ? "hidden md:flex" : "flex"} flex-wrap items-center justify-between gap-3`}>
-        <h2 className="text-xl sm:text-2xl font-bold text-gray-200 flex items-center gap-3 shrink-0">
+        <h2 className="text-xl sm:text-2xl font-bold text-fg flex items-center gap-3 shrink-0">
           <ActivityIcon className="text-primary" size={28} />
           {t("activity.title", "Activity Log")}
         </h2>
@@ -533,7 +533,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
               type="button"
               onClick={clearSelection}
               disabled={deleting}
-              className="hidden md:block py-2 px-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white border border-border hover:border-gray-500 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              className="hidden md:block py-2 px-3 rounded-xl text-sm font-bold text-fg-muted hover:text-fg-strong border border-border hover:border-gray-500 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             >
               {t("activity.clear_selection", "Clear selection")}
             </button>
@@ -546,7 +546,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
                 setFilterResetKey((k) => k + 1);
                 setPage(1);
               }}
-              className="flex items-center gap-2 py-2 px-3 rounded-xl text-sm font-bold text-gray-300 hover:text-white border border-border hover:border-gray-500 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+              className="flex items-center gap-2 py-2 px-3 rounded-xl text-sm font-bold text-fg-secondary hover:text-fg-strong border border-border hover:border-gray-500 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             >
               <FilterX size={16} aria-hidden="true" />
               <span className="sr-only md:not-sr-only">
@@ -581,19 +581,19 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
       </div>
 
       {/* Main Table Container */}
-      <div className="bg-surface border border-border rounded-2xl shadow-xl shadow-black/20 overflow-hidden flex flex-col relative min-h-[400px]">
+      <div className="bg-surface border border-border rounded-2xl shadow-card overflow-hidden flex flex-col relative min-h-[400px]">
         {/* First load: nothing to show yet, so cover the table. */}
         {loading && activityData.length === 0 && (
           <div className="absolute inset-0 z-20 bg-surface/50 backdrop-blur-sm flex flex-col items-center justify-center animate-in fade-in">
             <Spinner size={40} className="text-primary mb-3" />
-            <span className="text-sm font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+            <span className="text-sm font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
         )}
         {/* Later loads keep the current rows visible. */}
         {loading && activityData.length > 0 && (
-          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-lg shadow-black/40">
+          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-overlay">
             <Spinner size={14} className="text-primary" />
-            <span className="text-xs font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+            <span className="text-xs font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
         )}
 
@@ -601,7 +601,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           <div className="absolute inset-0 z-20 bg-surface/90 backdrop-blur-md flex flex-col items-center justify-center animate-in fade-in p-6">
             <AlertCircle size={40} className="text-danger mb-3" />
             <span className="text-lg font-bold text-danger mb-1">{t("errors.failed_to_load", "Failed to load")}</span>
-            <span className="text-sm text-gray-400 text-center max-w-md">{error}</span>
+            <span className="text-sm text-fg-muted text-center max-w-md">{error}</span>
           </div>
         )}
 
@@ -655,7 +655,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         {/* Mobile: card list */}
         <div className="md:hidden flex-1 divide-y divide-border">
           {!loading && activityData.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">
+            <div className="p-12 text-center text-fg-subtle">
               <MonitorPlay size={40} className="mx-auto mb-3 opacity-20" />
               <span className="font-medium">{t("empty.no_activity_found", "No activity found")}</span>
             </div>
@@ -667,7 +667,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         <div className="hidden md:block overflow-x-auto custom-scrollbar flex-1">
           <table className="w-full text-left border-collapse whitespace-nowrap">
             <thead>
-              <tr className="group/row bg-background/80 border-b border-border text-xs font-bold text-gray-500 uppercase tracking-wider select-none">
+              <tr className="group/row bg-background/80 border-b border-border text-xs font-bold text-fg-subtle uppercase tracking-wider select-none">
                 {isAdmin && (
                   <th className="w-10 pl-4 pr-1 text-center">
                     <input
@@ -822,7 +822,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
             <tbody>
               {!loading && activityData.length === 0 ? (
                 <tr>
-                  <td colSpan={isAdmin ? 11 : 10} className="p-16 text-center text-gray-500">
+                  <td colSpan={isAdmin ? 11 : 10} className="p-16 text-center text-fg-subtle">
                     <MonitorPlay size={48} className="mx-auto mb-4 opacity-20" />
                     <span className="font-medium text-lg">{t("empty.no_activity_found", "No activity found")}</span>
                   </td>
@@ -858,11 +858,11 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
             aria-expanded={showPager}
             className="min-w-0 min-h-11 text-xs tabular-nums cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-lg"
           >
-            <span className="flex items-center justify-center gap-1 font-bold text-gray-200">
+            <span className="flex items-center justify-center gap-1 font-bold text-fg">
               {t("common.page_info", "Page {{page}} of {{totalPages}}", { page, totalPages })}
               <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${showPager ? "rotate-180" : ""}`} />
             </span>
-            <span className="block truncate text-gray-500">
+            <span className="block truncate text-fg-subtle">
               {t("activity.total_records", "Total Records:")} {pageCount}
             </span>
           </button>
@@ -894,7 +894,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           }}
           summary={
             <>
-              {t("activity.total_records", "Total Records:")} <span className="text-white">{pageCount}</span>
+              {t("activity.total_records", "Total Records:")} <span className="text-fg-strong">{pageCount}</span>
             </>
           }
           labels={{

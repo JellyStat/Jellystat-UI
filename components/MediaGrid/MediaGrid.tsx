@@ -117,7 +117,7 @@ const MediaGrid: React.FC<Props> = ({ gridify, defaultOrderBy, defaultOrderDesc,
     <div className="w-full animate-in fade-in duration-500">
       {/* Header & Controls */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6">
-        <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3 shrink-0">
+        <h2 className="text-2xl font-bold text-fg-strong tracking-tight flex items-center gap-3 shrink-0">
           <Film className="text-accent" size={28} />
           {t("common.media", "Media")}
         </h2>
@@ -157,7 +157,7 @@ const MediaGrid: React.FC<Props> = ({ gridify, defaultOrderBy, defaultOrderDesc,
 
               <button
                 onClick={() => setSortDesc((s) => !s)}
-                className="flex items-center justify-center p-2 py-2.5 rounded-xl bg-surface/80 border border-border hover:border-gray-500 text-gray-400 transition-colors shadow-inner focus:outline-none focus-visible:ring-1 focus-visible:ring-primary cursor-pointer"
+                className="flex items-center justify-center p-2 py-2.5 rounded-xl bg-surface/80 border border-border hover:border-gray-500 text-fg-muted transition-colors shadow-inner focus:outline-none focus-visible:ring-1 focus-visible:ring-primary cursor-pointer"
                 aria-label={t("media_grid.toggle_sort_direction", "Toggle Sort Direction")}
               >
                 {sortDesc ? <ArrowDownWideNarrow size={18} /> : <ArrowUpNarrowWide size={18} />}
@@ -167,7 +167,7 @@ const MediaGrid: React.FC<Props> = ({ gridify, defaultOrderBy, defaultOrderDesc,
 
           {/* Search Input */}
           <div className="relative group w-full sm:max-w-xs shrink-0 flex-1 sm:flex-none">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500 transition-colors">
+            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-fg-subtle transition-colors">
               <Search size={16} />
             </div>
             <input
@@ -175,14 +175,14 @@ const MediaGrid: React.FC<Props> = ({ gridify, defaultOrderBy, defaultOrderDesc,
               placeholder={t("media_grid.search_placeholder", "Search media")}
               value={input}
               onChange={(e) => setInput(e.currentTarget.value)}
-              className="w-full bg-background/50 border border-border hover:border-gray-500 rounded-xl py-2 pl-9 pr-4 text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-all shadow-inner"
+              className="w-full bg-background/50 border border-border hover:border-gray-500 rounded-xl py-2 pl-9 pr-4 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-all shadow-inner"
             />
           </div>
         </div>
       </div>
 
       {/* Grid Container */}
-      <div className="bg-surface/30 border border-border rounded-2xl p-4 md:p-6 shadow-xl shadow-black/20 min-h-[400px] flex flex-col relative">
+      <div className="bg-surface/30 border border-border rounded-2xl p-4 md:p-6 shadow-card min-h-[400px] flex flex-col relative">
         {/* Error Overlay */}
         {error && (
           <div className="p-4 mb-4 rounded-xl bg-danger/10 border border-danger/20 flex items-start gap-3">
@@ -206,7 +206,7 @@ const MediaGrid: React.FC<Props> = ({ gridify, defaultOrderBy, defaultOrderDesc,
           {loading && <Spinner size={32} className="text-primary" />}
 
           {!loading && items.length === 0 && !error && (
-            <div className="flex flex-col items-center justify-center text-gray-500 opacity-60 absolute inset-0">
+            <div className="flex flex-col items-center justify-center text-fg-subtle opacity-60 absolute inset-0">
               <Search size={48} className="mb-4" />
               <span className="text-lg font-bold">{t("empty.no_results_found", "No results found")}</span>
             </div>

@@ -45,7 +45,7 @@ export default function LibraryFilter({ libraries, value, onChange, disabled, hi
           <button
             type="button"
             onClick={() => onChange([])}
-            className="text-xs font-bold text-gray-400 hover:text-accent transition-colors cursor-pointer"
+            className="text-xs font-bold text-fg-muted hover:text-accent transition-colors cursor-pointer"
           >
             {t("activity.show_all_libraries", "Show all libraries")}
           </button>

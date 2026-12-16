@@ -23,7 +23,7 @@ function rich(key: string, text: string, slots: ReactNode[] = []): ReactNode {
       const bold = /^\*\*(.+)\*\*$/.exec(part);
       if (bold)
         return (
-          <b key={i} className="text-gray-300">
+          <b key={i} className="text-fg-secondary">
             {bold[1]}
           </b>
         );
@@ -36,7 +36,7 @@ const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
     <thead>
       <tr>
         {head.map((cell) => (
-          <th key={cell} className="text-left font-bold text-gray-300 border-b border-border py-1.5 pr-3">
+          <th key={cell} className="text-left font-bold text-fg-secondary border-b border-border py-1.5 pr-3">
             {cell}
           </th>
         ))}
@@ -46,7 +46,7 @@ const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
       {rows.map((r, i) => (
         <tr key={i} className="align-top">
           {r.map((cell, j) => (
-            <td key={j} className="border-b border-border/50 py-1.5 pr-3 text-gray-400">
+            <td key={j} className="border-b border-border/50 py-1.5 pr-3 text-fg-muted">
               {cell}
             </td>
           ))}
@@ -56,10 +56,10 @@ const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
   </table>
 );
 
-const H = ({ children }: { children: ReactNode }) => <h3 className="text-sm font-bold text-white mt-5 mb-1.5 first:mt-0">{children}</h3>;
-const P = ({ children }: { children: ReactNode }) => <p className="text-[13px] text-gray-400 leading-relaxed mb-2">{children}</p>;
+const H = ({ children }: { children: ReactNode }) => <h3 className="text-sm font-bold text-fg-strong mt-5 mb-1.5 first:mt-0">{children}</h3>;
+const P = ({ children }: { children: ReactNode }) => <p className="text-[13px] text-fg-muted leading-relaxed mb-2">{children}</p>;
 const Ul = ({ items }: { items: ReactNode[] }) => (
-  <ul className="list-disc pl-5 space-y-1 text-[13px] text-gray-400 mb-2">
+  <ul className="list-disc pl-5 space-y-1 text-[13px] text-fg-muted mb-2">
     {items.map((item, i) => (
       <li key={i}>{item}</li>
     ))}
@@ -414,13 +414,13 @@ export default function HelpDialog({ onClose }: { onClose: () => void }) {
     <Modal open onClose={onClose}>
         <ModalPanel className="p-0 md:p-0 max-w-4xl h-full max-h-[86dvh] flex flex-col overflow-hidden">
           <div className="flex items-center justify-between gap-4 px-5 py-3 border-b border-border">
-            <ModalTitle className="flex items-center gap-2 text-lg font-bold text-white">
+            <ModalTitle className="flex items-center gap-2 text-lg font-bold text-fg-strong">
               <CircleHelp size={20} className="text-primary" /> {dt("reports.designer.help.title", "Report designer help")}
             </ModalTitle>
             <button
               type="button"
               onClick={onClose}
-              className="p-1 text-gray-400 hover:text-white cursor-pointer"
+              className="p-1 text-fg-muted hover:text-fg-strong cursor-pointer"
               aria-label={dt("common.close", "Close")}
             >
               <X size={18} />
@@ -435,7 +435,7 @@ export default function HelpDialog({ onClose }: { onClose: () => void }) {
                   onClick={() => setActive(s.key)}
                   className={clsx(
                     "text-left whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] cursor-pointer",
-                    s.key === active ? "bg-primary/15 text-white font-bold" : "text-gray-400 hover:text-white hover:bg-surface-hover",
+                    s.key === active ? "bg-primary/15 text-fg-strong font-bold" : "text-fg-muted hover:text-fg-strong hover:bg-surface-hover",
                   )}
                 >
                   {s.title}
@@ -443,7 +443,7 @@ export default function HelpDialog({ onClose }: { onClose: () => void }) {
               ))}
             </nav>
             <div className="flex-1 min-w-0 overflow-y-auto p-5">
-              <h2 className="text-base font-bold text-white mb-3">{section.title}</h2>
+              <h2 className="text-base font-bold text-fg-strong mb-3">{section.title}</h2>
               {section.body}
             </div>
           </div>

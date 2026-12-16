@@ -47,12 +47,21 @@ const rules: Rule[] = [
   },
   // UX review (Jellystat UI: UX and Visual Design Review) fixes, kept from regressing:
   {
-    name: 'text-gray-600 fails contrast (2.5:1); use text-gray-500 or lighter for text',
-    pattern: /(?:^|[\s"'`])(?:placeholder:)?text-gray-600\b/,
+    // Covers the old text-gray-600 rule (2.5:1 contrast) too.
+    name: 'use the text tokens (text-fg-strong, fg, fg-secondary, fg-muted, fg-subtle, on-*) instead of text-white / text-gray-*, so themes can recolour text',
+    pattern: /(?:^|[\s"'`:])(?:text|placeholder|decoration|from|to|via)-(?:white|gray-[0-9]{2,3})\b/,
+  },
+  {
+    name: 'text and borders on a bg-black/N overlay use on-media, which stays light; fg-* turns dark in light mode',
+    pattern: /\bbg-black\/\d+\b.*\b(?:text|border|ring)-fg(?:-[a-z]+)?\b|\b(?:text|border|ring)-fg(?:-[a-z]+)?\b.*\bbg-black\/\d+\b/,
+  },
+  {
+    name: 'use the elevation shadows (shadow-card, shadow-raised, shadow-overlay) instead of shadow-black/N, so each theme sets its own depth',
+    pattern: /\bshadow-black\//,
   },
   {
     name: 'filled purple/red buttons with white text need the *-solid fills for AA contrast',
-    pattern: /(?:^|[\s"'`])bg-(?:primary|danger)(?:\s+[\w:\/\[\]-]+)*?\s+text-white\b/,
+    pattern: /(?:^|[\s"'`])bg-(?:primary|danger)(?:\s+[\w:\/\[\]-]+)*?\s+text-on-(?:primary|danger)\b/,
   },
   {
     name: 'name the action on confirm buttons instead of Yes/No',

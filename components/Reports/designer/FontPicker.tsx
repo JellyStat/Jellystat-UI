@@ -24,28 +24,28 @@ export default function FontPicker({ value, onChange }: { value: string; onChang
   return (
     <Listbox value={value} onChange={onChange}>
       <ListboxButton
-        className="w-full min-w-0 flex items-center justify-between gap-1 bg-background border border-border rounded-lg px-2 py-1 text-xs text-gray-200 outline-none focus:border-primary cursor-pointer"
+        className="w-full min-w-0 flex items-center justify-between gap-1 bg-background border border-border rounded-lg px-2 py-1 text-xs text-fg outline-none focus:border-primary cursor-pointer"
         onKeyDown={(ev) => ev.stopPropagation()}
       >
         <span className="truncate" style={{ fontFamily: value }}>
           {label}
         </span>
-        <ChevronDown size={12} className="shrink-0 text-gray-500" />
+        <ChevronDown size={12} className="shrink-0 text-fg-subtle" />
       </ListboxButton>
       <ListboxOptions
         anchor="bottom start"
-        className="z-[70] w-60 max-h-80 overflow-y-auto rounded-xl border border-border bg-surface p-1 shadow-2xl shadow-black/60 [--anchor-gap:4px] outline-none"
+        className="z-[70] w-60 max-h-80 overflow-y-auto rounded-xl border border-border bg-surface p-1 shadow-overlay [--anchor-gap:4px] outline-none"
       >
         {groups.map((g) => (
           <div key={g.category}>
-            <div className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">{CATEGORY_LABELS[g.category]}</div>
+            <div className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-fg-subtle">{CATEGORY_LABELS[g.category]}</div>
             {g.items.map((f) => {
               const stack = fontStack(f);
               return (
                 <ListboxOption
                   key={f.family}
                   value={stack}
-                  className="group flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-gray-300 cursor-pointer data-focus:bg-surface-hover data-focus:text-white"
+                  className="group flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-fg-secondary cursor-pointer data-focus:bg-surface-hover data-focus:text-fg-strong"
                 >
                   <Check size={13} className={f.family.toLowerCase() === current ? "text-primary shrink-0" : "invisible shrink-0"} />
                   <span className="truncate" style={{ fontFamily: stack }}>
@@ -57,7 +57,7 @@ export default function FontPicker({ value, onChange }: { value: string; onChang
           </div>
         ))}
         <div
-          className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-500"
+          className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-fg-subtle"
           title={dt("reports.designer.depends_on_the_fonts_installed_where_the_report", "Depends on the fonts installed where the report is viewed or rendered")}
         >
           {dt("reports.designer.system_fonts", "System fonts")}
@@ -66,7 +66,7 @@ export default function FontPicker({ value, onChange }: { value: string; onChang
           <ListboxOption
             key={f.value}
             value={f.value}
-            className="group flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-gray-300 cursor-pointer data-focus:bg-surface-hover data-focus:text-white"
+            className="group flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-fg-secondary cursor-pointer data-focus:bg-surface-hover data-focus:text-fg-strong"
           >
             <Check size={13} className="invisible text-primary shrink-0 group-data-selected:visible" />
             <span className="truncate" style={{ fontFamily: f.value }}>

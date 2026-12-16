@@ -34,7 +34,7 @@ export function LeaderboardCard({
     if (index === 2) {
       return "bg-success/10 text-success border-success/20";
     }
-    return "bg-surface text-gray-400 border-border";
+    return "bg-surface text-fg-muted border-border";
   }
 
   const topItem = items.length > 0 ? items[0] : null;
@@ -44,7 +44,7 @@ export function LeaderboardCard({
 
   return (
     <div
-      className="bg-surface/80 border border-border rounded-2xl flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors"
+      className="bg-surface/80 border border-border rounded-2xl shadow-card flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors"
       style={{ backgroundImage: `url('${bgUrl}')`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <div className="p-5 transition-colors bg-linear-to-t from-transparent via-surface/90 to-surface">
@@ -53,7 +53,7 @@ export function LeaderboardCard({
           <div className="p-2 bg-primary/10 rounded-lg text-primary">
             <Icon size={18} />
           </div>
-          <h3 className="font-bold text-gray-100 text-sm uppercase tracking-wider truncate">{title}</h3>
+          <h3 className="font-bold text-fg-strong text-sm uppercase tracking-wider truncate">{title}</h3>
         </div>
 
         {/* List Area */}
@@ -63,7 +63,7 @@ export function LeaderboardCard({
               <Spinner size={24} className="text-primary" />
             </div>
           ) : items.length === 0 ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-fg-subtle">
               <AlertCircle size={24} className="mb-2 opacity-30" />
               <span className="text-xs font-medium">{t("empty.no_records_found", "No records found")}</span>
             </div>
@@ -87,22 +87,22 @@ export function LeaderboardCard({
                       <Link
                         href={item.navLink}
                         title={item.name}
-                        className="text text-gray-200 hover:text-accent transition-colors line-clamp-2 wrap-break-word"
+                        className="text text-fg hover:text-accent transition-colors line-clamp-2 wrap-break-word"
                       >
                         {item.name}
                       </Link>
                     ) : (
-                      <span title={item.name} className="text text-gray-200 line-clamp-2 wrap-break-word">
+                      <span title={item.name} className="text text-fg line-clamp-2 wrap-break-word">
                         {item.name}
                       </span>
                     )}
                   </div>
 
                   <div className="flex flex-col items-end shrink-0 ml-2">
-                    <span className="text font-black text-gray-200 leading-none">
+                    <span className="text font-black text-fg leading-none">
                       {duration ? formatShortDuration(item.value) || "0s" : item.value}
                     </span>
-                    <span className="text-xs uppercase tracking-wider text-gray-400 mt-1">{unit}</span>
+                    <span className="text-xs uppercase tracking-wider text-fg-muted mt-1">{unit}</span>
                   </div>
                 </div>
               ))}

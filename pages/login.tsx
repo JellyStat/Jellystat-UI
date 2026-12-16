@@ -146,14 +146,14 @@ export default function LoginPage() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
 
         {/* Login Card */}
-        <div className="w-full max-w-md p-8 sm:p-10 bg-surface/80 backdrop-blur-2xl border border-border rounded-3xl shadow-2xl shadow-black/60 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out m-4">
+        <div className="w-full max-w-md p-8 sm:p-10 bg-surface/80 backdrop-blur-2xl border border-border rounded-3xl shadow-raised relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out m-4">
           {/* Logo & Header */}
           <div className="flex flex-col items-center text-center mb-10">
             <img src="/favicon.svg" alt="" className="w-16 h-16 mb-6" />
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+            <h1 className="text-2xl sm:text-3xl font-black text-fg-strong tracking-tight mb-2">
               {t("login.welcome_back", "Welcome Back")}
             </h1>
-            <p className="text-sm text-gray-400 font-medium">
+            <p className="text-sm text-fg-muted font-medium">
               {showServerPicker
                 ? t("login.subtitle_server", "Authenticate via Jellyfin Server")
                 : t("login.subtitle_local", "Sign in to your local account")}
@@ -174,7 +174,7 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <Label htmlFor="login-username">{t("common.username", "Username")}</Label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-gray-500 group-focus-within:text-primary transition-colors">
+                <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-fg-subtle group-focus-within:text-primary transition-colors">
                   <User size={18} />
                 </div>
                 <input
@@ -186,7 +186,7 @@ export default function LoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder={t("common.username", "Username")}
-                  className={`w-full bg-background/50 border rounded-xl py-3.5 pl-11 pr-4 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all ${
+                  className={`w-full bg-background/50 border rounded-xl py-3.5 pl-11 pr-4 text-fg-strong placeholder:text-fg-subtle focus:outline-none focus:ring-1 transition-all ${
                     usernameError
                       ? "border-danger/50 focus:border-danger focus:ring-danger"
                       : "border-border focus:border-primary focus:ring-primary"
@@ -205,7 +205,7 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <Label htmlFor="login-password">{t("common.password", "Password")}</Label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-gray-500 group-focus-within:text-primary transition-colors">
+                <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-fg-subtle group-focus-within:text-primary transition-colors">
                   <Lock size={18} />
                 </div>
                 <input
@@ -217,7 +217,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t("common.password", "Password")}
-                  className={`w-full bg-background/50 border rounded-xl py-3.5 pl-11 pr-4 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all ${
+                  className={`w-full bg-background/50 border rounded-xl py-3.5 pl-11 pr-4 text-fg-strong placeholder:text-fg-subtle focus:outline-none focus:ring-1 transition-all ${
                     passwordError
                       ? "border-danger/50 focus:border-danger focus:ring-danger"
                       : "border-border focus:border-primary focus:ring-primary"
@@ -262,11 +262,11 @@ export default function LoginPage() {
                 <span className="absolute inset-0 bg-gradient-to-r from-accent to-primary rounded-xl opacity-80 group-hover:opacity-100 transition-opacity"></span>
                 <div className="relative flex items-center justify-center bg-surface hover:bg-transparent backdrop-blur-sm px-6 py-3.5 rounded-xl transition-colors">
                   {loading ? (
-                    <Spinner size={20} className="text-white" />
+                    <Spinner size={20} className="text-fg-strong group-hover:text-on-primary" />
                   ) : (
                     <>
-                      <span className="font-bold text-white tracking-wide">{t("login.submit_button", "Sign In")}</span>
-                      <ChevronRight size={18} className="text-white ml-2 group-hover:translate-x-1 transition-transform" />
+                      <span className="font-bold text-fg-strong group-hover:text-on-primary tracking-wide">{t("login.submit_button", "Sign In")}</span>
+                      <ChevronRight size={18} className="text-fg-strong group-hover:text-on-primary ml-2 group-hover:translate-x-1 transition-transform" />
                     </>
                   )}
                 </div>
@@ -279,7 +279,7 @@ export default function LoginPage() {
             <button
               onClick={toggleServerPicker}
               type="button"
-              className="text-sm font-bold text-gray-400 hover:text-white transition-colors cursor-pointer"
+              className="text-sm font-bold text-fg-muted hover:text-fg-strong transition-colors cursor-pointer"
             >
               {showServerPicker
                 ? t("login.switch_local", "Switch to Local Account Login")

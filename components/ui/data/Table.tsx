@@ -22,7 +22,7 @@ export function TableHead({ className, ...rest }: ComponentProps<'tr'>) {
     <thead>
       <tr
         className={cn(
-          'bg-background/80 border-b border-border text-xs font-bold text-gray-500 uppercase tracking-wider',
+          'bg-background/80 border-b border-border text-xs font-bold text-fg-subtle uppercase tracking-wider',
           className
         )}
         {...rest}
@@ -104,7 +104,7 @@ export function Tr({ className, ...rest }: ComponentProps<'tr'>) {
 }
 
 export function Td({ className, ...rest }: ComponentProps<'td'>) {
-  return <td className={cn('px-4 py-3 text-sm text-gray-200', className)} {...rest} />;
+  return <td className={cn('px-4 py-3 text-sm text-fg', className)} {...rest} />;
 }
 
 export type TableMessageRowProps = {
@@ -117,7 +117,7 @@ export type TableMessageRowProps = {
 export function TableMessageRow({ colSpan, loading = false, children }: TableMessageRowProps) {
   return (
     <tr>
-      <td colSpan={colSpan} className="p-8 text-center text-gray-500 text-sm font-medium">
+      <td colSpan={colSpan} className="p-8 text-center text-fg-subtle text-sm font-medium">
         {loading && <Spinner size={24} tone="primary" className="mx-auto mb-2" />}
         {children}
       </td>

@@ -6,7 +6,7 @@ const toneClass = {
   warning: 'bg-warning',
   primary: 'bg-primary',
   accent: 'bg-accent',
-  neutral: 'bg-gray-500',
+  neutral: 'bg-fg-subtle',
 } as const;
 
 export type StatusIndicatorProps = {

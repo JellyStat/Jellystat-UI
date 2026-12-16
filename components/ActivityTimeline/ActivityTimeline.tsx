@@ -118,7 +118,7 @@ export default function ActivityTimeline({ userId }: Props) {
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg border shrink-0 cursor-pointer transition-all duration-300 text-xs font-bold ${
                   active
                     ? "bg-accent/10 text-accent border-accent/20"
-                    : "bg-surface text-gray-400 border-border hover:text-white hover:border-gray-500"
+                    : "bg-surface text-fg-muted border-border hover:text-fg-strong hover:border-gray-500"
                 }`}
               >
                 {(() => {
@@ -141,8 +141,8 @@ export default function ActivityTimeline({ userId }: Props) {
       {!loading && error && (
         <div className="p-6 rounded-2xl bg-danger/10 border border-danger/20 flex flex-col items-center text-center max-w-lg mx-auto">
           <AlertCircle size={40} className="text-danger mb-3" />
-          <span className="text-xl font-bold text-white mb-2">{t("errors.error_loading_timeline", "Error loading timeline")}</span>
-          <span className="text-sm text-gray-400">{error}</span>
+          <span className="text-xl font-bold text-fg-strong mb-2">{t("errors.error_loading_timeline", "Error loading timeline")}</span>
+          <span className="text-sm text-fg-muted">{error}</span>
         </div>
       )}
 
@@ -168,7 +168,7 @@ export default function ActivityTimeline({ userId }: Props) {
             <button
               type="button"
               onClick={() => setVisible((v) => v + TIMELINE_PAGE_SIZE)}
-              className="self-center px-5 py-2 rounded-xl text-sm font-bold border border-border text-gray-300 hover:text-white hover:bg-surface-hover transition-colors"
+              className="self-center px-5 py-2 rounded-xl text-sm font-bold border border-border text-fg-secondary hover:text-fg-strong hover:bg-surface-hover transition-colors"
             >
               {t("timeline.show_more", "Show more")}
             </button>

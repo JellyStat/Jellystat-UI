@@ -14,7 +14,7 @@ export const getTaskBadge = (taskName: string, label: string) => {
             ? "bg-primary/10 text-primary-soft border-primary/20"
             : taskName === "PlaybackReportingPluginSync"
               ? "bg-info/10 text-info border-info/20"
-              : "bg-surface text-gray-300 border-border";
+              : "bg-surface text-fg-secondary border-border";
 
   return (
     <span

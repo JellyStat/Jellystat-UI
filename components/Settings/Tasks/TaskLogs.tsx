@@ -112,7 +112,7 @@ export default function TasksLogsPage() {
           {log.messages.length > 0 ? (
             <button
               onClick={() => toggleRow(log.id ?? "")}
-              className="p-1 rounded hover:bg-surface border border-transparent hover:border-border text-gray-400 hover:text-white transition-all cursor-pointer"
+              className="p-1 rounded hover:bg-surface border border-transparent hover:border-border text-fg-muted hover:text-fg-strong transition-all cursor-pointer"
             >
               {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
             </button>
@@ -134,24 +134,24 @@ export default function TasksLogsPage() {
 
         {/* Date (duration shown underneath on small screens) */}
         <td className="p-2 sm:p-4">
-          <div className="flex items-center text-xs sm:text-sm text-gray-300 font-medium">
-            <Clock size={14} className="mr-2 text-gray-500 hidden sm:block" />
+          <div className="flex items-center text-xs sm:text-sm text-fg-secondary font-medium">
+            <Clock size={14} className="mr-2 text-fg-subtle hidden sm:block" />
             {formatDateTime(log.dateCreated)}
           </div>
-          <div className="sm:hidden text-xs font-mono text-gray-500 mt-1">{log.duration.secondsToDurationString()}</div>
+          <div className="sm:hidden text-xs font-mono text-fg-subtle mt-1">{log.duration.secondsToDurationString()}</div>
         </td>
 
         {/* Duration */}
         <td className="hidden sm:table-cell p-4">
-          <div className="flex items-center text-sm text-gray-300 font-medium tabular-nums">
-            <Clock size={14} className="mr-2 text-gray-500" />
+          <div className="flex items-center text-sm text-fg-secondary font-medium tabular-nums">
+            <Clock size={14} className="mr-2 text-fg-subtle" />
             {log.duration.secondsToDurationString()}
           </div>
         </td>
 
         {/* Status */}
         <td className="p-2 sm:p-4">
-          <div className="flex items-center text-sm text-gray-300 font-medium">
+          <div className="flex items-center text-sm text-fg-secondary font-medium">
             {log.success == null ? (
               <span className="flex items-center gap-2 text-accent">
                 <CircleDashed size={14} className="shrink-0" />{" "}
@@ -178,7 +178,7 @@ export default function TasksLogsPage() {
   const renderMessages = (messages: string[]) => {
     return (
       <tr className="bg-background/80">
-        <td colSpan={6} className="p-4 pl-4 sm:pl-12 text-sm text-gray-400 sm:text-[16px] break-words">
+        <td colSpan={6} className="p-4 pl-4 sm:pl-12 text-sm text-fg-muted sm:text-[16px] break-words">
           <ul className="list-none list-inside space-y-1">
             {messages.map((msg, index) => (
               <li key={index} className="mb-4">
@@ -201,17 +201,17 @@ export default function TasksLogsPage() {
           </div>
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{t("tasks.logs_title", "Task Logs")}</h1>
+              <h1 className="text-2xl sm:text-3xl font-black text-fg-strong tracking-tight">{t("tasks.logs_title", "Task Logs")}</h1>
             </div>
-            <p className="text-sm text-gray-400 mt-1 font-medium">{t("tasks.logs_subtitle", "View Task Logs")}</p>
+            <p className="text-sm text-fg-muted mt-1 font-medium">{t("tasks.logs_subtitle", "View Task Logs")}</p>
           </div>
         </div>
       </div>
-      <div className="bg-surface border border-border rounded-2xl shadow-xl shadow-black/20 overflow-hidden flex flex-col">
+      <div className="bg-surface border border-border rounded-2xl shadow-card overflow-hidden flex flex-col">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-background/80 border-b border-border text-xs font-bold text-gray-500 uppercase tracking-wider">
+              <tr className="bg-background/80 border-b border-border text-xs font-bold text-fg-subtle uppercase tracking-wider">
                 <th className="p-2 sm:p-3 w-10 sm:w-12"></th>
                 <th className="p-2 sm:p-4 w-1/5">{t("tasks.col_task", "Task")}</th>
                 <th className="p-2 sm:p-4 w-1/5">{t("common.date", "Date")}</th>
@@ -225,12 +225,12 @@ export default function TasksLogsPage() {
                 <tr>
                   <td colSpan={6} className="p-8 text-center">
                     <Spinner size={24} className="text-primary mx-auto mb-2" />
-                    <span className="text-gray-500 text-sm font-medium">{t("common.loading", "Loading")}</span>
+                    <span className="text-fg-subtle text-sm font-medium">{t("common.loading", "Loading")}</span>
                   </td>
                 </tr>
               ) : logs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-gray-500 text-sm font-medium">
+                  <td colSpan={6} className="p-8 text-center text-fg-subtle text-sm font-medium">
                     {t("empty.no_logs_found", "No logs found.")}
                   </td>
                 </tr>
@@ -255,7 +255,7 @@ export default function TasksLogsPage() {
           loading={loading && logs.length > 0}
           summary={
             <>
-              {t("tasks.total_logs", "Total Logs:")} <span className="text-white">{totalCount}</span>
+              {t("tasks.total_logs", "Total Logs:")} <span className="text-fg-strong">{totalCount}</span>
             </>
           }
           labels={{

@@ -93,15 +93,15 @@ export default function LibraryPage() {
         {error && (
           <div className="p-6 rounded-2xl bg-danger/10 border border-danger/20 flex flex-col items-center justify-center text-center max-w-lg mx-auto mt-12">
             <AlertCircle size={40} className="text-danger mb-3" />
-            <span className="text-xl font-bold text-white mb-2">{t("errors.error_loading_user", "Error loading user")}</span>
-            <span className="text-sm text-gray-400">{error}</span>
+            <span className="text-xl font-bold text-fg-strong mb-2">{t("errors.error_loading_user", "Error loading user")}</span>
+            <span className="text-sm text-fg-muted">{error}</span>
           </div>
         )}
 
         {!loading && !error && user && (
           <div className="flex flex-col gap-6">
             {/* Header Block */}
-            <div className="bg-surface/60 backdrop-blur-xl border border-border rounded-3xl p-4 sm:p-6 shadow-xl shadow-black/20 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 relative overflow-hidden">
+            <div className="bg-surface/60 backdrop-blur-xl border border-border rounded-3xl p-4 sm:p-6 shadow-card flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 relative overflow-hidden">
               {/* Ambient Glow */}
               <div className="absolute top-[-50%] left-[-10%] w-[40%] h-[200%] bg-accent/5 blur-[80px] pointer-events-none rounded-full"></div>
 
@@ -117,13 +117,13 @@ export default function LibraryPage() {
                     }}
                   />
                 ) : (
-                  <UserIcon size={48} className="text-gray-400 group-hover:text-accent transition-colors duration-300" />
+                  <UserIcon size={48} className="text-fg-muted group-hover:text-accent transition-colors duration-300" />
                 )}
               </div>
 
               {/* Title & Tabs Container */}
               <div className="flex flex-col flex-1 w-full items-center sm:items-start">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-6 text-center sm:text-left drop-shadow-lg break-words">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-fg-strong tracking-tight mb-6 text-center sm:text-left drop-shadow-lg break-words">
                   {user.username ?? UserId}
                 </h1>
 

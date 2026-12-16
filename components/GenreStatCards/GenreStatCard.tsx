@@ -15,7 +15,7 @@ export default function GenreStatCard({ data, dataKey }: Props) {
   const CustomTooltip = ({ active, payload, label }: TooltipContentProps) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-surface/90 border border-border rounded-xl p-3 text-sm shadow-2xl shadow-black/40">
+        <div className="bg-surface/90 border border-border rounded-xl p-3 text-sm shadow-overlay">
           <p className="text-sm font-bold text-primary-soft">{label}</p>
           <p>
             {dataKey == "playDuration"

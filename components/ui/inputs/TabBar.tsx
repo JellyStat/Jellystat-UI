@@ -75,13 +75,13 @@ export default function TabBar<T extends string>({
         <span className="size-9 shrink-0 rounded-xl bg-accent text-on-accent flex items-center justify-center shadow-md shadow-accent/20">
           <CurrentIcon size={18} aria-hidden="true" />
         </span>
-        <span className="flex-1 min-w-0 truncate text-base font-bold text-white">
+        <span className="flex-1 min-w-0 truncate text-base font-bold text-fg-strong">
           {current.label}
         </span>
-        <span className="text-xs font-semibold text-gray-500 tabular-nums" aria-hidden="true">
+        <span className="text-xs font-semibold text-fg-subtle tabular-nums" aria-hidden="true">
           {index + 1} / {tabs.length}
         </span>
-        <ChevronDown size={20} className="text-gray-400 shrink-0" aria-hidden="true" />
+        <ChevronDown size={20} className="text-fg-muted shrink-0" aria-hidden="true" />
       </button>
 
       <Dialog open={open} onClose={() => setOpen(false)} className="relative z-50 sm:hidden">
@@ -89,7 +89,7 @@ export default function TabBar<T extends string>({
         <div className="fixed inset-x-0 bottom-0 flex justify-center">
           <DialogPanel
             transition
-            className="w-full max-h-[80dvh] overflow-y-auto rounded-t-3xl border-t border-border-strong bg-surface-raised px-3 pt-2.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black/40 duration-200 ease-out data-closed:translate-y-full"
+            className="w-full max-h-[80dvh] overflow-y-auto rounded-t-3xl border-t border-border-strong bg-surface-raised px-3 pt-2.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-overlay duration-200 ease-out data-closed:translate-y-full"
           >
             <div
               className="mx-auto mb-3 h-1 w-10 rounded-full bg-border-strong"
@@ -97,7 +97,7 @@ export default function TabBar<T extends string>({
             />
             <DialogTitle
               as="h2"
-              className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-gray-500"
+              className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-fg-subtle"
             >
               {label}
             </DialogTitle>
@@ -115,7 +115,7 @@ export default function TabBar<T extends string>({
                         'w-full min-h-12 flex items-center gap-3.5 px-3 rounded-xl text-left text-[15px] font-semibold cursor-pointer',
                         isActive
                           ? 'bg-accent/15 text-accent'
-                          : 'text-gray-200 hover:bg-surface-hover',
+                          : 'text-fg hover:bg-surface-hover',
                         focusRing
                       )}
                     >
@@ -156,7 +156,7 @@ export default function TabBar<T extends string>({
                   size === 'sm' ? 'px-4 py-2' : 'px-5 py-2.5',
                   isActive
                     ? 'bg-accent text-on-accent shadow-md shadow-accent/20'
-                    : 'text-gray-400 hover:text-white hover:bg-surface-hover',
+                    : 'text-fg-muted hover:text-fg-strong hover:bg-surface-hover',
                   focusRing
                 )}
               >
@@ -165,7 +165,7 @@ export default function TabBar<T extends string>({
                   aria-hidden="true"
                   className={cn(
                     'transition-colors',
-                    isActive ? 'text-on-accent' : 'text-gray-500 group-hover:text-gray-200'
+                    isActive ? 'text-on-accent' : 'text-fg-subtle group-hover:text-fg'
                   )}
                 />
                 {tab.label}

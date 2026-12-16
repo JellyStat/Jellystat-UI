@@ -127,11 +127,11 @@ export default function TaskActionsPage() {
           </div>
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-fg-strong tracking-tight">
                 {t("common.background_tasks", "Background Tasks")}
               </h1>
             </div>
-            <p className="text-sm text-gray-400 mt-1 font-medium">
+            <p className="text-sm text-fg-muted mt-1 font-medium">
               {t("tasks.background_tasks_desc", "Manage and execute scheduled system operations")}
             </p>
           </div>
@@ -139,11 +139,11 @@ export default function TaskActionsPage() {
       </div>
 
       {/* Task Table Card */}
-      <div className="bg-surface border border-border rounded-2xl shadow-xl shadow-black/20 overflow-hidden flex flex-col">
+      <div className="bg-surface border border-border rounded-2xl shadow-card overflow-hidden flex flex-col">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-background/80 border-b border-border text-xs font-bold text-gray-500 uppercase tracking-wider">
+              <tr className="bg-background/80 border-b border-border text-xs font-bold text-fg-subtle uppercase tracking-wider">
                 <th className="hidden sm:table-cell p-3 w-12"></th>
                 <th className="p-3 sm:p-4 w-1/5">{t("tasks.col_task", "Task")}</th>
                 <th className="p-3 sm:p-4 w-1/5">{t("tasks.col_interval", "Interval")}</th>
@@ -157,12 +157,12 @@ export default function TaskActionsPage() {
                 <tr>
                   <td colSpan={5} className="p-8 text-center">
                     <Spinner size={24} className="text-primary mx-auto mb-2" />
-                    <span className="text-gray-500 text-sm font-medium">{t("common.loading", "Loading")}</span>
+                    <span className="text-fg-subtle text-sm font-medium">{t("common.loading", "Loading")}</span>
                   </td>
                 </tr>
               ) : tasks.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center text-gray-500 text-sm font-medium">
+                  <td colSpan={5} className="p-8 text-center text-fg-subtle text-sm font-medium">
                     {t("empty.no_configurable_tasks_found", "No configurable tasks found.")}
                   </td>
                 </tr>
@@ -245,7 +245,7 @@ export default function TaskActionsPage() {
                       {t("tasks.queued", "Queued")}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center bg-background text-gray-500 border border-border px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">
+                    <span className="inline-flex items-center bg-background text-fg-subtle border border-border px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">
                       {t("tasks.idle", "Idle")}
                     </span>
                   );
@@ -301,7 +301,7 @@ export default function TaskActionsPage() {
                           onClick={isRunning ? stopTask : executeTask}
                           disabled={isQueued || (!isManualOnly && taskSetting.intervalMinutes <= 0)}
                           title={t("tasks.run_now", "Run {{taskName}} Now", { taskName: taskSetting.task })}
-                          className={`p-2 rounded-lg bg-background hover:bg-success/20 text-gray-400 ${isRunning ? "hover:text-danger hover:border-danger/50" : "hover:text-success hover:border-success/50"} border border-border transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-background disabled:hover:border-border disabled:hover:text-gray-400 ml-auto flex cursor-pointer`}
+                          className={`p-2 rounded-lg bg-background hover:bg-success/20 text-fg-muted ${isRunning ? "hover:text-danger hover:border-danger/50" : "hover:text-success hover:border-success/50"} border border-border transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-background disabled:hover:border-border disabled:hover:text-fg-muted ml-auto flex cursor-pointer`}
                         >
                           {isRunning ? (
                             <Square size={16} className="opacity-100 text-danger" />

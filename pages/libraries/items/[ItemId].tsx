@@ -151,18 +151,18 @@ export default function ItemPage() {
         {error && (
           <div className="p-6 rounded-2xl bg-danger/10 border border-danger/20 flex flex-col items-center justify-center text-center max-w-lg mx-auto mt-12">
             <AlertCircle size={40} className="text-danger mb-3" />
-            <span className="text-xl font-bold text-white mb-2">{t("errors.error_loading_item", "Error loading item")}</span>
-            <span className="text-sm text-gray-400">{error}</span>
+            <span className="text-xl font-bold text-fg-strong mb-2">{t("errors.error_loading_item", "Error loading item")}</span>
+            <span className="text-sm text-fg-muted">{error}</span>
           </div>
         )}
 
         {!loading && !error && item && (
           <div className="flex flex-col gap-8">
             {/* Header Backdrop Card */}
-            <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/40 border border-border/50 bg-surface">
+            <div className="relative w-full rounded-3xl overflow-hidden shadow-card border border-border/50 bg-surface">
               {/* CSS Background Image */}
               <div
-                className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-screen"
+                className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-screen light:mix-blend-multiply"
                 style={{ backgroundImage: `url('${backgroundImage}')` }}
               />
 
@@ -196,7 +196,7 @@ export default function ItemPage() {
                   </button>
 
                   <div className="flex items-start justify-between md:justify-start gap-4 mb-2 w-full">
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight drop-shadow-lg break-words">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-fg-strong tracking-tight drop-shadow-lg break-words">
                       {parentId ? (
                         <Link href={`/libraries/items/${parentId}`} className="hover:text-accent transition-colors">
                           {title}
@@ -211,7 +211,7 @@ export default function ItemPage() {
                         href={`${externalURLBase}/web/index.html#/details?id=${item.id}&serverId=${item.serverId}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 sm:mt-2 shrink-0 p-2 bg-surface/50 hover:bg-accent text-gray-300 hover:text-black border border-border hover:border-accent rounded-xl transition-all shadow-inner"
+                        className="mt-1 sm:mt-2 shrink-0 p-2 bg-surface/50 hover:bg-accent text-fg-secondary hover:text-black border border-border hover:border-accent rounded-xl transition-all shadow-inner"
                         title={t("item.open_in_server", "Open in Media Server")}
                       >
                         <ExternalLink size={20} />
@@ -220,7 +220,7 @@ export default function ItemPage() {
                   </div>
 
                   {isValidParent && (
-                    <div className="flex flex-wrap items-center gap-2 text-lg font-bold text-gray-300 mb-4 drop-shadow">
+                    <div className="flex flex-wrap items-center gap-2 text-lg font-bold text-fg-secondary mb-4 drop-shadow">
                       {parentIndexUnit && (
                         <Link href={`/libraries/items/${item.parentId}`} className="hover:text-primary-soft transition-colors">
                           {parentIndexUnit} {item.parentIndex}
@@ -231,30 +231,30 @@ export default function ItemPage() {
                           {indexUnit} {item.index}
                         </span>
                       )}
-                      {(parentIndexUnit || indexUnit) && subtitle && <span className="text-gray-500 mx-1">•</span>}
-                      {subtitle && <span className="text-gray-400 font-medium">{subtitle}</span>}
+                      {(parentIndexUnit || indexUnit) && subtitle && <span className="text-fg-subtle mx-1">•</span>}
+                      {subtitle && <span className="text-fg-muted font-medium">{subtitle}</span>}
                     </div>
                   )}
 
                   <div className="flex flex-col gap-1.5 mt-2 w-full min-w-0">
                     {item.path && (
-                      <p className="text-xs font-mono text-gray-500 truncate max-w-2xl" title={item.path}>
-                        <span className="font-bold text-gray-400 mr-2">{t("item.file_path", "File Path:")}</span>
+                      <p className="text-xs font-mono text-fg-subtle truncate max-w-2xl" title={item.path}>
+                        <span className="font-bold text-fg-muted mr-2">{t("item.file_path", "File Path:")}</span>
                         {item.path}
                       </p>
                     )}
 
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-1 mt-1">
                       {item.duration != undefined && (
-                        <p className="text-xs font-mono text-gray-400">
+                        <p className="text-xs font-mono text-fg-muted">
                           <span className="font-bold mr-2 uppercase tracking-wider">{t("item.runtime", "Runtime:")}</span>
-                          <span className="text-gray-200">{item.duration.ticksToDurationString?.() || "-"}</span>
+                          <span className="text-fg">{item.duration.ticksToDurationString?.() || "-"}</span>
                         </p>
                       )}
                       {item.size != undefined && (
-                        <p className="text-xs font-mono text-gray-400">
+                        <p className="text-xs font-mono text-fg-muted">
                           <span className="font-bold mr-2 uppercase tracking-wider">{t("item.size", "Size:")}</span>
-                          <span className="text-gray-200">{item.size.formatBytes?.() || "-"}</span>
+                          <span className="text-fg">{item.size.formatBytes?.() || "-"}</span>
                         </p>
                       )}
                     </div>

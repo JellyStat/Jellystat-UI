@@ -19,7 +19,7 @@ export default function NotFound({ title, message, enableGoBack = true }: NotFou
 
   return (
     <div className="flex items-center justify-center w-full h-full min-h-[300px] p-4 animate-in fade-in duration-500">
-      <div className="bg-surface/60 backdrop-blur-xl border border-border rounded-3xl shadow-xl shadow-black/20 max-w-2xl w-full flex flex-col sm:flex-row items-center sm:items-stretch overflow-hidden group">
+      <div className="bg-surface/60 backdrop-blur-xl border border-border rounded-3xl shadow-card max-w-2xl w-full flex flex-col sm:flex-row items-center sm:items-stretch overflow-hidden group">
         {/* Left Icon Section */}
         <div className="bg-background/50 p-8 sm:p-10 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-border shrink-0 relative overflow-hidden">
           {/* Subtle glow behind the icon */}
@@ -32,9 +32,9 @@ export default function NotFound({ title, message, enableGoBack = true }: NotFou
 
         {/* Right Content Section */}
         <div className="p-8 sm:p-10 flex flex-col justify-center flex-1 text-center sm:text-left relative z-10">
-          <h3 className="text-2xl font-bold text-white tracking-tight mb-2">{displayTitle}</h3>
+          <h3 className="text-2xl font-bold text-fg-strong tracking-tight mb-2">{displayTitle}</h3>
 
-          <p className="text-gray-400 text-sm mb-8 leading-relaxed max-w-sm mx-auto sm:mx-0">{displayMessage}</p>
+          <p className="text-fg-muted text-sm mb-8 leading-relaxed max-w-sm mx-auto sm:mx-0">{displayMessage}</p>
 
           {enableGoBack && (
             <Button variant="outline" onClick={() => router.back()} className="sm:self-start">

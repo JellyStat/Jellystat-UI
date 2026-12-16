@@ -99,7 +99,7 @@ const DEVICE_RULES = [
   { regex: /(fire(\s)?tv|amazon|kindle)/i, icon: SvgAndroid, color: "text-warning" },
 
   // Primary OS Ecosystems
-  { regex: /(apple|mac(os)?|imac|macbook|ios|ipad|iphone|tvos|infuse|swiftfin)/i, icon: SvgApple, color: "text-gray-200" },
+  { regex: /(apple|mac(os)?|imac|macbook|ios|ipad|iphone|tvos|infuse|swiftfin)/i, icon: SvgApple, color: "text-fg" },
   { regex: /(android|shield|findroid|symfonium)/i, icon: SvgAndroid, color: "text-success" },
   { regex: /(windows|win10|win11)/i, icon: SvgWindows, color: "text-info" },
   { regex: /(linux|ubuntu|debian|arch|mint|fedora|centos|manjaro)/i, icon: SvgLinux, color: "text-warning" },
@@ -107,8 +107,8 @@ const DEVICE_RULES = [
   // Generic Form Factors (Fallbacks)
   { regex: /(web|browser)/i, icon: Globe, color: "text-primary" },
   { regex: /(tv|bravia|vizio|hisense|tcl|smarttv|lg|webos|samsung|tizen)/i, icon: Tv, color: "text-accent" },
-  { regex: /(tablet)/i, icon: Tablet, color: "text-gray-300" },
-  { regex: /(mobile|phone)/i, icon: Smartphone, color: "text-gray-300" },
+  { regex: /(tablet)/i, icon: Tablet, color: "text-fg-secondary" },
+  { regex: /(mobile|phone)/i, icon: Smartphone, color: "text-fg-secondary" },
 ];
 
 export default function DeviceIcon({ client, deviceName, deviceIconUrl, className = "w-10 h-10" }: DeviceIconProps) {
@@ -125,5 +125,5 @@ export default function DeviceIcon({ client, deviceName, deviceIconUrl, classNam
   }
 
   // Final Fallback for entirely unknown devices
-  return <Monitor className={`text-gray-400 ${className}`} />;
+  return <Monitor className={`text-fg-muted ${className}`} />;
 }

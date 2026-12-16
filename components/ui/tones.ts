@@ -7,7 +7,7 @@ export const tintClass = {
   danger: 'bg-danger/10 border-danger/20 text-danger',
   warning: 'bg-warning/10 border-warning/20 text-warning',
   info: 'bg-info/10 border-info/20 text-info',
-  neutral: 'bg-surface-raised border-border text-gray-400',
+  neutral: 'bg-surface-raised border-border text-fg-muted',
 } as const;
 
 export type Tone = keyof typeof tintClass;

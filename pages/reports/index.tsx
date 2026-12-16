@@ -138,7 +138,7 @@ export default function ReportsPage() {
             isAdmin && (
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={() => importRef.current?.click()}>
-                <Upload size={16} className="text-gray-400" /> {t("reports.import", "Import")}
+                <Upload size={16} className="text-fg-muted" /> {t("reports.import", "Import")}
               </Button>
               <Link
                 href={{ pathname: "/reports/designer", query: { template: "activity" } }}
@@ -176,7 +176,7 @@ export default function ReportsPage() {
           {error && !loading && (
             <div className="p-4 flex items-center gap-3 border-b border-border/50">
               <AlertCircle size={18} className="text-danger shrink-0" />
-              <span className="text-sm text-gray-400">{error}</span>
+              <span className="text-sm text-fg-muted">{error}</span>
             </div>
           )}
           {!loading && !error && reports.length === 0 && (
@@ -194,9 +194,9 @@ export default function ReportsPage() {
                 className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-hover transition-colors"
               >
                 <Link href={{ pathname: "/reports/view", query: { id: r.id } }} className="min-w-0 space-y-1 flex-1">
-                  <h3 className="font-bold text-white truncate">{r.name}</h3>
-                  {r.description && <p className="text-sm text-gray-400 line-clamp-2">{r.description}</p>}
-                  <div className="text-xs text-gray-500 flex flex-wrap gap-x-4">
+                  <h3 className="font-bold text-fg-strong truncate">{r.name}</h3>
+                  {r.description && <p className="text-sm text-fg-muted line-clamp-2">{r.description}</p>}
+                  <div className="text-xs text-fg-subtle flex flex-wrap gap-x-4">
                     <span>
                       {t("reports.updated", "Updated")} {formatDateTime(r.updatedAt)}
                       {r.updatedBy ? ` · ${r.updatedBy}` : ""}

@@ -58,7 +58,7 @@ const ChartTooltip = ({ active, payload }: any) => {
   }
 
   return (
-    <div className="bg-surface border border-border p-4 rounded-xl shadow-2xl shadow-black/40 min-w-[180px] space-y-2.5">
+    <div className="bg-surface border border-border p-4 rounded-xl shadow-overlay min-w-[180px] space-y-2.5">
       {payload.map((entry: any, index: number) => {
         if (entry.value === 0) {
           return null; // Don't show empty stats in the tooltip
@@ -70,9 +70,9 @@ const ChartTooltip = ({ active, payload }: any) => {
                 className="w-3 h-3 rounded-full"
                 style={{ backgroundColor: entry.payload.fill }}
               />
-              <span className="text-gray-400">{entry.name}</span>
+              <span className="text-fg-muted">{entry.name}</span>
             </div>
-            <span className="text-white font-mono font-bold tracking-tight">{entry.value}</span>
+            <span className="text-fg-strong font-mono font-bold tracking-tight">{entry.value}</span>
           </div>
         );
       })}
@@ -97,11 +97,11 @@ const ChartLegend = ({ items }: { items: (PieChartDatum & { fill: string })[] })
       {items.map((entry, index) => (
         <div
           key={`item-${index}`}
-          className="flex items-center gap-2 text-xs font-bold text-gray-200 uppercase cursor-default transition-colors hover:text-white"
+          className="flex items-center gap-2 text-xs font-bold text-fg uppercase cursor-default transition-colors hover:text-fg-strong"
         >
           <span className="w-3 h-3 rounded-full" style={{ backgroundColor: entry.fill }} />
           {entry.name}
-          <span className="text-gray-400">
+          <span className="text-fg-muted">
             ({formatShare(entry.count || 0, totalCount)})
           </span>
         </div>

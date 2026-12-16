@@ -5,13 +5,13 @@ import { focusRing } from '../tones';
 const variantClass = {
   // Toolbar / inline icon: no chrome until hover.
   plain:
-    'p-1.5 border-transparent text-gray-400 hover:text-white hover:bg-surface-hover hover:border-border',
+    'p-1.5 border-transparent text-fg-muted hover:text-fg-strong hover:bg-surface-hover hover:border-border',
   // Row action in tables and lists: always-visible border, accent on hover.
   bordered:
-    'p-2 bg-background border-border text-gray-400 hover:text-accent hover:border-accent/50 hover:bg-accent/20',
+    'p-2 bg-background border-border text-fg-muted hover:text-accent hover:border-accent/50 hover:bg-accent/20',
   // Destructive row action.
   danger:
-    'p-2 bg-background border-border text-gray-400 hover:text-danger hover:border-danger/50 hover:bg-danger/20',
+    'p-2 bg-background border-border text-fg-muted hover:text-danger hover:border-danger/50 hover:bg-danger/20',
 } as const;
 
 export type IconButtonVariant = keyof typeof variantClass;

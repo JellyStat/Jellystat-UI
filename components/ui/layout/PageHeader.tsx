@@ -35,8 +35,8 @@ export default function PageHeader({
           </IconChip>
         )}
         <div className="min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{title}</h1>
-          {description && <p className="text-sm text-gray-400 mt-1 font-medium">{description}</p>}
+          <h1 className="text-2xl sm:text-3xl font-black text-fg-strong tracking-tight">{title}</h1>
+          {description && <p className="text-sm text-fg-muted mt-1 font-medium">{description}</p>}
         </div>
       </div>
       {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}

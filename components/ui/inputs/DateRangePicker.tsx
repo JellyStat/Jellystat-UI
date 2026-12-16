@@ -38,7 +38,7 @@ export default function DateRangePicker({ value, onChange, ref }: DateRangePicke
   return (
     <div
       ref={ref}
-      className="p-4 border border-border rounded-2xl max-w-sm bg-surface shadow-2xl shadow-black/40"
+      className="p-4 border border-border rounded-2xl max-w-sm bg-surface shadow-overlay"
     >
       <DayPicker
         mode="range"

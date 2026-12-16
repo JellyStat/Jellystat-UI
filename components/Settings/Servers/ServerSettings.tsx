@@ -136,7 +136,7 @@ export default function ServerSettingsPage() {
           {error && !loading && (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 p-6 text-center">
               <AlertCircle size={32} className="text-danger" />
-              <span className="text-sm text-gray-400">{error}</span>
+              <span className="text-sm text-fg-muted">{error}</span>
             </div>
           )}
 
@@ -150,16 +150,16 @@ export default function ServerSettingsPage() {
                   className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-hover transition-colors"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-bold text-white flex items-center gap-2">
+                    <h3 className="font-bold text-fg-strong flex items-center gap-2">
                       {server.name}
                       <Badge tone="accent">{server.type || "Jellyfin"}</Badge>
                       {server.allowRemoteAuth ? (
                         <ShieldCheck size={18} className="text-success" aria-label={t("settings.remote_auth_on_short", "Remote auth on")} />
                       ) : (
-                        <ShieldClose size={18} className="text-gray-500" aria-label={t("settings.remote_auth_off_short", "Remote auth off")} />
+                        <ShieldClose size={18} className="text-fg-subtle" aria-label={t("settings.remote_auth_off_short", "Remote auth off")} />
                       )}
                     </h3>
-                    <div className="flex items-center flex-wrap gap-4 mt-2 text-xs text-gray-400 font-mono">
+                    <div className="flex items-center flex-wrap gap-4 mt-2 text-xs text-fg-muted font-mono">
                       <a
                         href={server.url}
                         target="_blank"

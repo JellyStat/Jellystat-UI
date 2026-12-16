@@ -44,7 +44,7 @@ export default function ActivityInfoDialog({ activity, onClose, onStreamInfo }: 
               </IconButton>
             </div>
 
-            <dl className="px-4 sm:px-6 py-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2.5 text-sm text-gray-200 [&_dt]:text-gray-500 [&_dd]:wrap-anywhere">
+            <dl className="px-4 sm:px-6 py-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2.5 text-sm text-fg [&_dt]:text-fg-subtle [&_dd]:wrap-anywhere">
               <dt>{t("common.title", "Title")}</dt>
               <dd className="font-bold">{activity.name || "-"}</dd>
               {activity.seriesName && (

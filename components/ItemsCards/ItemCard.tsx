@@ -59,7 +59,7 @@ export default function ItemCard({ item, width = 160, height = 240, showSize = f
 
   return (
     <div
-      className="bg-surface/60 backdrop-blur-md border border-border rounded-2xl overflow-hidden flex flex-col h-full group transition-all duration-300 hover:border-primary/50 shadow-lg hover:shadow-primary/10"
+      className="bg-surface/60 backdrop-blur-md border border-border rounded-2xl overflow-hidden flex flex-col h-full group transition-all duration-300 hover:border-primary/50 shadow-card hover:shadow-raised"
       style={{ width }}
     >
       {/* Image Container */}
@@ -87,7 +87,7 @@ export default function ItemCard({ item, width = 160, height = 240, showSize = f
             title={t("common.size", "Size")}
           >
             <HardDrive size={10} className="text-primary" />
-            <span className="text-xs font-bold tabular-nums tracking-wide text-gray-100">{sizeLabel}</span>
+            <span className="text-xs font-bold tabular-nums tracking-wide text-on-media">{sizeLabel}</span>
           </div>
         )}
       </div>
@@ -97,7 +97,7 @@ export default function ItemCard({ item, width = 160, height = 240, showSize = f
         <span className="text-xs font-bold uppercase tracking-wider text-accent mb-1 truncate">{formattedDate}</span>
 
         <h4
-          className="text-sm font-bold text-gray-200 leading-tight line-clamp-2 hover:text-primary-soft transition-colors cursor-pointer"
+          className="text-sm font-bold text-fg leading-tight line-clamp-2 hover:text-primary-soft transition-colors cursor-pointer"
           onClick={() => router.push(`/libraries/items/${encodeURIComponent(item.parent?.id ?? item.id ?? "")}`)}
         >
           {title}
@@ -105,14 +105,14 @@ export default function ItemCard({ item, width = 160, height = 240, showSize = f
 
         {isValidParent && (
           <p
-            className="text-xs text-gray-300 line-clamp-1 cursor-pointer hover:text-primary-soft transition-colors"
+            className="text-xs text-fg-secondary line-clamp-1 cursor-pointer hover:text-primary-soft transition-colors"
             onClick={() => router.push(`/libraries/items/${encodeURIComponent(item.id ?? "")}`)}
           >
             {item.name}
           </p>
         )}
-        {isValidParent && <p className="text-xs text-gray-400 tracking-wider uppercase mt-auto pt-1">{indexString}</p>}
-        {hasGroupedItems && <p className="text-xs text-gray-400 tracking-wider uppercase mt-auto pt-1">{episodesLabel}</p>}
+        {isValidParent && <p className="text-xs text-fg-muted tracking-wider uppercase mt-auto pt-1">{indexString}</p>}
+        {hasGroupedItems && <p className="text-xs text-fg-muted tracking-wider uppercase mt-auto pt-1">{episodesLabel}</p>}
       </div>
     </div>
   );

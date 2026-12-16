@@ -10,7 +10,7 @@ export default function LanguageSwitcher() {
 
   return (
     <div className="flex items-center gap-2">
-      <Globe size={16} className="text-gray-400" />
+      <Globe size={16} className="text-fg-muted" />
       <Select
         data={LANGUAGES.map((lang) => ({ value: lang.code }))}
         value={currentLang}

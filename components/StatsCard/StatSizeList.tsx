@@ -23,7 +23,7 @@ export default function StatSizeListCard({ data, colors = chartSeries }: Props) 
           <div key={`${stat.name ?? "stat"}-${index}`} className="space-y-2">
             <div className="flex items-center justify-between gap-3">
               <span className="truncate uppercase text-xs font-bold">{stat.name ?? "Unknown"}</span>
-              <div className="flex shrink-0 items-center gap-3 text-xs text-gray-400 tabular-nums">
+              <div className="flex shrink-0 items-center gap-3 text-xs text-fg-muted tabular-nums">
                 <span className="inline-flex items-center gap-1">
                   <Film className="h-3.5 w-3.5" aria-hidden="true" />
                   {(stat.count ?? 0).toLocaleString()}

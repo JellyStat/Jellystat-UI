@@ -106,7 +106,7 @@ export default function CreateApiKeyModal({ servers, onClose, onCreated }: Props
         </Alert>
 
         <div className="flex items-stretch gap-2">
-          <code className="flex-1 min-w-0 break-all bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-gray-200 select-all shadow-inner">
+          <code className="flex-1 min-w-0 break-all bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-fg select-all shadow-inner">
             {created.key}
           </code>
           <Button variant="secondary" onClick={copyKey}>
@@ -115,7 +115,7 @@ export default function CreateApiKeyModal({ servers, onClose, onCreated }: Props
           </Button>
         </div>
 
-        <p className="mt-4 text-xs text-gray-500">
+        <p className="mt-4 text-xs text-fg-subtle">
           {t("settings.api_key_usage", "Send it in the x-api-token header with each request.")}
         </p>
 
@@ -182,11 +182,11 @@ export default function CreateApiKeyModal({ servers, onClose, onCreated }: Props
                     active ? "border-primary bg-primary/10" : "border-border bg-background hover:border-gray-500",
                   )}
                 >
-                  <div className="flex items-center gap-2 font-bold text-sm text-white">
-                    <Icon size={16} className={active ? "text-primary" : "text-gray-500"} />
+                  <div className="flex items-center gap-2 font-bold text-sm text-fg-strong">
+                    <Icon size={16} className={active ? "text-primary" : "text-fg-subtle"} />
                     {opt.title}
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">{opt.desc}</p>
+                  <p className="text-xs text-fg-subtle mt-1">{opt.desc}</p>
                 </button>
               );
             })}

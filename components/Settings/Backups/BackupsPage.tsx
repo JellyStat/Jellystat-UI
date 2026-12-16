@@ -235,14 +235,14 @@ export default function BackupsPage() {
         {loading && backups.length === 0 && (
           <div className="absolute inset-0 z-20 bg-surface/50 backdrop-blur-sm flex flex-col items-center justify-center gap-3 animate-in fade-in">
             <Spinner size={40} tone="primary" />
-            <span className="text-sm font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+            <span className="text-sm font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
         )}
         {/* Later loads keep the current rows visible. */}
         {loading && backups.length > 0 && (
-          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-lg shadow-black/40">
+          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-overlay">
             <Spinner size={14} className="text-primary" />
-            <span className="text-xs font-bold text-gray-300">{t("common.loading", "Loading")}</span>
+            <span className="text-xs font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
         )}
 
@@ -250,7 +250,7 @@ export default function BackupsPage() {
           <div className="absolute inset-0 z-20 bg-surface/90 backdrop-blur-md flex flex-col items-center justify-center gap-1 p-6 animate-in fade-in">
             <AlertCircle size={40} className="text-danger mb-2" />
             <span className="text-lg font-bold text-danger">{t("errors.failed_to_load_backups", "Failed to load backups.")}</span>
-            <span className="text-sm text-gray-400 text-center max-w-md">{error}</span>
+            <span className="text-sm text-fg-muted text-center max-w-md">{error}</span>
           </div>
         )}
 
@@ -261,8 +261,8 @@ export default function BackupsPage() {
             : backups.map((backup) => (
                 <div key={backup.fileName} className="p-4 flex flex-col gap-3">
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-gray-200 break-all">{backup.fileName}</div>
-                    <div className="text-xs text-gray-500 mt-1">
+                    <div className="text-sm font-bold text-fg break-all">{backup.fileName}</div>
+                    <div className="text-xs text-fg-subtle mt-1">
                       {formatBackupDate(backup)} &middot; {backup.size.formatBytes()}
                     </div>
                   </div>

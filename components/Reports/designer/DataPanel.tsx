@@ -83,7 +83,7 @@ function LookupSettings({
         </Field>
       </div>
       <Toggle label={dt("reports.designer.allow_several_choices", "Allow several choices")} checked={!!lookup.multiple} onChange={(v) => onChange({ ...lookup, multiple: v }, "multiple")} />
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-fg-subtle">
         {usedBy === 0
           ? dt(
               "reports.designer.parameter_not_used",
@@ -147,7 +147,7 @@ export default function DataPanel({ data }: { data: Record<string, ReportDataRes
           <button
             type="button"
             title={dt("reports.designer.add_data_source", "Add data source")}
-            className="p-1 text-gray-400 hover:text-white cursor-pointer"
+            className="p-1 text-fg-muted hover:text-fg-strong cursor-pointer"
             onClick={() => setEditing(newDataSource(dt("reports.designer.data_source_n", "Data source {{n}}", { n: definition.dataSources.length + 1 }), caps?.datasets[0]?.key ?? "activity"))}
           >
             <Plus size={14} />
@@ -155,7 +155,7 @@ export default function DataPanel({ data }: { data: Record<string, ReportDataRes
         }
       >
         {definition.dataSources.length === 0 && (
-          <p className="text-xs text-gray-500">{dt("reports.designer.add_a_data_source_then_bind_tables_charts_and_me", "Add a data source, then bind tables, charts and metrics to it.")}</p>
+          <p className="text-xs text-fg-subtle">{dt("reports.designer.add_a_data_source_then_bind_tables_charts_and_me", "Add a data source, then bind tables, charts and metrics to it.")}</p>
         )}
         {definition.dataSources.map((ds) => {
           const result = data[ds.id];
@@ -168,18 +168,18 @@ export default function DataPanel({ data }: { data: Record<string, ReportDataRes
                 <Database size={14} className="text-accent shrink-0" />
                 <button
                   type="button"
-                  className="flex-1 min-w-0 text-left text-xs font-bold text-gray-200 truncate cursor-pointer hover:text-white"
+                  className="flex-1 min-w-0 text-left text-xs font-bold text-fg truncate cursor-pointer hover:text-fg-strong"
                   onClick={() => setEditing(ds)}
                 >
                   {ds.name}
                 </button>
-                <button type="button" title={dt("common.edit", "Edit")} className="p-0.5 text-gray-500 hover:text-white cursor-pointer" onClick={() => setEditing(ds)}>
+                <button type="button" title={dt("common.edit", "Edit")} className="p-0.5 text-fg-subtle hover:text-fg-strong cursor-pointer" onClick={() => setEditing(ds)}>
                   <Pencil size={12} />
                 </button>
                 <button
                   type="button"
                   title={dt("common.duplicate", "Duplicate")}
-                  className="p-0.5 text-gray-500 hover:text-white cursor-pointer"
+                  className="p-0.5 text-fg-subtle hover:text-fg-strong cursor-pointer"
                   onClick={() =>
                     change((doc) => {
                       doc.definition.dataSources.push({
@@ -195,13 +195,13 @@ export default function DataPanel({ data }: { data: Record<string, ReportDataRes
                 <button
                   type="button"
                   title={dt("common.delete", "Delete")}
-                  className="p-0.5 text-gray-500 hover:text-danger cursor-pointer"
+                  className="p-0.5 text-fg-subtle hover:text-danger cursor-pointer"
                   onClick={() => removeSource(ds.id)}
                 >
                   <Trash2 size={12} />
                 </button>
               </div>
-              <div className="mt-1 flex items-center gap-2 text-xs text-gray-500">
+              <div className="mt-1 flex items-center gap-2 text-xs text-fg-subtle">
                 <span>{label}</span>
                 {result?.error ? (
                   <span className="flex items-center gap-1 text-danger truncate" title={result.error}>
@@ -225,7 +225,7 @@ export default function DataPanel({ data }: { data: Record<string, ReportDataRes
           <button
             type="button"
             title={dt("reports.designer.add_parameter", "Add parameter")}
-            className="p-1 text-gray-400 hover:text-white cursor-pointer"
+            className="p-1 text-fg-muted hover:text-fg-strong cursor-pointer"
             onClick={() =>
               change((doc) => {
                 doc.definition.parameters.push({
@@ -241,18 +241,18 @@ export default function DataPanel({ data }: { data: Record<string, ReportDataRes
           </button>
         }
       >
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-fg-subtle">
           Use in filters (pick @name as the value) and text as {"{{param.name}}"}. Viewers and schedules can change them.
         </p>
         {definition.parameters.map((p, i) => (
           <div key={i} className="rounded-lg border border-border bg-background p-2.5 space-y-2">
             <div className="flex items-center gap-2">
               <Variable size={14} className="text-warning shrink-0" />
-              <span className="flex-1 text-xs font-bold text-gray-200 truncate">@{p.name}</span>
+              <span className="flex-1 text-xs font-bold text-fg truncate">@{p.name}</span>
               <button
                 type="button"
                 title={dt("common.delete", "Delete")}
-                className="p-0.5 text-gray-500 hover:text-danger cursor-pointer"
+                className="p-0.5 text-fg-subtle hover:text-danger cursor-pointer"
                 onClick={() =>
                   change((doc) => {
                     doc.definition.parameters.splice(i, 1);

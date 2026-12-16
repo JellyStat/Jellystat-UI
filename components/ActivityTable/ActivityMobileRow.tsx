@@ -115,18 +115,18 @@ export function ActivityMobileRow({
       )}
 
       <span className="min-w-0 grid gap-y-0.5">
-        <span className="truncate text-sm font-bold text-gray-200">{title}</span>
-        <span className="truncate text-gray-400">{subtitle ?? typeLabel}</span>
-        <span className="truncate text-gray-500">
+        <span className="truncate text-sm font-bold text-fg">{title}</span>
+        <span className="truncate text-fg-muted">{subtitle ?? typeLabel}</span>
+        <span className="truncate text-fg-subtle">
           <span className="font-bold text-primary-soft">{activity.userName}</span>
           {activity.client && ` · ${activity.client}`}
         </span>
       </span>
 
       <span className="min-w-0 grid gap-y-0.5 text-right tabular-nums">
-        <span className="truncate text-sm font-bold text-gray-200">{duration(activity.playDuration)}</span>
-        <span className="truncate text-gray-400">{shortDate(activity.dateCreated)}</span>
-        <span className="min-w-0 flex items-center justify-end gap-1 text-gray-500">
+        <span className="truncate text-sm font-bold text-fg">{duration(activity.playDuration)}</span>
+        <span className="truncate text-fg-muted">{shortDate(activity.dateCreated)}</span>
+        <span className="min-w-0 flex items-center justify-end gap-1 text-fg-subtle">
           <span className="truncate">{playsLabel}</span>
           {!selecting && (
             <ChevronDown
@@ -144,9 +144,9 @@ export function ActivityMobileRow({
     const playKind = getStreamKind(play);
     return (
       <>
-        <span className="truncate text-gray-400">{shortDate(play.dateCreated)}</span>
+        <span className="truncate text-fg-muted">{shortDate(play.dateCreated)}</span>
         <span className={cn("truncate font-bold", toneClass(playKind))}>{chipLabel[playKind]}</span>
-        <span className="truncate text-right text-gray-200">{duration(play.playDuration)}</span>
+        <span className="truncate text-right text-fg">{duration(play.playDuration)}</span>
       </>
     );
   };
@@ -185,7 +185,7 @@ export function ActivityMobileRow({
 
       {open && (
         <div className="p-3.5 flex flex-col gap-3.5 bg-background/60 border-t border-border text-xs">
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-gray-200 [&_dt]:text-gray-500 [&_dd]:wrap-anywhere">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-fg [&_dt]:text-fg-subtle [&_dd]:wrap-anywhere">
             <dt>{t("common.title", "Title")}</dt>
             <dd>{subtitle ? `${title} · ${subtitle}` : title}</dd>
             <dt>{t("common.user", "User")}</dt>
@@ -225,7 +225,7 @@ export function ActivityMobileRow({
 
           {group && (
             <div className="tabular-nums">
-              <div className="pb-2 grid grid-cols-[6rem_minmax(0,1fr)_7rem] gap-x-3 font-bold text-gray-500">
+              <div className="pb-2 grid grid-cols-[6rem_minmax(0,1fr)_7rem] gap-x-3 font-bold text-fg-subtle">
                 <span className="truncate">{playsLabel}</span>
                 <span className="truncate">{transcode}</span>
                 <span className="truncate text-right">{t("activity.total_playback", "Total Playback")}</span>

@@ -36,7 +36,7 @@ export default function LibraryOverviewCard({ library }: LibraryOverviewCardProp
     <Link
       href={`/libraries/${library.id}`}
       className={cn(
-        "relative flex items-center p-4 bg-surface/50 border border-border rounded-2xl transition-all duration-300 group hover:-translate-y-0.5 shadow-md shadow-black/20 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary",
+        "relative flex items-center p-4 bg-surface/50 border border-border rounded-2xl transition-all duration-300 group hover:-translate-y-0.5 shadow-card focus:outline-none focus-visible:ring-1 focus-visible:ring-primary",
         hover.border,
       )}
     >
@@ -45,8 +45,8 @@ export default function LibraryOverviewCard({ library }: LibraryOverviewCardProp
       </IconChip>
 
       <div className="flex flex-col flex-1 min-w-0">
-        <h3 className="text-sm font-bold text-gray-100 truncate group-hover:text-white transition-colors">{library.name}</h3>
-        <span className="text-xs font-bold uppercase tracking-widest text-gray-500 mt-0.5">
+        <h3 className="text-sm font-bold text-fg-strong truncate group-hover:text-fg-strong transition-colors">{library.name}</h3>
+        <span className="text-xs font-bold uppercase tracking-widest text-fg-subtle mt-0.5">
           {library.type || t("libraries.mixed_content", "Mixed Content")}
         </span>
       </div>

@@ -221,7 +221,7 @@ export default function LibrarySizeTrendsCard({ libraryId }: Props) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-3">
           <HardDrive size={28} className="text-primary shrink-0" />
-          <h2 className="text-xl sm:text-xl font-bold text-white tracking-tight">
+          <h2 className="text-xl sm:text-xl font-bold text-fg-strong tracking-tight">
             {t("stats.library_size_trends", "Library Size Trends")}
           </h2>
         </div>
@@ -230,15 +230,15 @@ export default function LibrarySizeTrendsCard({ libraryId }: Props) {
             <PopoverButton
               disabled={loading}
               className={cn(
-                "relative w-full flex items-center bg-surface/80 backdrop-blur-md border border-border rounded-xl py-2.5 pl-10 pr-10 text-sm font-bold text-gray-200 shadow-sm transition-all cursor-pointer hover:border-border-strong data-open:border-primary disabled:opacity-50 disabled:cursor-not-allowed",
+                "relative w-full flex items-center bg-surface/80 backdrop-blur-md border border-border rounded-xl py-2.5 pl-10 pr-10 text-sm font-bold text-fg shadow-sm transition-all cursor-pointer hover:border-border-strong data-open:border-primary disabled:opacity-50 disabled:cursor-not-allowed",
                 focusRing
               )}
             >
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-fg-subtle">
                 <CalendarRange size={16} />
               </span>
               <span className="min-w-0 flex-1 truncate text-left whitespace-nowrap">{dateRangeLabel}</span>
-              <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 size-4 text-gray-500" />
+              <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 size-4 text-fg-subtle" />
             </PopoverButton>
             <PopoverPanel anchor="bottom end" className="z-50 [--anchor-gap:8px]">
               <DateRangePicker value={dateRange} onChange={handleDateRange} />
@@ -291,11 +291,11 @@ export default function LibrarySizeTrendsCard({ libraryId }: Props) {
           message={t("empty.no_library_size_history", "No library size history yet. It is recorded on each full sync.")}
         />
       ) : (
-        <div className="bg-surface/40 border border-border rounded-3xl shadow-xl shadow-black/20 overflow-hidden flex flex-col p-6 sm:p-8">
+        <div className="bg-surface/40 border border-border rounded-3xl shadow-card overflow-hidden flex flex-col p-6 sm:p-8">
           {loading ? (
             <div className="w-full h-[400px] flex flex-col items-center justify-center">
               <Spinner size={40} className="text-primary mb-4" />
-              <span className="text-gray-400 font-medium tracking-wide">{t("common.loading", "Loading")}</span>
+              <span className="text-fg-muted font-medium tracking-wide">{t("common.loading", "Loading")}</span>
             </div>
           ) : error ? (
             <ErrorCard message={error} />
@@ -385,8 +385,8 @@ const CustomTooltip = ({ active, payload, label, formatValue, formatLabel }: any
   const total = entries.reduce((sum: number, entry: any) => sum + (entry.value || 0), 0);
 
   return (
-    <div className="bg-surface/95 backdrop-blur-xl border border-border p-4 rounded-2xl shadow-2xl shadow-black/60 min-w-[180px]">
-      <p className="text-gray-200 font-bold mb-3 pb-3 border-b border-border/50 text-sm tracking-tight flex justify-between">
+    <div className="bg-surface/95 backdrop-blur-xl border border-border p-4 rounded-2xl shadow-overlay min-w-[180px]">
+      <p className="text-fg font-bold mb-3 pb-3 border-b border-border/50 text-sm tracking-tight flex justify-between">
         <span>{formatLabel(label)}</span>
         <span className="text-accent ml-4">{formatValue(total)}</span>
       </p>
@@ -395,9 +395,9 @@ const CustomTooltip = ({ active, payload, label, formatValue, formatLabel }: any
           <div key={index} className="flex items-center justify-between gap-6 text-xs font-medium">
             <div className="flex items-center gap-2.5">
               <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: entry.color }}></span>
-              <span className="text-gray-400">{entry.name}</span>
+              <span className="text-fg-muted">{entry.name}</span>
             </div>
-            <span className="text-white font-mono font-bold tracking-tight">{formatValue(entry.value)}</span>
+            <span className="text-fg-strong font-mono font-bold tracking-tight">{formatValue(entry.value)}</span>
           </div>
         ))}
       </div>
@@ -417,7 +417,7 @@ const CustomLegend = ({ payload, hiddenSeries, onToggle }: any) => (
           aria-pressed={!hidden}
           className={cn(
             "flex items-center gap-2 text-xs font-bold transition-colors cursor-pointer rounded-md",
-            hidden ? "text-gray-500 line-through hover:text-gray-400" : "text-gray-300 hover:text-white",
+            hidden ? "text-fg-subtle line-through hover:text-fg-muted" : "text-fg-secondary hover:text-fg-strong",
             focusRing
           )}
         >

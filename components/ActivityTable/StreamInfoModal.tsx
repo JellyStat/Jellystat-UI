@@ -43,7 +43,7 @@ function playMethodBadge(method: string, ti?: BaseTranscodingInfo, isVideo = tru
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-background border border-border text-xs font-bold text-gray-200">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-background border border-border text-xs font-bold text-fg">
       {children}
     </span>
   );
@@ -61,10 +61,10 @@ function DataRow({
   source: string | React.ReactNode;
 }) {
   const isSame = typeof current === "string" && typeof source === "string" && current === source;
-  const valueClass = isSame ? "text-gray-500" : "text-white";
+  const valueClass = isSame ? "text-fg-subtle" : "text-fg-strong";
   return (
     <tr>
-      <td className="py-2 pr-3 sm:pr-5 text-xs font-semibold text-gray-400 uppercase tracking-wider w-20 sm:w-24 shrink-0">{label}</td>
+      <td className="py-2 pr-3 sm:pr-5 text-xs font-semibold text-fg-muted uppercase tracking-wider w-20 sm:w-24 shrink-0">{label}</td>
       <td className={cn("py-2 pr-3 sm:pr-5 font-mono text-xs sm:text-sm tabular-nums leading-tight w-[110px] sm:w-[180px]", valueClass)}>
         {current}
       </td>
@@ -168,12 +168,12 @@ export function StreamInfoModal({ activity, open, onClose }: Props) {
         <div className="px-4 sm:px-6 py-3 overflow-x-auto custom-scrollbar">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+              <tr className="text-xs font-bold text-fg-subtle uppercase tracking-wider">
                 <th className="py-2 pr-3 sm:pr-5 w-20 sm:w-24 shrink-0"></th>
                 <th className="py-2 pr-5 text-primary-soft text-left min-w-[100px] sm:min-w-[280px] align-middle">
                   {t("common.playback_stream", "Playback Stream")}
                 </th>
-                <th className="py-2 pr-5 text-gray-400 text-left w-[110px] sm:w-[180px] shrink-0 align-middle">
+                <th className="py-2 pr-5 text-fg-muted text-left w-[110px] sm:w-[180px] shrink-0 align-middle">
                   {t("common.source", "Source")}
                 </th>
               </tr>

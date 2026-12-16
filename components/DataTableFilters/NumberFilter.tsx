@@ -84,12 +84,12 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
   return (
     <div className="relative">
       <Popover className="relative w-full flex items-center min-w-24">
-        <PopoverButton className="w-full flex items-center gap-2 bg-surface/50 border border-transparent hover:border-border rounded py-1.5 pl-3 pr-7 text-xs text-gray-200 placeholder:text-gray-500  transition-all shadow-inner">
-          <div className="text-gray-500">
+        <PopoverButton className="w-full flex items-center gap-2 bg-surface/50 border border-transparent hover:border-border rounded py-1.5 pl-3 pr-7 text-xs text-fg placeholder:text-fg-subtle  transition-all shadow-inner">
+          <div className="text-fg-subtle">
             <Hash size={14} />
           </div>
           <div
-            className={`flex-1 text-left text-xs tracking-tight font-normal ${isEmpty ? "text-gray-500" : "text-gray-200"}`}
+            className={`flex-1 text-left text-xs tracking-tight font-normal ${isEmpty ? "text-fg-subtle" : "text-fg"}`}
             role="input"
           >
             {displayText()}
@@ -98,7 +98,7 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
         {!isEmpty && (
           <button
             onClick={handleClear}
-            className="absolute right-2 text-gray-500 hover:text-danger transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="absolute right-2 text-fg-subtle hover:text-danger transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             title={t("common.clear", "Clear")}
             aria-label={t("common.clear", "Clear")}
           >
@@ -106,7 +106,7 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
           </button>
         )}
         <PopoverPanel anchor="bottom" className="flex flex-col absolute z-50 my-2">
-          <div className="p-4 border border-border rounded-lg max-w-sm bg-surface shadow-sm">
+          <div className="p-4 border border-border rounded-lg max-w-sm bg-surface shadow-overlay">
             <div>
               {/* Number filter inputs go here */}
               {!filterType && (
@@ -131,7 +131,7 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
                     <NumberField
                       value={query as number | undefined}
                       onChange={(val) => handleSingleChange(val)}
-                      className="bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-gray-200 text-center focus:outline-none focus:ring-1 focus:ring-primary"
+                      className="bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-fg text-center focus:outline-none focus:ring-1 focus:ring-primary"
                     />
                   </div>
                 )}
@@ -142,7 +142,7 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
                       <NumberField
                         value={(query as NumberRangeValue)?.min ?? undefined}
                         onChange={(val) => handleRangeChange(val as number | null, true)}
-                        className="bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-gray-200 text-center focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-fg text-center focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
                     <div className="flex flex-col gap-2">
@@ -150,7 +150,7 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
                       <NumberField
                         value={(query as NumberRangeValue)?.max ?? undefined}
                         onChange={(val) => handleRangeChange(val as number | null, false)}
-                        className="bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-gray-200 text-center focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="bg-background border border-transparent hover:border-gray-500 focus:border-primary rounded-lg px-2 py-1.5 text-sm font-bold text-fg text-center focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
                   </div>

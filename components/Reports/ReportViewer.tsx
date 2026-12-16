@@ -171,7 +171,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
         <div className="flex flex-wrap items-end gap-3">
           {parameters.map((p) => (
             <label key={p.name} className="flex flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">{p.label || p.name}</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">{p.label || p.name}</span>
               <ParameterInput
                 parameter={p}
                 className="w-48"
@@ -186,7 +186,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
           <button
             type="button"
             onClick={apply}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 border border-primary/40 text-primary-soft hover:bg-primary hover:text-white text-sm font-bold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 border border-primary/40 text-primary-soft hover:bg-primary hover:text-on-primary text-sm font-bold cursor-pointer"
           >
             <RefreshCw size={14} className={clsx(loading && "animate-spin")} />{" "}
             {parameters.length ? dt("reports.designer.apply", "Apply") : dt("common.refresh", "Refresh")}
@@ -199,7 +199,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
               onClick={() => setMode("client")}
               className={clsx(
                 "flex items-center gap-1 px-2.5 py-1.5 cursor-pointer",
-                mode === "client" ? "bg-surface-hover text-white" : "text-gray-500 hover:text-white",
+                mode === "client" ? "bg-surface-hover text-fg-strong" : "text-fg-subtle hover:text-fg-strong",
               )}
             >
               <Monitor size={13} /> {dt("reports.designer.interactive", "Interactive")}
@@ -210,7 +210,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
               onClick={() => setMode("server")}
               className={clsx(
                 "flex items-center gap-1 px-2.5 py-1.5 cursor-pointer",
-                mode === "server" ? "bg-surface-hover text-white" : "text-gray-500 hover:text-white",
+                mode === "server" ? "bg-surface-hover text-fg-strong" : "text-fg-subtle hover:text-fg-strong",
               )}
             >
               <Server size={13} /> {dt("reports.designer.server_rendered", "Server rendered")}
@@ -221,7 +221,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
               type="button"
               onClick={() => setExportOpen(!exportOpen)}
               disabled={!model}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-sm font-bold text-gray-300 hover:text-white hover:border-gray-500 cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-sm font-bold text-fg-secondary hover:text-fg-strong hover:border-gray-500 cursor-pointer disabled:opacity-50"
             >
               {exporting ? <Spinner size={14} className="" /> : <Download size={14} />} {dt("common.export", "Export")}{" "}
               <ChevronDown size={12} />
@@ -254,7 +254,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
           </div>
         )}
         {!hasRun && !loading && (
-          <div className="py-24 text-center text-sm text-gray-400">
+          <div className="py-24 text-center text-sm text-fg-muted">
             {dt("reports.designer.apply_parameters_to_run", "Set the parameters and click Apply to run the report.")}
           </div>
         )}
@@ -277,7 +277,7 @@ export default function ReportViewer({ reportId, parameters: initialParameters, 
             {layoutPages(model).map((p, i) => (
               <div
                 key={`${p.page}-${p.continuation}`}
-                className="shadow-2xl shadow-black/40 rounded-sm overflow-hidden"
+                className="shadow-raised rounded-sm overflow-hidden"
                 style={{
                   width: model.definition.page.width * scale,
                   height: model.definition.page.height * scale,

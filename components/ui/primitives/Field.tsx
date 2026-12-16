@@ -44,14 +44,14 @@ export default function Field({
               </>
             )}
           </Label>
-          {hint && <span className="text-xs font-medium text-gray-500">{hint}</span>}
+          {hint && <span className="text-xs font-medium text-fg-subtle">{hint}</span>}
         </div>
       )}
       {children}
       {error ? (
         <FieldError>{error}</FieldError>
       ) : (
-        description && <p className="text-xs text-gray-500 ml-1">{description}</p>
+        description && <p className="text-xs text-fg-subtle ml-1">{description}</p>
       )}
     </div>
   );
