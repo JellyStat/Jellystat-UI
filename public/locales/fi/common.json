@@ -638,7 +638,14 @@
         "keys_escape": "Poista valinta, poistu Esikatselusta",
         "keys_escape_keys": "Esc",
         "keys_help": "Avaa tämä ohje",
-        "keys_order": "Tuo eteenpäin / vie taaksepäin"
+        "keys_order": "Tuo eteenpäin / vie taaksepäin",
+        "keys_order_keys": "Ctrl+] / Ctrl+[ (Vaihto-näppäimellä: etualalle / taustalle)",
+        "keys_select_all": "Valitse kaikki sivulta",
+        "keys_title": "Pikanäppäimet",
+        "keys_undo": "Kumoa / tee uudelleen",
+        "keys_undo_keys": "Ctrl+Z / Ctrl+Y (tai Ctrl+Vaihto+Z)",
+        "keys_zoom": "Lähennä / loitonna / sovita sivu",
+        "links_columns": "Taulukon sarakkeet ja mittarit: valitse **Hyperlinkki**-muoto. Jätä URL-osoite tyhjäksi, jos arvo on jo URL-osoite, tai kirjoita malli, jossa käytetään paikkamerkkejä {0} ja {1}."
       }
     }
   }
