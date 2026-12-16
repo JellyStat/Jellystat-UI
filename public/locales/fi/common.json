@@ -635,7 +635,10 @@
         "keys_delete_keys": "Delete / Askelpalautin",
         "keys_edit": "Muokkaa suoraan paikallaan (lopeta painamalla Ctrl+Enter)",
         "keys_edit_keys": "Kaksoisnapsauta tekstiä",
-        "keys_escape": "Poista valinta, poistu Esikatselusta"
+        "keys_escape": "Poista valinta, poistu Esikatselusta",
+        "keys_escape_keys": "Esc",
+        "keys_help": "Avaa tämä ohje",
+        "keys_order": "Tuo eteenpäin / vie taaksepäin"
       }
     }
   }
