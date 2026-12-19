@@ -1337,7 +1337,8 @@
     "viewed_libraries": "Cele mai vizitate biblioteci",
     "viewed_movies": "Cele mai vizionate filme",
     "viewed_music": "Cea mai ascultată muzică",
-    "viewed_shows": "Cele mai vizionate seriale"
+    "viewed_shows": "Cele mai vizionate seriale",
+    "transcoding_devices": "Dispozitive care folosesc transcodarea"
   },
   "webhook_events": {
     "media_added": "Conținut media adăugat",
