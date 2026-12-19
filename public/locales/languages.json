@@ -10,5 +10,6 @@
   { "code": "zh-CN", "name": "简体中文" },
   { "code": "pt", "name": "Português" },
   { "code": "fi", "name": "Suomi" },
-  { "code": "ro", "name": "Română" }
+  { "code": "ro", "name": "Română" },
+  { "code": "sv", "name": "Svenska" }
 ]
