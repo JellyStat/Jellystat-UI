@@ -561,6 +561,13 @@ const getTranscodeReasonStats = async (
   gridify?: IGridifyQuery,
 ) => apiFetch<PagingResponse<TranscodeStats>>(`/Stats/TranscodeReasonStats${await buildQuery(gridify, params as Record<string, any>)}`);
 
+const getTranscodeDeviceStats = async (
+  params?: {
+    days?: number;
+  },
+  gridify?: IGridifyQuery,
+) => apiFetch<PagingResponse<TranscodeStats>>(`/Stats/TranscodeDeviceStats${await buildQuery(gridify, params as Record<string, any>)}`);
+
 const getStatTrends = async (gridify?: IGridifyQuery, params?: { metric?: StatMetric }) =>
   apiFetch<ChartStats[]>(`/Stats/StatTrends${await buildQuery(gridify, params as Record<string, any>)}`);
 
@@ -767,6 +774,7 @@ export const Stats = {
   getUserStats,
   getTranscodeStats,
   getTranscodeReasonStats,
+  getTranscodeDeviceStats,
   getStatTrends,
   getLibrarySizeTrends,
   getGenreStats,
