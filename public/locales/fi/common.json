@@ -1327,7 +1327,8 @@
     "viewed_libraries": "Eniten katsotut kirjastot",
     "viewed_movies": "Katsotuimmat elokuvat",
     "viewed_music": "Eniten kuunneltu musiikki",
-    "viewed_shows": "Katsotuimmat sarjat"
+    "viewed_shows": "Katsotuimmat sarjat",
+    "transcoding_devices": "Transkoodausta käyttävät laitteet"
   },
   "webhook_events": {
     "media_added": "Media lisätty",
