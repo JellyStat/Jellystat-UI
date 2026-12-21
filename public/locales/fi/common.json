@@ -1001,7 +1001,7 @@
   "settings": {
     "about_github": "GitHub",
     "about_github_api": "API tietovarasto",
-    "about_github_ui": "Käyttöliittymätietovarasto",
+    "about_github_ui": "UI Tietovarasto",
     "about_title": "Tietoja",
     "add_api_key": "Luo API avain",
     "add_api_key_desc": "Anna toiselle sovellukselle pääsy Jellystatiin ilman käyttäjän kirjautumista.",
@@ -1235,7 +1235,7 @@
   },
   "stats_card": {
     "all_time": "Kaikki yhteensä",
-    "item_stats": "Nimikkeen tilastot",
+    "item_stats": "Kohteen tilastot",
     "last_180d": "Viimeiset 180 päivää",
     "last_24h": "Viimeiset 24 tuntia",
     "last_30d": "Viimeiset 30 päivää",
@@ -1283,7 +1283,7 @@
     "logs_title": "Tehtävälokit",
     "minutes": "Minuutit",
     "partial_sync": "Osittainen synkronointi",
-    "playback_reporting_import": "Toiston raporttien tuonti",
+    "playback_reporting_import": "Toistotietojen tuonti",
     "queued": "Jonossa",
     "run_now": "Suorita {{taskName}} nyt",
     "running": "Käynnissä",
