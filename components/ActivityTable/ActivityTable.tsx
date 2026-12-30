@@ -8,8 +8,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ArrowUp,
-  ArrowDown,
   Search,
   Cpu,
   CheckCircle2,
@@ -31,6 +29,7 @@ import TextFilter from "../DataTableFilters/TextFilter";
 import DateFilter from "../DataTableFilters/DateFilter";
 import FilterItem, { DatesRangeValue, NumberFilterType, NumberRangeValue } from "../DataTableFilters/FilterItem";
 import { ActivityMobileRow } from "./ActivityMobileRow";
+import { ActivityMobileToolbar, type SortStatus } from "./ActivityMobileToolbar";
 import { IpLookupModal } from "./IpLookUpModal";
 import { StreamInfoModal } from "./StreamInfoModal";
 import { isRemoteIp } from "./isRemoteIp";
@@ -42,7 +41,8 @@ import permissionsManager from "@/lib/permissionsManager";
 import Permissions from "@/lib/models/enums/Permissions";
 import type { LibrariesWithStats } from "@/lib/models/librariesWithStats";
 import { formatDateTime } from "@/lib/dateFormat";
-import { Button, Pagination, Select, SortableTh, Spinner } from "@/components/ui";
+import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { Button, Pagination, SortableTh, Spinner } from "@/components/ui";
 
 const LIBRARY_FILTER_STORAGE_KEY = "PREF_ACTIVITY_LIBRARY_FILTER";
 
@@ -55,13 +55,8 @@ function readStoredLibraryFilter(): string[] {
   }
 }
 
-// Two dropdowns share a row on phones, so they use smaller text and padding
-const MOBILE_SELECT_CLASS = "flex-1 min-w-0 [&_button]:h-11 [&_button]:pl-3 [&_button]:pr-8 [&_button]:text-xs";
-
-interface SortStatus {
-  columnAccessor: string;
-  direction: "asc" | "desc";
-}
+// Tailwind's md breakpoint, where the table replaces the card list
+const DESKTOP_QUERY = "(min-width: 48rem)";
 
 type Props = {
   gridify?: GridifyQueryBuilder | null;
@@ -130,8 +125,18 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
   };
 
   // Filter Hook
-  const { filter, addOrReplaceFilter, removeFilter, clearFilters, getFilterValueOrDefault, applyFiltersToQuery } =
-    useFilters();
+  const {
+    filter,
+    setFilter,
+    addOrReplaceFilter,
+    removeFilter,
+    clearFilters,
+    getFilterValueOrDefault,
+    applyFiltersToQuery,
+  } = useFilters();
+  // Only one set of filter inputs is mounted: they keep their own state, so a hidden set would go stale
+  // and the hidden date filter would clear a date picked in the other one.
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
   // Bumped on "Clear filters" to remount the filter inputs, which keep their own text.
   const [filterResetKey, setFilterResetKey] = useState(0);
   const activeFilterCount = filter.filter((f) => f.value != null).length;
@@ -220,6 +225,12 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
   const applyFilter = (key: string, value: FilterItem | null) => {
     if (value) addOrReplaceFilter(value);
     else removeFilter(key);
+    setPage(1);
+  };
+
+  const resetFilters = () => {
+    clearFilters();
+    setFilterResetKey((k) => k + 1);
     setPage(1);
   };
 
@@ -541,17 +552,11 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           {activeFilterCount > 0 && (
             <button
               type="button"
-              onClick={() => {
-                clearFilters();
-                setFilterResetKey((k) => k + 1);
-                setPage(1);
-              }}
-              className="flex items-center gap-2 py-2 px-3 rounded-xl text-sm font-bold text-fg-secondary hover:text-fg-strong border border-border hover:border-gray-500 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+              onClick={resetFilters}
+              className="hidden md:flex items-center gap-2 py-2 px-3 rounded-xl text-sm font-bold text-fg-secondary hover:text-fg-strong border border-border hover:border-gray-500 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             >
               <FilterX size={16} aria-hidden="true" />
-              <span className="sr-only md:not-sr-only">
-                {t("activity.clear_filters", "Clear filters ({{n}})", { n: activeFilterCount })}
-              </span>
+              {t("activity.clear_filters", "Clear filters ({{n}})", { n: activeFilterCount })}
             </button>
           )}
           {showLibraryFilter && (
@@ -591,7 +596,7 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
         )}
         {/* Later loads keep the current rows visible. */}
         {loading && activityData.length > 0 && (
-          <div role="status" className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-overlay">
+          <div role="status" className="absolute top-3 right-3 z-20 pointer-events-none flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1.5 shadow-overlay">
             <Spinner size={14} className="text-primary" />
             <span className="text-xs font-bold text-fg-secondary">{t("common.loading", "Loading")}</span>
           </div>
@@ -605,52 +610,31 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
           </div>
         )}
 
-        {/* Mobile: search + sort toolbar */}
-        <div className="md:hidden flex flex-col gap-2 p-3 bg-background/60 border-b border-border">
-          <TextFilter
+        {/* Mobile: search, filters and sorting */}
+        {!isDesktop && (
+          <ActivityMobileToolbar
             key={filterResetKey}
-            keyName="fullName"
-            value={getFilterValueOrDefault("fullName", "") as string}
-            onChange={(val) => applyFilter("fullName", val)}
-            placeholder={t("activity.filter_by_title", "Filter by title")}
-            inputClassName="h-11 rounded-xl border-border text-sm"
+            filters={filter}
+            onFilterChange={applyFilter}
+            onPanelApply={(filters) => {
+              setFilter((prev) => [...prev.filter((f) => f.key === "fullName"), ...filters]);
+              setPage(1);
+            }}
+            onClearAll={() => {
+              resetFilters();
+              if (showLibraryFilter) changeLibraryFilter([]);
+            }}
+            libraries={libraries}
+            libraryIds={libraryIds}
+            onLibraryChange={changeLibraryFilter}
+            sortStatus={sortStatus}
+            sortOptions={sortOptions}
+            onSortChange={(sort) => {
+              setSortStatus(sort);
+              setPage(1);
+            }}
           />
-          <div className="flex items-center gap-2">
-            {showLibraryFilter && (
-              <LibraryFilter
-                libraries={libraries}
-                value={libraryIds}
-                onChange={changeLibraryFilter}
-                disabled={loading}
-                hideIcon
-                className={MOBILE_SELECT_CLASS}
-              />
-            )}
-            <div className={MOBILE_SELECT_CLASS}>
-              <Select<string>
-                data={sortOptions.map((o) => ({ value: o.value }))}
-                value={sortStatus.columnAccessor}
-                onChange={(value) => {
-                  setSortStatus((prev) => ({ ...prev, columnAccessor: value }));
-                  setPage(1);
-                }}
-                labelFn={(value) => sortOptions.find((o) => o.value === value)?.label ?? value}
-                widthPx={0}
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setSortStatus((prev) => ({ ...prev, direction: prev.direction === "desc" ? "asc" : "desc" }));
-                setPage(1);
-              }}
-              className="shrink-0 w-11 h-11 flex items-center justify-center rounded-xl bg-surface/80 border border-border text-accent hover:border-gray-500 transition-colors cursor-pointer"
-              aria-label={sortStatus.direction === "desc" ? t("common.sort_descending", "Descending") : t("common.sort_ascending", "Ascending")}
-            >
-              {sortStatus.direction === "desc" ? <ArrowDown size={16} /> : <ArrowUp size={16} />}
-            </button>
-          </div>
-        </div>
+        )}
 
         {/* Mobile: card list */}
         <div className="md:hidden flex-1 divide-y divide-border">
@@ -738,85 +722,87 @@ export function ActivityTable({ gridify, GroupResults, showLibraryFilter = false
               </tr>
 
               {/* Filter Row */}
-              <tr key={filterResetKey} className="bg-background/40 border-b border-border shadow-inner">
-                {isAdmin && <th className="p-2"></th>}
-                <th className="p-2 border-r border-border/50"></th>
+              {isDesktop && (
+                <tr key={filterResetKey} className="bg-background/40 border-b border-border shadow-inner">
+                  {isAdmin && <th className="p-2"></th>}
+                  <th className="p-2 border-r border-border/50"></th>
 
-                <th className="p-2 border-r border-border/50 font-normal relative group">
-                  <TextFilter
-                    keyName="userName"
-                    value={getFilterValueOrDefault("userName", "") as string}
-                    onChange={(val) => applyFilter("userName", val)}
-                  />
-                </th>
+                  <th className="p-2 border-r border-border/50 font-normal relative group">
+                    <TextFilter
+                      keyName="userName"
+                      value={getFilterValueOrDefault("userName", "") as string}
+                      onChange={(val) => applyFilter("userName", val)}
+                    />
+                  </th>
 
-                <th className="p-2 border-r border-border/50 font-normal relative group">
-                  <TextFilter
-                    keyName="ipAddress"
-                    value={getFilterValueOrDefault("ipAddress", "") as string}
-                    onChange={(val) => applyFilter("ipAddress", val)}
-                  />
-                </th>
+                  <th className="p-2 border-r border-border/50 font-normal relative group">
+                    <TextFilter
+                      keyName="ipAddress"
+                      value={getFilterValueOrDefault("ipAddress", "") as string}
+                      onChange={(val) => applyFilter("ipAddress", val)}
+                    />
+                  </th>
 
-                <th className="p-2 border-r border-border/50 font-normal relative group">
-                  <TextFilter
-                    keyName="fullName"
-                    value={getFilterValueOrDefault("fullName", "") as string}
-                    onChange={(val) => applyFilter("fullName", val)}
-                  />
-                </th>
+                  <th className="p-2 border-r border-border/50 font-normal relative group">
+                    <TextFilter
+                      keyName="fullName"
+                      value={getFilterValueOrDefault("fullName", "") as string}
+                      onChange={(val) => applyFilter("fullName", val)}
+                    />
+                  </th>
 
-                <th className="p-2 border-r border-border/50 font-normal relative group">
-                  <TextFilter
-                    keyName="client"
-                    value={getFilterValueOrDefault("client", "") as string}
-                    onChange={(val) => applyFilter("client", val)}
-                  />
-                </th>
+                  <th className="p-2 border-r border-border/50 font-normal relative group">
+                    <TextFilter
+                      keyName="client"
+                      value={getFilterValueOrDefault("client", "") as string}
+                      onChange={(val) => applyFilter("client", val)}
+                    />
+                  </th>
 
-                <th className="p-2 border-r border-border/50">
-                  <BooleanFilter
-                    keyName="directPlay"
-                    label={t("common.transcode", "Transcode")}
-                    trueLabel={t("common.transcode", "Transcode")}
-                    falseLabel={t("common.direct", "Direct")}
-                    isInverted={true}
-                    value={getFilterValueOrDefault("directPlay", null) as boolean | null}
-                    onChange={(val) => applyFilter("directPlay", val)}
-                  />
-                </th>
+                  <th className="p-2 border-r border-border/50">
+                    <BooleanFilter
+                      keyName="directPlay"
+                      label={t("common.transcode", "Transcode")}
+                      trueLabel={t("common.transcode", "Transcode")}
+                      falseLabel={t("common.direct", "Direct")}
+                      isInverted={true}
+                      value={getFilterValueOrDefault("directPlay", null) as boolean | null}
+                      onChange={(val) => applyFilter("directPlay", val)}
+                    />
+                  </th>
 
-                <th className="p-2 border-r border-border/50 font-normal relative group">
-                  <TextFilter
-                    keyName="device"
-                    value={getFilterValueOrDefault("device", "") as string}
-                    onChange={(val) => applyFilter("device", val)}
-                  />
-                </th>
+                  <th className="p-2 border-r border-border/50 font-normal relative group">
+                    <TextFilter
+                      keyName="device"
+                      value={getFilterValueOrDefault("device", "") as string}
+                      onChange={(val) => applyFilter("device", val)}
+                    />
+                  </th>
 
-                <th className="p-2 border-r border-border/50 font-normal relative group">
-                  <DateFilter
-                    keyName="dateCreated"
-                    value={getFilterValueOrDefault("dateCreated", [null, null]) as DatesRangeValue}
-                    onChange={(value) => applyFilter("dateCreated", value)}
-                  />
-                </th>
-                <th className="p-2 border-r border-border/50">
-                  <NumberFilter
-                    keyName="playCount"
-                    value={getFilterValueOrDefault("playCount", null) as number | NumberRangeValue | null}
-                    onChange={(value) => applyFilter("playCount", value)}
-                  />
-                </th>
-                <th className="p-2 border-r border-border/50">
-                  <NumberFilter
-                    keyName="playDuration"
-                    filterType={NumberFilterType.RANGE}
-                    value={getFilterValueOrDefault("playDuration", null) as number | NumberRangeValue | null}
-                    onChange={(value) => applyFilter("playDuration", value)}
-                  />
-                </th>
-              </tr>
+                  <th className="p-2 border-r border-border/50 font-normal relative group">
+                    <DateFilter
+                      keyName="dateCreated"
+                      value={getFilterValueOrDefault("dateCreated", [null, null]) as DatesRangeValue}
+                      onChange={(value) => applyFilter("dateCreated", value)}
+                    />
+                  </th>
+                  <th className="p-2 border-r border-border/50">
+                    <NumberFilter
+                      keyName="playCount"
+                      value={getFilterValueOrDefault("playCount", null) as number | NumberRangeValue | null}
+                      onChange={(value) => applyFilter("playCount", value)}
+                    />
+                  </th>
+                  <th className="p-2 border-r border-border/50">
+                    <NumberFilter
+                      keyName="playDuration"
+                      filterType={NumberFilterType.RANGE}
+                      value={getFilterValueOrDefault("playDuration", null) as number | NumberRangeValue | null}
+                      onChange={(value) => applyFilter("playDuration", value)}
+                    />
+                  </th>
+                </tr>
+              )}
             </thead>
 
             <tbody>

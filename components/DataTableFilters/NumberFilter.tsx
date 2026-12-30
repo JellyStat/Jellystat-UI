@@ -18,7 +18,9 @@ export default function NumberFilter({ keyName, value, filterType, onChange }: N
 
   // Local state matches the DateRangeValue signature
   const [query, setQuery] = useState<number | null | NumberRangeValue>(value);
-  const [type, setType] = useState<NumberFilterType>(filterType ?? NumberFilterType.RANGE);
+  const [type, setType] = useState<NumberFilterType>(
+    filterType ?? (typeof value === "number" ? NumberFilterType.SINGLE : NumberFilterType.RANGE),
+  );
   const debounced = useDebounce(query, 500);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;

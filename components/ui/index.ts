@@ -63,6 +63,7 @@ export {
   type ModalPanelProps,
   type ModalProps,
 } from './overlay/Modal';
+export { default as BottomSheet, type BottomSheetProps } from './overlay/BottomSheet';
 export { default as ConfirmButton, type ConfirmButtonProps } from './overlay/ConfirmButton';
 export {
   default as ConfirmDialog,
