@@ -131,6 +131,15 @@
     padding: 0;
   }
 
+  /* For Firefox on Android: with overflow hidden here, it keeps clipping the page to the
+     shorter height after its address bar hides. The app shell in _app.tsx clips instead. */
+  @supports (-moz-appearance: none) {
+    html,
+    body {
+      @apply max-lg:overflow-visible;
+    }
+  }
+
   #__next {
     @apply h-full w-full flex;
   }

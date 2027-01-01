@@ -87,9 +87,10 @@ export default function TabBar<T extends string>({
       <Dialog open={open} onClose={() => setOpen(false)} className="relative z-50 sm:hidden">
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true" />
         <div className="fixed inset-x-0 bottom-0 flex justify-center">
+          {/* will-change-transform: without it, Firefox for Android stops drawing the bottom of the panel when its address bar hides */}
           <DialogPanel
             transition
-            className="w-full max-h-[80dvh] overflow-y-auto rounded-t-3xl border-t border-border-strong bg-surface-raised px-3 pt-2.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-overlay duration-200 ease-out data-closed:translate-y-full"
+            className="w-full max-h-[80dvh] overflow-y-auto rounded-t-3xl border-t border-border-strong bg-surface-raised px-3 pt-2.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-overlay will-change-transform duration-200 ease-out data-closed:translate-y-full"
           >
             <div
               className="mx-auto mb-3 h-1 w-10 rounded-full bg-border-strong"

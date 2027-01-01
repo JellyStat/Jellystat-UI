@@ -20,7 +20,8 @@ export default function BottomSheet({ title, onClose, children, footer }: Bottom
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true" />
 
       <div className="fixed inset-0 flex items-end">
-        <DialogPanel className="w-full max-h-[85dvh] flex flex-col rounded-t-2xl border border-b-0 border-border bg-surface shadow-overlay transition-transform duration-200 ease-out starting:translate-y-12 motion-reduce:transition-none">
+        {/* will-change-transform: without it, Firefox for Android stops drawing the bottom of the panel when its address bar hides */}
+        <DialogPanel className="w-full max-h-[85dvh] flex flex-col rounded-t-2xl border border-b-0 border-border bg-surface shadow-overlay will-change-transform transition-transform duration-200 ease-out starting:translate-y-12 motion-reduce:transition-none">
           <div className="flex items-center justify-between gap-3 pl-5 pr-3 pt-4 pb-2">
             <DialogTitle as="h2" className="text-lg font-bold text-fg-strong tracking-tight">
               {title}
